@@ -1,0 +1,470 @@
+@use "../global" as *;
+
+// メニューのスライドイン／アウト用アニメーション
+@keyframes navSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes navSlideOut {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.l-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4rem;
+  // 白背景グラデーション（1204px以上のPC表示）
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.35) 67%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  z-index: 100;
+
+  @include tab {
+    height: 3rem;
+  }
+
+  // ハンバーガー切り替え幅（1203px以下）で白単色に変更
+  @include nav {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  &__inner {
+    @include inner;
+    @include flex;
+    height: 100%;
+  }
+
+  &__logo {
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: $color-main;
+      text-decoration: none;
+
+      @include sp {
+        gap: 0.5rem;
+      }
+    }
+
+    img {
+      max-height: 2.25rem;
+      width: auto;
+
+      @include sp {
+        max-height: 1.875rem;
+      }
+    }
+
+    // ロゴ 会社名テキスト
+    &-text {
+      font-family: $font-serif;
+      font-size: 1.5rem;
+      font-weight: $fw-bold;
+      color: $color-main;
+      white-space: nowrap;
+
+      @include sp {
+        font-size: 0.9375rem;
+      }
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    @include nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100vh;
+      height: 100dvh;
+      background-color: #fff;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: none !important;
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4.5rem 1.5rem 2rem;
+      overflow-y: auto;
+
+      @include sp {
+        width: 82%;
+        max-width: 20rem;
+        padding: 4.5rem 1.25rem 2rem;
+      }
+
+      &.is-active {
+        transform: translateX(0);
+        visibility: visible;
+        animation: navSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      &.is-closing {
+        visibility: visible;
+        animation: navSlideOut 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      &.is-resizing {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    @include nav {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+
+    @include sp {
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  &__item {
+    a {
+      position: relative;
+      font-size: 1rem;
+      font-weight: $fw-regular;
+      color: $color-text-main;
+      transition: color 0.3s ease;
+      padding-bottom: 0.25rem;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: $color-accent;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+      }
+
+      &:hover {
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+
+  // header採用情報・お問い合わせボタン
+  &__btns {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    @include nav {
+      flex-direction: column;
+      width: 100%;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @include sp {
+      gap: 0.75rem;
+    }
+
+    // 共通ボタンデザイン
+    .c-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.7rem;
+      font-size: 1rem;
+      font-weight: $fw-bold;
+      text-decoration: none;
+      border-radius: 5px;
+      transition:
+        color 0.3s ease,
+        border-color 0.3s ease;
+      z-index: 1;
+
+      img,
+      svg,
+      i {
+        width: 1.5rem;
+        height: auto;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+        transition: filter 0.3s ease;
+      }
+
+      @include nav {
+        width: 100%;
+        max-width: 15rem;
+        padding: 0.875rem 1rem;
+        font-size: 1rem;
+
+        img,
+        svg,
+        i {
+          width: 1.625rem;
+          font-size: 1.625rem;
+        }
+      }
+
+      @include sp {
+        padding: 0.75rem 0.875rem;
+        font-size: 0.9375rem;
+
+        img,
+        svg,
+        i {
+          width: 1.375rem;
+          font-size: 1.375rem;
+        }
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        z-index: -1;
+        transform: translateY(100%);
+        transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+      }
+
+      // 採用情報ボタン
+      &--recruit {
+        color: $color-main;
+        border: 2px solid $color-main;
+        background-color: #fff;
+
+        &::before {
+          background-color: $color-main;
+        }
+
+        &:hover {
+          color: #fff;
+          border-color: $color-main;
+
+          &::before {
+            transform: translateY(0);
+          }
+
+          img,
+          svg {
+            filter: brightness(0) invert(1);
+          }
+        }
+      }
+
+      // お問い合わせボタン
+      &--contact {
+        color: #fff;
+        background-color: $color-main;
+        border: 2px solid $color-main;
+
+        &::before {
+          background-color: $color-accent;
+        }
+
+        &:hover {
+          color: #fff;
+          border-color: $color-accent;
+
+          &::before {
+            transform: translateY(0);
+          }
+        }
+      }
+    }
+  }
+
+  // ハンバーガーメニュー（濃紺の四角ボタン＋白3本線）
+  &__hamburger {
+    display: none;
+
+    @include nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      background-color: $color-main;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      padding: 0;
+      z-index: 101;
+      flex-shrink: 0;
+      transition: background-color 0.25s ease;
+
+      &:hover {
+        background-color: darken($color-main, 8%);
+      }
+    }
+
+    &-icon {
+      position: relative;
+      width: 20px;
+      height: 14px;
+
+      span {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: #fff;
+        border-radius: 1px;
+        transition:
+          transform 0.3s ease,
+          top 0.3s ease,
+          opacity 0.3s ease;
+
+        &:nth-of-type(1) {
+          top: 0;
+        }
+        &:nth-of-type(2) {
+          top: 6px;
+        }
+        &:nth-of-type(3) {
+          top: 12px;
+        }
+      }
+    }
+
+    &.is-active {
+      .l-header__hamburger-icon {
+        span {
+          &:nth-of-type(1) {
+            top: 6px;
+            transform: rotate(45deg);
+          }
+          &:nth-of-type(2) {
+            opacity: 0;
+          }
+          &:nth-of-type(3) {
+            top: 6px;
+            transform: rotate(-45deg);
+          }
+        }
+      }
+    }
+  }
+
+  // 背景マスク
+  &__mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+    z-index: 98;
+
+    &.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  // SP用 画面下固定バー（採用情報・お問い合わせ）
+  &__sp-bar {
+    display: none;
+
+    @include sp {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      background-color: $color-main;
+      z-index: 95;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12);
+      transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+
+      // フッター付近に来たら下にスライドして隠す
+      &.is-hidden {
+        transform: translateY(100%);
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    &-link {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 0.5rem;
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: $fw-bold;
+      text-decoration: none;
+
+      &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1px;
+        height: 1.25rem;
+        background-color: rgba(255, 255, 255, 0.45);
+      }
+
+      img {
+        width: 1.25rem;
+        height: auto;
+        filter: brightness(0) invert(1);
+      }
+
+      i {
+        font-size: 1rem;
+      }
+    }
+  }
+}

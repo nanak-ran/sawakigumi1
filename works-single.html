@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ファビコン設定 -->
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/favicon.png" />
+
+    <!-- SEO初期設定 -->
+    <title>
+      株式会社 沢木組 ｜
+      秋田県の総合建設業（建築・土木・海洋土木・舗装・道路・水道設備）
+    </title>
+    <meta
+      name="description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。施工実績や企業情報などをご紹介します。"
+    />
+    <meta
+      name="keywords"
+      content="沢木組,秋田県,建設業,総合建設,土木,建築,舗装,水道設備,海洋土木"
+    />
+
+    <!-- canonical URL（※本番公開時は実際のページURLに変更） -->
+    <link rel="canonical" href="https://sawaki-g.co.jp/" />
+
+    <!-- 構造化データ：Organization -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "株式会社 沢木組",
+        "url": "https://sawaki-g.co.jp/",
+        "logo": "https://sawaki-g.co.jp/img/logo.png"
+      }
+    </script>
+
+    <!-- OGP設定 -->
+    <meta property="og:title" content="株式会社 沢木組 ｜ 秋田県の総合建設業" />
+    <meta
+      property="og:description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="株式会社 沢木組" />
+
+    <!-- Twitterカード設定 -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://sawaki-g.co.jp/" />
+    <meta
+      name="twitter:title"
+      content="株式会社 沢木組 ｜ 秋田県の総合建設業"
+    />
+    <meta
+      name="twitter:description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。"
+    />
+
+    <!-- 外部フォント・アイコン -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700;900&family=Noto+Serif+JP:wght@400;500;600;700;900&family=Roboto+Condensed:wght@400;500;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- SwiperのCSS（FVスライダー用） -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- メインCSS-->
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- header -->
+    <header class="l-header">
+      <div class="l-header__inner">
+        <div class="l-header__logo">
+          <a href="index.html">
+            <img src="img/sawakigumi-logo.svg" alt="株式会社 沢木組" />
+            <span class="l-header__logo-text">株式会社 沢木組</span>
+          </a>
+        </div>
+
+        <nav class="l-header__nav" id="js-nav">
+          <ul class="l-header__menu">
+            <li class="l-header__item">
+              <a href="about.html">沢木組を知る</a>
+            </li>
+            <li class="l-header__item"><a href="company.html">会社案内</a></li>
+            <li class="l-header__item"><a href="service.html">事業内容</a></li>
+            <li class="l-header__item">
+              <a href="staff.html">先輩社員の声</a>
+            </li>
+            <li class="l-header__item"><a href="works.html">施工事例</a></li>
+            <li class="l-header__item"><a href="news.html">お知らせ</a></li>
+          </ul>
+
+          <div class="l-header__btns">
+            <a href="recruit.html" class="c-btn c-btn--recruit">
+              <img src="img/peopleicon.svg" alt="" class="c-btn__icon" />
+              採用情報
+            </a>
+            <a href="contact.html" class="c-btn c-btn--contact">
+              <i class="fa-regular fa-envelope"></i> お問い合わせ
+            </a>
+          </div>
+        </nav>
+
+        <!-- ハンバーガーメニュー -->
+        <button
+          class="l-header__hamburger"
+          id="js-hamburger"
+          aria-label="メニューを開閉する"
+        >
+          <span class="l-header__hamburger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <!-- メニュー展開時の背景マスク -->
+        <div class="l-header__mask" id="js-mask"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="p-works-single-fv">
+        <div class="p-works-single-fv__deco" aria-hidden="true">
+          <img src="img/company/company-fv-deco.svg" alt="" />
+        </div>
+
+        <div class="p-works-single-fv__sp-media">
+          <img
+            src="img/works-single/works-single-fv__sp.jpg"
+            alt="船越小学校大規模改修工事"
+          />
+        </div>
+
+        <div class="p-works-single-fv__sp-deco" aria-hidden="true">
+          <img src="img/front/front-fv__spdeco.png" alt="" />
+        </div>
+
+        <div class="p-works-single-fv__inner l-inner">
+          <div class="p-works-single-fv__text-box">
+            <div class="p-works-single-fv__eyebrow">
+              <span class="p-works-single-fv__eyebrow-text">施工事例</span>
+              <img
+                class="p-works-single-fv__eyebrow-line"
+                src="img/works-single/works-single-line.svg"
+                alt=""
+                aria-hidden="true"
+              />
+            </div>
+
+            <h1 class="p-works-single-fv__title">
+              船越小学校<br />大規模改修工事
+            </h1>
+
+            <p class="p-works-single-fv__category">学校・公共施設</p>
+
+            <p class="p-works-single-fv__text">
+              地域に寄り添い、<br />安心とやすらぎの暮らしを支える。
+            </p>
+          </div>
+
+          <nav
+            class="p-works-single-fv__breadcrumb"
+            aria-label="パンくずリスト"
+          >
+            <ol class="p-works-single-fv__breadcrumb-list">
+              <li class="p-works-single-fv__breadcrumb-item">
+                <a href="./">ホーム</a>
+              </li>
+              <li class="p-works-single-fv__breadcrumb-item">
+                <a href="./works.html">施工事例</a>
+              </li>
+              <li
+                class="p-works-single-fv__breadcrumb-item"
+                aria-current="page"
+              >
+                船越小学校大規模改修工事
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <!-- 1. 工事概要 -->
+      <section class="p-works-detail__section p-works-detail__overview">
+        <div class="p-works-detail__overview-bg">
+          <div class="p-works-detail__inner l-inner">
+            <div class="p-works-detail__overview-grid">
+              <div class="p-works-detail__overview-content">
+                <div class="p-works-detail__heading-wrap">
+                  <h2 class="p-works-detail__heading">工事概要</h2>
+                  <img
+                    src="img/front/front-aboutline.png"
+                    alt=""
+                    class="p-works-detail__line"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <dl class="p-works-detail__table">
+                  <div class="p-works-detail__row">
+                    <dt class="p-works-detail__term">カテゴリー</dt>
+                    <dd class="p-works-detail__desc">学校・公共施設</dd>
+                  </div>
+                  <div class="p-works-detail__row">
+                    <dt class="p-works-detail__term">所在地</dt>
+                    <dd class="p-works-detail__desc">秋田県〇〇市</dd>
+                  </div>
+                  <div class="p-works-detail__row">
+                    <dt class="p-works-detail__term">竣工年月</dt>
+                    <dd class="p-works-detail__desc">〇〇〇〇年〇月</dd>
+                  </div>
+                  <div class="p-works-detail__row">
+                    <dt class="p-works-detail__term">工事概要</dt>
+                    <dd class="p-works-detail__desc">
+                      地域の子供たちが毎日笑顔で通える、小学校の大規模改修工事です。長年親しまれてきた校舎の魅力を活かしながら、安全で快適な最新の学習環境を整備しました。
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="p-works-detail__overview-media">
+                <img
+                  src="img/service/our-works01.jpg"
+                  alt="船越小学校大規模改修工事 外観"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 施工のポイント -->
+      <section class="p-works-detail__section p-works-detail__point">
+        <div class="p-works-detail__point-bg">
+          <div class="p-works-detail__inner l-inner">
+            <div class="p-works-detail__point-grid">
+              <div class="p-works-detail__point-media">
+                <div
+                  class="p-works-detail__point-photo p-works-detail__point-photo--left"
+                >
+                  <img
+                    src="img/works-single/works-single02.jpg"
+                    alt="施工のポイント 教室内観"
+                  />
+                </div>
+                <div
+                  class="p-works-detail__point-photo p-works-detail__point-photo--right"
+                >
+                  <img
+                    src="img/works-single/works-single03.jpg"
+                    alt="施工のポイント 校舎外観"
+                  />
+                </div>
+              </div>
+
+              <div class="p-works-detail__point-body">
+                <div class="p-works-detail__heading-wrap">
+                  <h2 class="p-works-detail__heading">施工のポイント</h2>
+                  <img
+                    src="img/front/front-aboutline.png"
+                    alt=""
+                    class="p-works-detail__line"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <h3 class="p-works-detail__point-lead">
+                  子供たちの未来に寄り添う、<br />
+                  安全性と快適性の両立。
+                </h3>
+
+                <p class="p-works-detail__point-text">
+                  児童の皆様が安心し快適に学べる空間づくりを目指し、耐震性の向上やバリアフリー設計に配慮しました。また、自然光を取り入れた明るい教室や、老朽化した設備の一新など、子供たちにやさしく、長く愛される学び舎を実現しました。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. フォトギャラリー -->
+      <section class="p-works-detail__section p-works-detail__gallery">
+        <div class="p-works-detail__inner l-inner">
+          <div class="p-works-detail__heading-wrap">
+            <h2 class="p-works-detail__heading">フォトギャラリー</h2>
+            <img
+              src="img/front/front-aboutline.png"
+              alt=""
+              class="p-works-detail__line"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div class="p-works-detail__gallery-grid">
+            <div
+              class="p-works-detail__gallery-item p-works-detail__gallery-item--large"
+            >
+              <img
+                src="img/works-single/works-single04.jpg"
+                alt="プール改修後の様子"
+              />
+            </div>
+            <div
+              class="p-works-detail__gallery-item p-works-detail__gallery-item--large"
+            >
+              <img
+                src="img/works-single/works-single05.jpg"
+                alt="体育館改修後の様子"
+              />
+            </div>
+
+            <div class="p-works-detail__gallery-item">
+              <img
+                src="img/works-single/works-single06.jpg"
+                alt="教室壁面施工中の様子"
+              />
+            </div>
+            <div class="p-works-detail__gallery-item">
+              <img
+                src="img/works-single/works-single07.jpg"
+                alt="教室改修中の様子"
+              />
+            </div>
+            <div class="p-works-detail__gallery-item">
+              <img src="img/works-single/works-single03.jpg" alt="校舎外観" />
+            </div>
+            <div class="p-works-detail__gallery-item">
+              <img
+                src="img/works-single/works-single09.jpg"
+                alt="内装下地施工中の様子"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 関連する施工事例 -->
+      <section class="p-works-detail__section p-works-detail__related">
+        <div class="p-works-detail__inner l-inner">
+          <div class="p-works-detail__related-header">
+            <div class="p-works-detail__heading-wrap">
+              <h2 class="p-works-detail__heading">関連する施工事例</h2>
+              <img
+                src="img/front/front-aboutline.png"
+                alt=""
+                class="p-works-detail__line"
+                aria-hidden="true"
+              />
+            </div>
+
+            <a href="/works/" class="p-works-detail__related-link">
+              <span>施工事例一覧へ</span>
+              <span class="c-btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="p-works-detail__related-slider">
+            <button
+              type="button"
+              class="p-works-detail__related-arrow p-works-detail__related-arrow--prev"
+              aria-label="前の施工事例へ"
+            >
+              <i class="fa-solid fa-angle-left" aria-hidden="true"></i>
+            </button>
+
+            <div class="p-works-detail__related-grid">
+              <article class="p-works-detail__related-card">
+                <a
+                  href="/works/detail/"
+                  class="p-works-detail__related-card-link"
+                >
+                  <div class="p-works-detail__related-thumb">
+                    <img
+                      src="img/works/works002.jpg"
+                      alt="船越こども園 新築工事"
+                    />
+                  </div>
+                  <div class="p-works-detail__related-body">
+                    <h3 class="p-works-detail__related-title">
+                      船越こども園 新築工事
+                    </h3>
+                    <div class="p-works-detail__related-meta">
+                      <span class="p-works-detail__related-tag"
+                        >学校・公共施設</span
+                      >
+                      <span
+                        class="p-works-detail__related-card-arrow"
+                        aria-hidden="true"
+                        >→</span
+                      >
+                    </div>
+                  </div>
+                </a>
+              </article>
+
+              <article class="p-works-detail__related-card">
+                <a
+                  href="/works/detail/"
+                  class="p-works-detail__related-card-link"
+                >
+                  <div class="p-works-detail__related-thumb">
+                    <img
+                      src="img/service/service01-1.jpg"
+                      alt="株式会社大野米店 定温倉庫建築工事"
+                    />
+                  </div>
+                  <div class="p-works-detail__related-body">
+                    <h3 class="p-works-detail__related-title">
+                      株式会社大野米店<br />
+                      定温倉庫建築工事
+                    </h3>
+                    <div class="p-works-detail__related-meta">
+                      <span class="p-works-detail__related-tag"
+                        >一般住宅・特殊建造物</span
+                      >
+                      <span
+                        class="p-works-detail__related-card-arrow"
+                        aria-hidden="true"
+                        >→</span
+                      >
+                    </div>
+                  </div>
+                </a>
+              </article>
+
+              <article class="p-works-detail__related-card">
+                <a
+                  href="/works/detail/"
+                  class="p-works-detail__related-card-link"
+                >
+                  <div class="p-works-detail__related-thumb">
+                    <img
+                      src="img/company/company-works.jpg"
+                      alt="株式会社大商金山牧場 秋田PC新築工事"
+                    />
+                  </div>
+                  <div class="p-works-detail__related-body">
+                    <h3 class="p-works-detail__related-title">
+                      株式会社大商金山牧場<br />
+                      秋田PC新築工事
+                    </h3>
+                    <div class="p-works-detail__related-meta">
+                      <span class="p-works-detail__related-tag"
+                        >一般住宅・特殊建造物</span
+                      >
+                      <span
+                        class="p-works-detail__related-card-arrow"
+                        aria-hidden="true"
+                        >→</span
+                      >
+                    </div>
+                  </div>
+                </a>
+              </article>
+            </div>
+
+            <button
+              type="button"
+              class="p-works-detail__related-arrow p-works-detail__related-arrow--next"
+              aria-label="次の施工事例へ"
+            >
+              <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 共通CTA：ともにつくる、秋田の未来。 -->
+      <section class="c-cta-future">
+        <!-- PC・Tab用の1枚背景画像 -->
+        <div class="c-cta-future__pc-bg" aria-hidden="true"></div>
+
+        <!-- SP版用の紺色背景・黄色い三角 -->
+        <div class="c-cta-future__sp-bg" aria-hidden="true">
+          <span class="c-cta-future__sp-yellow"></span>
+        </div>
+
+        <div class="c-cta-future__inner l-inner">
+          <!-- 左側：タイトル・リード・ボタン -->
+          <div class="c-cta-future__content">
+            <h2 class="c-cta-future__title">
+              <span class="c-cta-future__title-skew">
+                ともにつくる、<br />
+                秋田の未来。
+              </span>
+            </h2>
+
+            <p class="c-cta-future__lead">
+              地域の発展のために、私たちは挑戦し続けます。
+            </p>
+
+            <div class="c-cta-future__btn-wrap">
+              <a href="contact.html" class="c-cta-future__btn">
+                <span class="c-cta-future__btn-icon" aria-hidden="true">✉</span>
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SP版下段：人物＋現場画像（PC・Tabでは非表示） -->
+        <div class="c-cta-future__sp-visual">
+          <img
+            src="img/company/cta-right.png"
+            alt="ともにつくる、秋田の未来。"
+          />
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="l-footer" id="top">
+      <div class="l-footer__inner">
+        <div class="l-footer__top">
+          <!-- 左カラム：ロゴ・住所・連絡先・お問い合わせボタン -->
+          <div class="l-footer__info">
+            <a href="index.html" class="l-footer__logo">
+              <img src="img/sawakigumi-logowhite.svg" alt="株式会社 沢木組" />
+              <span class="l-footer__logo-text">株式会社 沢木組</span>
+            </a>
+            <p class="l-footer__address">
+              〒010-0000 秋田県秋田市〇〇町1丁目1-1<br />
+              TEL：0185-23-3434 FAX：0185-00-0000
+            </p>
+            <div class="l-footer__contact-wrap">
+              <a href="contact.html" class="l-footer__contact-btn">
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右カラム：6列のサイトマップ -->
+          <nav class="l-footer__nav" aria-label="フッターナビゲーション">
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="about.html">沢木組を知る</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="business.html">事業領域</a></li>
+                <li><a href="strength.html">沢木組の強み</a></li>
+                <li><a href="equipment.html">ICTと保有設備</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="company.html">会社案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="message.html">代表挨拶</a></li>
+                <li><a href="overview.html">会社概要</a></li>
+                <li><a href="history.html">沿革</a></li>
+                <li><a href="organization.html">組織図</a></li>
+                <li><a href="access.html">アクセス</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works-division.html">事業案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="architecture.html">建築部門</a></li>
+                <li><a href="civil.html">土木部門</a></li>
+                <li><a href="marine.html">海洋土木部門</a></li>
+                <li><a href="piping.html">管工事部門</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="voices.html">先輩社員の声</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="voices-arch.html">建築部</a></li>
+                <li><a href="voices-civil.html">土木部</a></li>
+                <li><a href="voices-marine.html">海洋土木作業員</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works.html">施工事例</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="works-medical.html">医療施設</a></li>
+                <li><a href="works-public.html">学校・公共施設</a></li>
+                <li><a href="works-building.html">ビル建設・商業空間</a></li>
+                <li><a href="works-housing.html">一般住宅・特殊建造物</a></li>
+                <li>
+                  <a href="works-infra.html">公共土木工事・港湾施設工事</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="recruit.html">採用情報</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="recruit-message.html">採用メッセージ</a></li>
+                <li><a href="recruit-voices.html">先輩社員の声</a></li>
+                <li><a href="recruit-jobs.html">募集職種</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <!-- 中段：サブリンク（横線＋縦区切り） -->
+        <div class="l-footer__sub">
+          <ul class="l-footer__sub-list">
+            <li><a href="news.html">お知らせ</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li><a href="privacy.html">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+
+        <!-- 最下部：コピーライト -->
+        <div class="l-footer__bottom">
+          <p class="l-footer__copyright">
+            &copy;2026 株式会社沢木組 All Rights Reserved.
+          </p>
+        </div>
+      </div>
+
+      <!-- 右下のトップへ戻るボタン -->
+      <a
+        href="index.html"
+        class="l-footer__pagetop"
+        aria-label="ページ上部へ戻る"
+      >
+        <span aria-hidden="true">∧</span>
+      </a>
+    </footer>
+
+    <!-- スクリプト読み込み -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
+      defer
+    ></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

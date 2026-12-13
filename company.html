@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ファビコン設定 -->
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/favicon.png" />
+
+    <!-- SEO初期設定 -->
+    <title>
+      株式会社 沢木組 ｜
+      秋田県の総合建設業（建築・土木・海洋土木・舗装・道路・水道設備）
+    </title>
+    <meta
+      name="description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。施工実績や企業情報などをご紹介します。"
+    />
+    <meta
+      name="keywords"
+      content="沢木組,秋田県,建設業,総合建設,土木,建築,舗装,水道設備,海洋土木"
+    />
+
+    <!-- canonical URL（※本番公開時は実際のページURLに変更） -->
+    <link rel="canonical" href="https://sawaki-g.co.jp/" />
+
+    <!-- 構造化データ：Organization -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "株式会社 沢木組",
+        "url": "https://sawaki-g.co.jp/",
+        "logo": "https://sawaki-g.co.jp/img/logo.png"
+      }
+    </script>
+
+    <!-- OGP設定 -->
+    <meta property="og:title" content="株式会社 沢木組 ｜ 秋田県の総合建設業" />
+    <meta
+      property="og:description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="株式会社 沢木組" />
+
+    <!-- Twitterカード設定 -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://sawaki-g.co.jp/" />
+    <meta
+      name="twitter:title"
+      content="株式会社 沢木組 ｜ 秋田県の総合建設業"
+    />
+    <meta
+      name="twitter:description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。"
+    />
+
+    <!-- 外部フォント・アイコン -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700;900&family=Noto+Serif+JP:wght@400;500;600;700;900&family=Roboto+Condensed:wght@400;500;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- SwiperのCSS（FVスライダー用） -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- メインCSS-->
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- header -->
+    <header class="l-header">
+      <div class="l-header__inner">
+        <div class="l-header__logo">
+          <a href="index.html">
+            <img src="img/sawakigumi-logo.svg" alt="株式会社 沢木組" />
+            <span class="l-header__logo-text">株式会社 沢木組</span>
+          </a>
+        </div>
+
+        <nav class="l-header__nav" id="js-nav">
+          <ul class="l-header__menu">
+            <li class="l-header__item">
+              <a href="about.html">沢木組を知る</a>
+            </li>
+            <li class="l-header__item"><a href="company.html">会社案内</a></li>
+            <li class="l-header__item"><a href="service.html">事業内容</a></li>
+            <li class="l-header__item">
+              <a href="staff.html">先輩社員の声</a>
+            </li>
+            <li class="l-header__item"><a href="works.html">施工事例</a></li>
+            <li class="l-header__item"><a href="news.html">お知らせ</a></li>
+          </ul>
+
+          <div class="l-header__btns">
+            <a href="recruit.html" class="c-btn c-btn--recruit">
+              <img src="img/peopleicon.svg" alt="" class="c-btn__icon" />
+              採用情報
+            </a>
+            <a href="contact.html" class="c-btn c-btn--contact">
+              <i class="fa-regular fa-envelope"></i> お問い合わせ
+            </a>
+          </div>
+        </nav>
+
+        <!-- ハンバーガーメニュー -->
+        <button
+          class="l-header__hamburger"
+          id="js-hamburger"
+          aria-label="メニューを開閉する"
+        >
+          <span class="l-header__hamburger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <!-- メニュー展開時の背景マスク -->
+        <div class="l-header__mask" id="js-mask"></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 下層fv（会社案内） -->
+      <section class="p-company-fv">
+        <!-- 左側あしらい -->
+        <div class="p-company-fv__deco" aria-hidden="true">
+          <img src="img/company/company-fv-deco.svg" alt="" />
+        </div>
+
+        <!-- SP用：上部メイン画像 -->
+        <div class="p-company-fv__sp-media">
+          <img
+            src="img/company/company-fv__sp.jpg"
+            alt="現場で働く社員たちの様子"
+          />
+        </div>
+
+        <!-- SP用：右下あしらい -->
+        <div class="p-company-fv__sp-deco" aria-hidden="true">
+          <img src="img/front/front-fv__spdeco.png" alt="" />
+        </div>
+
+        <div class="p-company-fv__inner l-inner">
+          <div class="p-company-fv__text-box">
+            <p class="p-company-fv__en">COMPANY PROFILE</p>
+            <h1 class="p-company-fv__title">会社案内</h1>
+            <p class="p-company-fv__lead">
+              人と地域の未来をつくる、<br />
+              確かな基盤がここにある。
+            </p>
+            <img
+              src="img/front/front-aboutline.png"
+              alt=""
+              aria-hidden="true"
+              class="p-company-fv__line"
+            />
+            <p class="p-company-fv__text">
+              株式会社沢木組は、<br />
+              秋田の豊かな自然と<br class="sp-only" />人々の暮らしを支える<br />
+              総合建設会社です。
+            </p>
+          </div>
+
+          <!-- パンくずリスト（inner内の左下） -->
+          <nav class="p-company-fv__breadcrumb" aria-label="パンくずリスト">
+            <ol class="p-company-fv__breadcrumb-list">
+              <li class="p-company-fv__breadcrumb-item">
+                <a href="index.html">ホーム</a>
+              </li>
+              <li class="p-company-fv__breadcrumb-item" aria-current="page">
+                会社案内
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <nav class="p-company-subnav" aria-label="会社案内ページ内ナビゲーション">
+        <div class="l-inner">
+          <ul class="p-company-subnav__list">
+            <li class="p-company-subnav__item">
+              <a href="#greeting">代表挨拶</a>
+            </li>
+            <li class="p-company-subnav__item">
+              <a href="#overview">会社概要</a>
+            </li>
+            <li class="p-company-subnav__item">
+              <a href="#history">沿革</a>
+            </li>
+            <li class="p-company-subnav__item">
+              <a href="#organization">組織図</a>
+            </li>
+            <li class="p-company-subnav__item">
+              <a href="#access">アクセス</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- 代表挨拶 -->
+      <section id="greeting" class="p-company-greeting">
+        <div class="p-company-greeting__bg-wrap" aria-hidden="true">
+          <img
+            src="img/company/ceo.jpg"
+            alt=""
+            class="p-company-greeting__bg-img"
+          />
+          <div class="p-company-greeting__message">
+            <img
+              src="img/company/ceo-message.png"
+              alt="つくるのは、人の暮らしとこのまちの明日。"
+            />
+          </div>
+          <div class="p-company-greeting__signature">
+            <span class="p-company-greeting__role">代表取締役</span>
+            <img
+              src="img/company/ceo-name.png"
+              alt="沢木則明"
+              class="p-company-greeting__name"
+            />
+          </div>
+        </div>
+
+        <div class="p-company-greeting__inner l-inner">
+          <div class="p-company-greeting__content">
+            <div class="c-section-head">
+              <p class="c-section-head__en">PRESIDENT MESSAGE</p>
+              <h2 class="c-section-head__title">代表挨拶</h2>
+              <img
+                src="img/front/front-aboutline.png"
+                alt=""
+                aria-hidden="true"
+                class="c-section-head__line"
+              />
+            </div>
+
+            <h3 class="p-company-greeting__heading">
+              人を育て<br />
+              地域の未来を築く
+            </h3>
+
+            <div class="p-company-greeting__body">
+              <p class="p-company-greeting__text">
+                私たち沢木組は、昭和26年4月創設以来、<br class="pc-only" />
+                秋田の地で総合建設業として歩みを重ねてまいりました。
+              </p>
+              <p class="p-company-greeting__text">
+                地域の皆様の信頼に支えられ、インフラ整備やまちづくりを<br
+                  class="pc-only"
+                />
+                通じて、安心して暮らせる社会の実現のに貢献することが<br
+                  class="pc-only"
+                />
+                私たちの使命です。
+              </p>
+              <p class="p-company-greeting__text">
+                これからも人を育て、技術を磨き、地域とともに<br
+                  class="pc-only"
+                />
+                持続可能な未来を築いてまいります。
+              </p>
+            </div>
+          </div>
+
+          <div class="p-company-greeting__sp-media">
+            <img src="img/company/ceo.jpg" alt="代表取締役 沢木則明" />
+            <div class="p-company-greeting__sp-message">
+              <img
+                src="img/company/ceo-message.png"
+                alt="つくるのは、人の暮らしとこのまちの明日。"
+              />
+            </div>
+            <div class="p-company-greeting__sp-signature">
+              <span class="p-company-greeting__role">代表取締役</span>
+              <img
+                src="img/company/ceo-name.png"
+                alt="沢木則明"
+                class="p-company-greeting__name"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 会社概要 -->
+      <section id="overview" class="p-company-overview">
+        <div class="p-company-overview__left-img">
+          <img src="img/company/profile02.png" alt="現場での打ち合わせ風景" />
+        </div>
+
+        <div class="p-company-overview__inner l-inner">
+          <div class="p-company-overview__left">
+            <div class="c-section-head">
+              <p class="c-section-head__en">COMPANY PROFILE</p>
+              <h2 class="c-section-head__title">会社概要</h2>
+              <img
+                src="img/front/front-aboutline.png"
+                alt=""
+                aria-hidden="true"
+                class="c-section-head__line"
+              />
+            </div>
+
+            <p class="p-company-overview__lead">
+              株式会社沢木組の基本情報を<br class="pc-only" />
+              ご紹介します。地域に根差した<br class="pc-only" />
+              総合建設業として、<br class="pc-only" />
+              確かな実績を重ねています。
+            </p>
+
+            <!-- SP版のみ：見出しのすぐ下に表示する画像 -->
+            <div class="p-company-overview__sp-left-img">
+              <img
+                src="img/company/profile02.png"
+                alt="現場での打ち合わせ風景"
+              />
+            </div>
+          </div>
+
+          <div class="p-company-overview__center">
+            <dl class="p-company-overview__list">
+              <div class="p-company-overview__row">
+                <dt class="p-company-overview__term">会社名</dt>
+                <dd class="p-company-overview__desc">株式会社沢木組</dd>
+              </div>
+              <div class="p-company-overview__row">
+                <dt class="p-company-overview__term">代表者</dt>
+                <dd class="p-company-overview__desc">代表取締役 沢木則明</dd>
+              </div>
+              <div class="p-company-overview__row">
+                <dt class="p-company-overview__term">創業</dt>
+                <dd class="p-company-overview__desc">昭和26年4月創設</dd>
+              </div>
+              <div class="p-company-overview__row">
+                <dt class="p-company-overview__term">本社所在地</dt>
+                <dd class="p-company-overview__desc">
+                  秋田県秋田市〇〇町1丁目1-1
+                </dd>
+              </div>
+              <div class="p-company-overview__row">
+                <dt class="p-company-overview__term">事業内容</dt>
+                <dd class="p-company-overview__desc">
+                  土木工事、建築工事、インフラ整備、維持管理、<br
+                    class="pc-only"
+                  />
+                  地域開発事業、その他建設工事に関する一切の事業
+                </dd>
+              </div>
+              <div class="p-company-overview__row">
+                <dt class="p-company-overview__term">従業員数</dt>
+                <dd class="p-company-overview__desc">
+                  〇〇〇名(2026年4月現在)
+                </dd>
+              </div>
+              <div class="p-company-overview__row">
+                <dt class="p-company-overview__term">建設業許可</dt>
+                <dd class="p-company-overview__desc">
+                  秋田県知事（特-1）第5082号
+                </dd>
+              </div>
+              <div class="p-company-overview__row">
+                <dt class="p-company-overview__term">関連会社</dt>
+                <dd class="p-company-overview__desc">沢木組安全協力会 他</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="p-company-overview__right">
+            <div class="p-company-overview__right-img">
+              <img src="img/company/profile01.jpg" alt="重機作業の様子" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 沿革 -->
+      <section id="history" class="p-company-history">
+        <div class="p-company-history__left-img">
+          <img
+            src="img/company/history01.jpg"
+            alt="地域のインフラとして架かる橋"
+          />
+        </div>
+
+        <div class="p-company-history__inner l-inner">
+          <!-- 左カラム：共通見出し＋説明文 -->
+          <div class="p-company-history__left">
+            <div class="c-section-head">
+              <p class="c-section-head__en">HISTORY</p>
+              <h2 class="c-section-head__title">沿革</h2>
+              <img
+                src="img/front/front-aboutline.png"
+                alt=""
+                aria-hidden="true"
+                class="c-section-head__line"
+              />
+            </div>
+
+            <p class="p-company-history__lead">
+              70年以上にわたり、<br class="pc-only" />
+              地域とともに歩んできた<br class="pc-only" />
+              沢木組のあゆみをご紹介します。
+            </p>
+
+            <div class="p-company-history__sp-left-img">
+              <img
+                src="img/company/history01.jpg"
+                alt="地域のインフラとして架かる橋"
+              />
+            </div>
+          </div>
+
+          <!-- 中央カラム：年表タイムライン -->
+          <div class="p-company-history__center">
+            <dl class="p-company-history__timeline">
+              <div class="p-company-history__item">
+                <dt class="p-company-history__year">昭和26年4月</dt>
+                <dd class="p-company-history__detail">株式会社沢木組創設</dd>
+              </div>
+              <div class="p-company-history__item">
+                <dt class="p-company-history__year">昭和40年</dt>
+                <dd class="p-company-history__detail">
+                  地域のインフラ整備に本格参入
+                </dd>
+              </div>
+              <div class="p-company-history__item">
+                <dt class="p-company-history__year">昭和50年</dt>
+                <dd class="p-company-history__detail">建築工事部門を拡充</dd>
+              </div>
+              <div class="p-company-history__item">
+                <dt class="p-company-history__year">平成元年</dt>
+                <dd class="p-company-history__detail">
+                  公共工事の実績を重ね、地域の発展に貢献
+                </dd>
+              </div>
+              <div class="p-company-history__item">
+                <dt class="p-company-history__year">平成15年</dt>
+                <dd class="p-company-history__detail">
+                  ISO認証を取得し、品質・環境管理を強化
+                </dd>
+              </div>
+              <div class="p-company-history__item">
+                <dt class="p-company-history__year">平成25年</dt>
+                <dd class="p-company-history__detail">
+                  地域の防災・減災事業に積極的に取り組む
+                </dd>
+              </div>
+              <div class="p-company-history__item">
+                <dt class="p-company-history__year">令和元年</dt>
+                <dd class="p-company-history__detail">
+                  次世代の人材育成に向けた取り組みを開始
+                </dd>
+              </div>
+              <div class="p-company-history__item">
+                <dt class="p-company-history__year">令和5年</dt>
+                <dd class="p-company-history__detail">創立70周年を迎える</dd>
+              </div>
+              <div class="p-company-history__item">
+                <dt class="p-company-history__year">これからも</dt>
+                <dd class="p-company-history__detail">
+                  地域とともに、持続可能な未来をつくっていきます
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- 右カラム：縦並び写真3枚 -->
+          <div class="p-company-history__right">
+            <div class="p-company-history__photo">
+              <img src="img/company/history02.jpg" alt="施工現場の重機" />
+            </div>
+            <div class="p-company-history__photo">
+              <img src="img/company/history03.jpg" alt="建築・施設工事の様子" />
+            </div>
+            <div class="p-company-history__photo">
+              <img
+                src="img/company/history04.jpg"
+                alt="整備された道路インフラ"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 組織図 -->
+      <section id="organization" class="p-company-organization">
+        <!-- 背景画像 -->
+        <div class="p-company-organization__bg" aria-hidden="true">
+          <img src="img/company/organization-bg.jpg" alt="" />
+        </div>
+
+        <div class="p-company-organization__inner l-inner">
+          <!-- 左カラム：見出し＋説明文＋ボタン -->
+          <div class="p-company-organization__left">
+            <div class="c-section-head">
+              <p class="c-section-head__en">ORGANIZATION</p>
+              <h2 class="c-section-head__title">組織図</h2>
+              <img
+                src="img/front/front-aboutline.png"
+                alt=""
+                aria-hidden="true"
+                class="c-section-head__line"
+              />
+            </div>
+
+            <p class="p-company-organization__lead">
+              各部門が連携し、総合力で<br class="pc-only" />
+              地域の課題に取り組んでいます。
+            </p>
+
+            <div class="p-company-organization__btn-wrap">
+              <a
+                href="#organization-detail"
+                class="p-company-organization__btn c-btn-box"
+              >
+                <span>組織図の詳細を見る</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右カラム：組織図画像 -->
+          <div class="p-company-organization__right">
+            <div class="p-company-organization__chart">
+              <img
+                src="img/company/organization02.png"
+                alt="株式会社沢木組 組織図"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- アクセス -->
+      <section id="access" class="p-company-access">
+        <div class="p-company-access__inner l-inner">
+          <!-- 左カラム：見出し＋説明文＋ボタン -->
+          <div class="p-company-access__left">
+            <div class="c-section-head">
+              <p class="c-section-head__en">ACCESS</p>
+              <h2 class="c-section-head__title">アクセス</h2>
+              <img
+                src="img/front/front-aboutline.png"
+                alt=""
+                aria-hidden="true"
+                class="c-section-head__line"
+              />
+            </div>
+
+            <p class="p-company-access__lead">
+              本社へのアクセス方法を<br class="pc-only" />
+              ご案内します。<br class="pc-only" />地域に根差した 活動拠点<br
+                class="pc-only"
+              />として、皆様をお待ちして<br class="pc-only" />おります。
+            </p>
+
+            <div class="p-company-access__btn-wrap">
+              <a
+                href="https://maps.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-company-access__btn c-btn-box"
+              >
+                <span>Googleマップで見る</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 中央エリア：社屋写真＋住所・交通手段 -->
+          <div class="p-company-access__center">
+            <div class="p-company-access__photo">
+              <img src="img/front/honsya.jpg" alt="株式会社沢木組 社屋" />
+            </div>
+
+            <div class="p-company-access__info">
+              <div class="p-company-access__address-block">
+                <h3 class="p-company-access__company">株式会社 沢木組</h3>
+                <p class="p-company-access__address">
+                  〒000-0000<br />
+                  秋田県秋田市〇〇丁1丁目1-1
+                </p>
+              </div>
+
+              <ul class="p-company-access__transport">
+                <li class="p-company-access__transport-item">
+                  <span class="p-company-access__icon" aria-hidden="true">
+                    <i class="fa-solid fa-car"></i>
+                  </span>
+                  <div class="p-company-access__transport-body">
+                    <p class="p-company-access__transport-title">
+                      お車でお越しの方
+                    </p>
+                    <p class="p-company-access__transport-text">
+                      秋田自動車道 秋田中央ICから約15分
+                    </p>
+                  </div>
+                </li>
+
+                <li class="p-company-access__transport-item">
+                  <span class="p-company-access__icon" aria-hidden="true">
+                    <i class="fa-solid fa-bus"></i>
+                  </span>
+                  <div class="p-company-access__transport-body">
+                    <p class="p-company-access__transport-title">
+                      バスでお越しの方
+                    </p>
+                    <p class="p-company-access__transport-text">
+                      秋田駅西口から路線バスで約25分
+                    </p>
+                  </div>
+                </li>
+
+                <li class="p-company-access__transport-item">
+                  <span class="p-company-access__icon" aria-hidden="true">
+                    <i class="fa-solid fa-train"></i>
+                  </span>
+                  <div class="p-company-access__transport-body">
+                    <p class="p-company-access__transport-title">
+                      電車でお越しの方
+                    </p>
+                    <p class="p-company-access__transport-text">
+                      JR秋田駅から約20分
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 右カラム：Googleマップ -->
+          <div class="p-company-access__right">
+            <div class="p-company-access__map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3061.376877805304!2d139.84932981205824!3d39.88819357141054!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f902271b4d3c95d%3A0x8276c5853250614f!2z44ix5rKi5pyo57WE!5e0!3m2!1sja!2sjp!4v1797138729174!5m2!1sja!2sjp"
+                width="600"
+                height="450"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                title="株式会社沢木組 周辺地図"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 関連リンク -->
+      <section class="p-related-links">
+        <span class="p-related-links__triangle" aria-hidden="true"></span>
+
+        <!-- 背景の斜めパネル -->
+        <div class="p-related-links__bg" aria-hidden="true"></div>
+
+        <div class="p-related-links__inner l-inner">
+          <!-- 左カラム：黄色いライン＋見出し＋説明文 -->
+          <div class="p-related-links__head">
+            <span class="p-related-links__line" aria-hidden="true"></span>
+            <h3 class="p-related-links__title">関連リンク</h3>
+            <p class="p-related-links__lead">
+              沢木組の取り組みを<br class="pc-only" />
+              より深く知っていただくための<br class="pc-only" />
+              リンク集です。
+            </p>
+          </div>
+
+          <!-- 右カラム：4枚のリンクカード -->
+          <div class="p-related-links__list">
+            <a href="business.html" class="p-related-links__card">
+              <div class="p-related-links__thumb">
+                <img src="img/company/link01.jpg" alt="事業案内" />
+              </div>
+              <div class="p-related-links__body">
+                <span class="p-related-links__label">事業案内</span>
+                <span class="p-related-links__arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+
+            <a href="works.html" class="p-related-links__card">
+              <div class="p-related-links__thumb">
+                <img src="img/company/company-works.jpg" alt="施工事例" />
+              </div>
+              <div class="p-related-links__body">
+                <span class="p-related-links__label">施工事例</span>
+                <span class="p-related-links__arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+
+            <a href="recruit.html" class="p-related-links__card">
+              <div class="p-related-links__thumb">
+                <img src="img/front/front-recuruit.jpg" alt="採用情報" />
+              </div>
+              <div class="p-related-links__body">
+                <span class="p-related-links__label">採用情報</span>
+                <span class="p-related-links__arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+
+            <a href="contact.html" class="p-related-links__card">
+              <div class="p-related-links__thumb">
+                <img src="img/company/company-contact.jpg" alt="お問い合わせ" />
+              </div>
+              <div class="p-related-links__body">
+                <span class="p-related-links__label">お問い合わせ</span>
+                <span class="p-related-links__arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 共通CTA：ともにつくる、秋田の未来。 -->
+      <section class="c-cta-future">
+        <!-- PC・Tab用の1枚背景画像 -->
+        <div class="c-cta-future__pc-bg" aria-hidden="true"></div>
+
+        <!-- SP版用の紺色背景・黄色い三角 -->
+        <div class="c-cta-future__sp-bg" aria-hidden="true">
+          <span class="c-cta-future__sp-yellow"></span>
+        </div>
+
+        <div class="c-cta-future__inner l-inner">
+          <!-- 左側：タイトル・リード・ボタン -->
+          <div class="c-cta-future__content">
+            <h2 class="c-cta-future__title">
+              <span class="c-cta-future__title-skew">
+                ともにつくる、<br />
+                秋田の未来。
+              </span>
+            </h2>
+
+            <p class="c-cta-future__lead">
+              地域の発展のために、私たちは挑戦し続けます。
+            </p>
+
+            <div class="c-cta-future__btn-wrap">
+              <a href="contact.html" class="c-cta-future__btn">
+                <span class="c-cta-future__btn-icon" aria-hidden="true">✉</span>
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="c-cta-future__sp-visual">
+          <img
+            src="img/company/cta-right.png"
+            alt="ともにつくる、秋田の未来。"
+          />
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="l-footer" id="top">
+      <div class="l-footer__inner">
+        <div class="l-footer__top">
+          <!-- 左カラム：ロゴ・住所・連絡先・お問い合わせボタン -->
+          <div class="l-footer__info">
+            <a href="index.html" class="l-footer__logo">
+              <img src="img/sawakigumi-logowhite.svg" alt="株式会社 沢木組" />
+              <span class="l-footer__logo-text">株式会社 沢木組</span>
+            </a>
+            <p class="l-footer__address">
+              〒010-0000 秋田県秋田市〇〇町1丁目1-1<br />
+              TEL：0185-23-3434 FAX：0185-00-0000
+            </p>
+            <div class="l-footer__contact-wrap">
+              <a href="contact.html" class="l-footer__contact-btn">
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右カラム：6列のサイトマップ -->
+          <nav class="l-footer__nav" aria-label="フッターナビゲーション">
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="about.html">沢木組を知る</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="business.html">事業領域</a></li>
+                <li><a href="strength.html">沢木組の強み</a></li>
+                <li><a href="equipment.html">ICTと保有設備</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="company.html">会社案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="message.html">代表挨拶</a></li>
+                <li><a href="overview.html">会社概要</a></li>
+                <li><a href="history.html">沿革</a></li>
+                <li><a href="organization.html">組織図</a></li>
+                <li><a href="access.html">アクセス</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works-division.html">事業案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="architecture.html">建築部門</a></li>
+                <li><a href="civil.html">土木部門</a></li>
+                <li><a href="marine.html">海洋土木部門</a></li>
+                <li><a href="piping.html">管工事部門</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="voices.html">先輩社員の声</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="voices-arch.html">建築部</a></li>
+                <li><a href="voices-civil.html">土木部</a></li>
+                <li><a href="voices-marine.html">海洋土木作業員</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works.html">施工事例</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="works-medical.html">医療施設</a></li>
+                <li><a href="works-public.html">学校・公共施設</a></li>
+                <li><a href="works-building.html">ビル建設・商業空間</a></li>
+                <li><a href="works-housing.html">一般住宅・特殊建造物</a></li>
+                <li>
+                  <a href="works-infra.html">公共土木工事・港湾施設工事</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="recruit.html">採用情報</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="recruit-message.html">採用メッセージ</a></li>
+                <li><a href="recruit-voices.html">先輩社員の声</a></li>
+                <li><a href="recruit-jobs.html">募集職種</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <!-- 中段：サブリンク（横線＋縦区切り） -->
+        <div class="l-footer__sub">
+          <ul class="l-footer__sub-list">
+            <li><a href="news.html">お知らせ</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li><a href="privacy.html">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+
+        <!-- 最下部：コピーライト -->
+        <div class="l-footer__bottom">
+          <p class="l-footer__copyright">
+            &copy;2026 株式会社沢木組 All Rights Reserved.
+          </p>
+        </div>
+      </div>
+
+      <!-- 右下のトップへ戻るボタン -->
+      <a
+        href="index.html"
+        class="l-footer__pagetop"
+        aria-label="ページ上部へ戻る"
+      >
+        <span aria-hidden="true">∧</span>
+      </a>
+    </footer>
+
+    <!-- スクリプト読み込み -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
+      defer
+    ></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

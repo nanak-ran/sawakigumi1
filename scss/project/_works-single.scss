@@ -1,0 +1,949 @@
+@use "../global" as *;
+
+// ==========================================
+// 施工事例 詳細 FV
+// ==========================================
+.p-works-single-fv {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  min-height: 30rem;
+  max-height: 100vh;
+  max-height: 100svh;
+  margin-bottom: 0;
+  overflow: hidden;
+  background-color: #fff;
+  background-image: url("../img/works-single/works-single-fv.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right center;
+
+  @include tab {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    min-height: 28rem;
+    max-height: 100vh;
+    max-height: 100svh;
+    background-position: 85% center;
+  }
+
+  @include sp {
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    background-image: none;
+    background-color: #fff;
+  }
+
+  &__deco {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+
+    @include sp {
+      display: none;
+    }
+
+    img {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      object-position: left top;
+    }
+  }
+
+  &__sp-media {
+    display: none;
+
+    @include sp {
+      display: block;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  &__sp-deco {
+    display: none;
+
+    @include sp {
+      display: block;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 18rem;
+      z-index: 1;
+      pointer-events: none;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    padding-top: 8.5rem;
+    padding-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    @include tab {
+      padding-top: 8rem;
+      padding-bottom: 2rem;
+    }
+
+    @include sp {
+      position: static;
+      height: auto;
+      padding-top: 1.75rem;
+      padding-bottom: 2rem;
+      gap: 1.5rem;
+    }
+  }
+
+  &__text-box {
+    max-width: 48rem;
+
+    @include tab {
+      max-width: 30rem;
+    }
+
+    @include sp {
+      position: static;
+      max-width: 100%;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    transform: skewX(-4deg);
+    transform-origin: left bottom;
+
+    @include tab {
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    @include sp {
+      position: absolute;
+      top: 6.25rem;
+      left: 1.25rem;
+      z-index: 5;
+      gap: 0.5rem;
+      margin-bottom: 0;
+    }
+  }
+
+  &__eyebrow-text {
+    font-family: $font-zen;
+    font-size: 1.5rem; // 24px
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: $color-main;
+    text-shadow:
+      0.0625rem 0.0625rem 0 #fff,
+      -0.0625rem 0.0625rem 0 #fff,
+      0.0625rem -0.0625rem 0 #fff,
+      -0.0625rem -0.0625rem 0 #fff,
+      0 0.0625rem 0 #fff,
+      0.0625rem 0 0 #fff,
+      0 -0.0625rem 0 #fff,
+      -0.0625rem 0 0 #fff;
+
+    @include tab {
+      font-size: 1.125rem;
+    }
+
+    @include sp {
+      font-size: 0.8rem;
+    }
+  }
+
+  &__eyebrow-line {
+    display: block;
+    width: auto;
+    height: auto;
+
+    @include tab {
+      max-width: 2.5rem;
+    }
+
+    @include sp {
+      max-width: 2rem;
+    }
+  }
+
+  &__title {
+    display: block;
+    font-family: $font-zen;
+    font-size: 5.3125rem; // 85px
+    font-weight: $fw-black;
+    line-height: 1.18;
+    color: $color-text-main;
+    margin-bottom: 1.25rem;
+    transform: skewX(-10deg);
+    transform-origin: left bottom;
+    text-shadow:
+      0.125rem 0.125rem 0 #fff,
+      -0.125rem 0.125rem 0 #fff,
+      0.125rem -0.125rem 0 #fff,
+      -0.125rem -0.125rem 0 #fff,
+      0 0.125rem 0 #fff,
+      0.125rem 0 0 #fff,
+      0 -0.125rem 0 #fff,
+      -0.125rem 0 0 #fff;
+
+    @include tab {
+      font-size: 2.75rem;
+      margin-bottom: 1rem;
+    }
+
+    @include sp {
+      position: absolute;
+      top: 8rem;
+      left: 1.25rem;
+      z-index: 5;
+      max-width: calc(100% - 2.5rem);
+      font-size: 1.875rem;
+      line-height: 1.25;
+      margin-bottom: 0;
+      text-shadow:
+        0.08rem 0.08rem 0 #fff,
+        -0.08rem 0.08rem 0 #fff,
+        0.08rem -0.08rem 0 #fff,
+        -0.08rem -0.08rem 0 #fff;
+    }
+  }
+
+  &__category {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: $font-zen;
+    font-size: 1.5rem; // 24px
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: #fff;
+    background-color: $color-sub;
+    padding: 0.4rem 1.75rem;
+    border-radius: 9999px;
+    margin-bottom: 1.25rem;
+
+    @include tab {
+      font-size: 1.125rem;
+      padding: 0.35rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 1rem;
+      padding: 0.3rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  &__text {
+    font-size: 1.25rem;
+    font-weight: $fw-medium;
+    line-height: 1.7;
+    color: $color-text-main;
+    margin-bottom: 1.25rem;
+
+    @include tab {
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-bottom: 1rem;
+    }
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__breadcrumb {
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    color: $color-text-sub;
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 0.8rem;
+    }
+  }
+
+  &__breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: $fw-bold;
+    color: $color-text-sub;
+
+    &:not(:last-child)::after {
+      content: ">";
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+    }
+
+    a {
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-main;
+      }
+    }
+
+    &[aria-current="page"] {
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+    }
+  }
+}
+
+// ==========================================
+// 施工事例 詳細ページ：工事概要・施工のポイント
+// ==========================================
+.p-works-detail {
+  &__section {
+    width: 100%;
+    margin-top: 3.75rem; // 60px
+
+    @include tab {
+      margin-top: 2rem;
+    }
+  }
+
+  &__inner {
+    @include inner;
+  }
+
+  &__heading-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+
+    @include sp {
+      gap: 0.875rem;
+      margin-bottom: 0.875rem;
+    }
+  }
+
+  &__heading {
+    font-size: 2.5rem;
+    font-weight: $fw-bold;
+    line-height: 1.25;
+    color: $color-main;
+
+    @include tab {
+      font-size: 1.75rem;
+    }
+
+    @include sp {
+      font-size: 1.4rem;
+    }
+  }
+
+  &__line {
+    display: block;
+    width: 6rem;
+    height: auto;
+    flex-shrink: 0;
+
+    @include sp {
+      width: 4.5rem;
+    }
+  }
+
+  &__overview {
+    position: relative;
+    overflow-x: clip;
+  }
+
+  &__overview-bg {
+    position: relative;
+    background-color: #ecf5fd;
+    padding-block: 0;
+    clip-path: polygon(
+      clamp(3rem, 6vw, 6.5rem) 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 46%
+    );
+
+    @include tab {
+      clip-path: none;
+    }
+
+    @include sp {
+      padding-bottom: 1.5rem;
+      clip-path: none;
+    }
+  }
+
+  &__overview-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: stretch;
+
+    @include tab {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+  }
+
+  &__overview-content {
+    min-width: 0;
+    padding-block: 2rem;
+    padding-left: clamp(1rem, 2.5vw, 2.5rem);
+
+    @include tab {
+      padding-top: 2rem;
+      padding-bottom: 0;
+      padding-left: 0;
+    }
+
+    @include sp {
+      padding-top: 1.5rem;
+      padding-bottom: 0;
+      padding-left: 0;
+    }
+  }
+
+  &__table {
+    width: 100%;
+    background-color: $color-bg-base;
+    border-radius: 0.375rem;
+    overflow: hidden;
+  }
+
+  &__row {
+    display: flex;
+    border-bottom: 1px solid $line-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @include sp {
+      flex-direction: column;
+    }
+  }
+
+  &__term {
+    width: 8.5rem;
+    flex-shrink: 0;
+    padding: 0.5rem 1.25rem;
+    background-color: rgba(236, 245, 253, 0.55);
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    color: $color-main;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    @include sp {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 0.5rem 1rem;
+    }
+  }
+
+  &__desc {
+    flex: 1;
+    padding: 0.5rem 1.25rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: $color-text-main;
+
+    @include sp {
+      padding: 0.5rem 1rem;
+    }
+  }
+
+  &__overview-media {
+    position: relative;
+    min-height: 100%;
+    margin-right: calc((100vw - 100%) / -2);
+    clip-path: polygon(4.5rem 0, 100% 0, calc(100% - 2.25rem) 100%, 0 100%);
+    overflow: hidden;
+
+    img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include tab {
+      margin-right: 0;
+      min-height: 0;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      clip-path: none;
+
+      img {
+        position: static;
+      }
+    }
+
+    @include sp {
+      clip-path: none;
+    }
+  }
+
+  &__point {
+    position: relative;
+    overflow-x: clip;
+  }
+
+  &__point-bg {
+    position: relative;
+    background-color: #ecf5fd;
+    padding-block: 0;
+    clip-path: polygon(4.5rem 0, 100% 0, 100% 100%, 0 100%);
+
+    @include tab {
+      padding-block: 2rem;
+      clip-path: none;
+    }
+
+    @include sp {
+      padding-block: 1.5rem;
+      clip-path: none;
+    }
+  }
+
+  &__point-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: stretch;
+
+    @include tab {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+  }
+
+  &__point-media {
+    --bleed: calc(max(0px, calc((100vw - 80rem) / 2)) + 1.25rem);
+
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    margin-left: calc(var(--bleed) * -1);
+    width: calc(100% + var(--bleed));
+    min-height: 21rem;
+
+    @include tab {
+      order: 2;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-left: 0;
+      width: 100%;
+      min-height: 0;
+    }
+
+    @include sp {
+      order: 2;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  &__point-photo {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+
+    @include tab {
+      height: auto;
+      aspect-ratio: 16 / 10;
+    }
+
+    img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+
+      @include tab {
+        position: static;
+      }
+    }
+  }
+
+  &__point-photo--left {
+    flex: 1 1 0;
+    min-width: 0;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 3rem) 100%, 0 100%);
+
+    @include tab {
+      flex: none;
+      clip-path: none;
+    }
+  }
+
+  &__point-photo--right {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-left: -2.75rem;
+    clip-path: polygon(3rem 0, 100% 0, calc(100% - 3rem) 100%, 0 100%);
+
+    @include tab {
+      flex: none;
+      margin-left: 0;
+      clip-path: none;
+    }
+  }
+
+  &__point-body {
+    min-width: 0;
+    padding-block: 2.5rem;
+
+    @include tab {
+      order: 1;
+      padding-block: 0;
+    }
+  }
+
+  &__point-lead {
+    font-size: 1.8rem;
+    font-weight: $fw-bold;
+    line-height: 1.45;
+    color: $color-sub;
+    margin-bottom: 1rem;
+
+    @include tab {
+      font-size: 1.5rem;
+    }
+
+    @include sp {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__point-text {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: $color-text-main;
+  }
+}
+
+.p-works-detail {
+  // ------------------------------------------
+  // 3. フォトギャラリー
+  // ------------------------------------------
+  &__gallery {
+    position: relative;
+  }
+
+  &__gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+
+    @include tab {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.875rem;
+    }
+
+    @include sp {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+
+  &__gallery-item {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+
+    &--large {
+      grid-column: span 2;
+      aspect-ratio: 16 / 9;
+
+      @include sp {
+        grid-column: span 1;
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.p-works-detail {
+  // ------------------------------------------
+  // 4. 関連する施工事例
+  // ------------------------------------------
+  &__related {
+    position: relative;
+    padding-bottom: 0;
+
+    @include sp {
+      padding-bottom: 0;
+    }
+  }
+
+  &__related-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    .p-works-detail__heading-wrap {
+      margin-bottom: 0;
+      min-width: 0;
+    }
+
+    .p-works-detail__heading {
+      white-space: nowrap;
+    }
+
+    @include sp {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+
+      .p-works-detail__heading-wrap {
+        gap: 0.5rem;
+      }
+
+      .p-works-detail__heading {
+        font-size: 1.25rem;
+      }
+
+      .p-works-detail__line {
+        width: 2.5rem;
+      }
+
+      .p-works-detail__related-link {
+        align-self: flex-end;
+      }
+    }
+  }
+
+  &__related-link {
+    @include btn-underline();
+    flex-shrink: 0;
+  }
+
+  &__related-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-inline: 3rem;
+
+    @include sp {
+      padding-inline: 2.25rem;
+    }
+  }
+
+  &__related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.125rem;
+    width: 100%;
+
+    @include tab {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @include sp {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  &__related-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 1px solid $color-main;
+    background-color: $color-bg-base;
+    color: $color-main;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+
+    @include sp {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+
+    &:hover {
+      background-color: $color-main;
+      color: $color-bg-base;
+    }
+
+    &--prev {
+      left: 0;
+    }
+
+    &--next {
+      right: 0;
+    }
+  }
+
+  &__related-card {
+    background-color: $color-bg-base;
+    border: 1px solid $line-light;
+    min-width: 0;
+
+    @include tab {
+      display: none;
+
+      &:nth-child(-n + 2) {
+        display: block;
+      }
+    }
+
+    @include sp {
+      display: none;
+
+      &:nth-child(n + 2) {
+        display: none;
+      }
+
+      &:first-child {
+        display: block;
+      }
+    }
+  }
+
+  &__related-card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover .p-works-detail__related-card-arrow {
+      transform: translateX(0.25rem);
+    }
+  }
+
+  &__related-thumb {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__related-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem 1rem;
+  }
+
+  &__related-title {
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.45;
+    color: $color-main;
+  }
+
+  &__related-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  &__related-tag {
+    display: inline-block;
+    padding: 0.2rem 0.625rem;
+    border-radius: 9999px;
+    background-color: $color-main;
+    color: $color-bg-base;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.3;
+  }
+
+  &__related-card-arrow {
+    display: inline-block;
+    color: $color-main;
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform 0.25s ease;
+  }
+}

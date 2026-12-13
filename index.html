@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ファビコン設定 -->
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/favicon.png" />
+
+    <!-- SEO初期設定 -->
+    <title>
+      株式会社 沢木組 ｜
+      秋田県の総合建設業（建築・土木・海洋土木・舗装・道路・水道設備）
+    </title>
+    <meta
+      name="description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。施工実績や企業情報などをご紹介します。"
+    />
+    <meta
+      name="keywords"
+      content="沢木組,秋田県,建設業,総合建設,土木,建築,舗装,水道設備,海洋土木"
+    />
+
+    <!-- canonical URL（※本番公開時は実際のページURLに変更） -->
+    <link rel="canonical" href="https://sawaki-g.co.jp/" />
+
+    <!-- 構造化データ：Organization -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "株式会社 沢木組",
+        "url": "https://sawaki-g.co.jp/",
+        "logo": "https://sawaki-g.co.jp/img/logo.png"
+      }
+    </script>
+
+    <!-- OGP設定 -->
+    <meta property="og:title" content="株式会社 沢木組 ｜ 秋田県の総合建設業" />
+    <meta
+      property="og:description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="株式会社 沢木組" />
+
+    <!-- Twitterカード設定 -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://sawaki-g.co.jp/" />
+    <meta
+      name="twitter:title"
+      content="株式会社 沢木組 ｜ 秋田県の総合建設業"
+    />
+    <meta
+      name="twitter:description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。"
+    />
+
+    <!-- 外部フォント・アイコン -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700;900&family=Noto+Serif+JP:wght@400;500;600;700;900&family=Roboto+Condensed:wght@400;500;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- SwiperのCSS（FVスライダー用） -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- メインCSS-->
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- header -->
+    <header class="l-header">
+      <div class="l-header__inner">
+        <div class="l-header__logo">
+          <a href="index.html">
+            <img src="img/sawakigumi-logo.svg" alt="株式会社 沢木組" />
+            <span class="l-header__logo-text">株式会社 沢木組</span>
+          </a>
+        </div>
+
+        <nav class="l-header__nav" id="js-nav">
+          <ul class="l-header__menu">
+            <li class="l-header__item">
+              <a href="about.html">沢木組を知る</a>
+            </li>
+            <li class="l-header__item"><a href="company.html">会社案内</a></li>
+            <li class="l-header__item"><a href="service.html">事業内容</a></li>
+            <li class="l-header__item">
+              <a href="staff.html">先輩社員の声</a>
+            </li>
+            <li class="l-header__item"><a href="works.html">施工事例</a></li>
+            <li class="l-header__item"><a href="news.html">お知らせ</a></li>
+          </ul>
+
+          <div class="l-header__btns">
+            <a href="recruit.html" class="c-btn c-btn--recruit">
+              <img src="img/peopleicon.svg" alt="" class="c-btn__icon" />
+              採用情報
+            </a>
+            <a href="contact.html" class="c-btn c-btn--contact">
+              <i class="fa-regular fa-envelope"></i> お問い合わせ
+            </a>
+          </div>
+        </nav>
+
+        <!-- ハンバーガーメニュー -->
+        <button
+          class="l-header__hamburger"
+          id="js-hamburger"
+          aria-label="メニューを開閉する"
+        >
+          <span class="l-header__hamburger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <!-- メニュー展開時の背景マスク -->
+        <div class="l-header__mask" id="js-mask"></div>
+      </div>
+
+      <!-- SP用 画面下固定バー（採用情報・お問い合わせ） -->
+      <div class="l-header__sp-bar">
+        <a href="recruit.html" class="l-header__sp-bar-link">
+          <img src="img/peopleicon.svg" alt="" />
+          採用情報
+        </a>
+        <a href="contact.html" class="l-header__sp-bar-link">
+          <i class="fa-regular fa-envelope"></i>
+          お問い合わせ
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- fv -->
+      <div class="p-front-fv">
+        <!-- スライダー-->
+        <div class="swiper p-front-fv__slider">
+          <div class="swiper-wrapper">
+            <!-- 1枚目 -->
+            <div
+              class="swiper-slide p-front-fv__slide p-front-fv__slide--1"
+              role="img"
+              aria-label="イメージ1"
+            >
+              <div class="p-front-fv__deco">
+                <img src="img/front/front-fvdeco.png" alt="あしらい" />
+              </div>
+            </div>
+
+            <!-- 2枚目 -->
+            <div
+              class="swiper-slide p-front-fv__slide p-front-fv__slide--2"
+              role="img"
+              aria-label="イメージ2"
+            >
+              <div class="p-front-fv__deco">
+                <img src="img/front/front-fvdeco.png" alt="あしらい" />
+              </div>
+            </div>
+
+            <!-- 3枚目 -->
+            <div
+              class="swiper-slide p-front-fv__slide p-front-fv__slide--3"
+              role="img"
+              aria-label="イメージ3"
+            >
+              <div class="p-front-fv__deco">
+                <img src="img/front/front-fvdeco.png" alt="あしらい" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SP用：右下のあしらい -->
+        <div class="p-front-fv__sp-deco" aria-hidden="true">
+          <img src="img/front/front-fv__spdeco.png" alt="" />
+        </div>
+
+        <!-- 左側のテキスト・ボタン -->
+        <div class="p-front-fv__content">
+          <div class="l-inner">
+            <div class="p-front-fv__text-box">
+              <h1 class="p-front-fv__title">
+                <span class="p-front-fv__title-line1">ものづくりで、</span
+                ><br />
+                <span class="p-front-fv__title-line2">秋田の未来</span
+                ><span class="p-front-fv__title-small">をつくる。</span>
+              </h1>
+              <p class="p-front-fv__lead">
+                積み上げられた実績が、<br />
+                新たな信頼を築く。
+              </p>
+              <p class="p-front-fv__text">
+                株式会社沢木組は、<br />
+                建築・土木・海洋土木・舗装・道路・<br
+                  class="sp-only"
+                />水道設備の<br class="pc-only" />
+                総合建設業として、秋田の<br
+                  class="sp-only"
+                />安全で豊かな暮らしに貢献します。
+              </p>
+              <div class="p-front-fv__btn-wrap">
+                <a href="about.html" class="c-btn c-btn--arrow">
+                  沢木組について <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側文字画像 -->
+        <div class="p-front-fv__handwriting">
+          <img
+            src="img/front/01-hero 1.png"
+            alt="この街のこれからを、ともにつくる。"
+          />
+        </div>
+      </div>
+
+      <!-- newsお知らせ -->
+      <section class="p-front-news" id="news">
+        <div class="p-front-news__bg">
+          <img src="img/front/sakura.jpg" alt="" loading="lazy" />
+        </div>
+
+        <!-- 左側の斜め白背景 -->
+        <div class="p-front-news__white-bg" aria-hidden="true"></div>
+
+        <div class="p-front-news__inner l-inner">
+          <div class="p-front-news__content">
+            <div class="p-front-news__head">
+              <h2 class="p-front-news__title">
+                <span class="p-front-news__title-en">NEWS</span>
+                <span class="p-front-news__title-slash">／</span>
+                <span class="p-front-news__title-ja">お知らせ</span>
+              </h2>
+              <a href="news.html" class="p-front-news__more c-link-underline">
+                <span>一覧を見る</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <ul class="p-front-news__list">
+              <li class="p-front-news__item">
+                <a href="news-single.html" class="p-front-news__link">
+                  <div class="p-front-news__meta">
+                    <time class="p-front-news__date" datetime="2026-09-16"
+                      >2026.09.16</time
+                    >
+                    <span class="p-front-news__cat p-front-news__cat--news"
+                      >お知らせ</span
+                    >
+                  </div>
+                  <p class="p-front-news__item-title">
+                    ホームページをリニューアルしました。
+                  </p>
+                </a>
+              </li>
+
+              <li class="p-front-news__item">
+                <a href="news-single.html" class="p-front-news__link">
+                  <div class="p-front-news__meta">
+                    <time class="p-front-news__date" datetime="2026-07-10"
+                      >2026.07.10</time
+                    >
+                    <span class="p-front-news__cat p-front-news__cat--recruit"
+                      >お知らせ</span
+                    >
+                  </div>
+                  <p class="p-front-news__item-title">
+                    新たな採用情報を公開しました。
+                  </p>
+                </a>
+              </li>
+
+              <li class="p-front-news__item">
+                <a href="news-single.html" class="p-front-news__link">
+                  <div class="p-front-news__meta">
+                    <time class="p-front-news__date" datetime="2026-05-01"
+                      >2026.05.01</time
+                    >
+                    <span class="p-front-news__cat p-front-news__cat--local"
+                      >お知らせ</span
+                    >
+                  </div>
+                  <p class="p-front-news__item-title">
+                    ゴールデンウィーク休業のお知らせ
+                  </p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- sportスポーツ支援 -->
+      <section class="p-front-support">
+        <div class="p-front-support__inner l-inner">
+          <div class="p-front-support__info">
+            <div class="p-front-support__content">
+              <h2 class="p-front-support__title">
+                WE SUPPORT
+                <span class="p-front-support__title-accent">AKITA!</span>
+              </h2>
+              <p class="p-front-support__text">
+                沢木組は、<br class="sp-only" />秋田のスポーツを応援しています。
+              </p>
+              <a href="#" class="p-front-support__btn c-btn-box">
+                <span>詳しく見る</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="p-front-support__media p-front-support__media--rugby">
+            <img
+              src="img/front/suports01.jpg"
+              alt="ラグビーの試合の様子"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="p-front-support__media p-front-support__media--basket">
+            <img
+              src="img/front/suports02.jpg"
+              alt="バスケットボールの試合の様子"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="p-front-support__go">
+            <div class="p-front-support__go-group">
+              <span class="p-front-support__go-sub">Go!</span>
+              <div class="p-front-support__go-main">
+                <span class="p-front-support__go-word">AKITA!</span>
+                <img
+                  src="img/front/Lineyellow.png"
+                  alt=""
+                  aria-hidden="true"
+                  class="p-front-support__go-line"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- about沢木組について -->
+      <section class="p-front-about">
+        <div class="p-front-about__inner l-inner">
+          <div class="p-front-about__body">
+            <img
+              src="img/front/front-aboutdeco.png"
+              alt=""
+              aria-hidden="true"
+              class="p-front-about__deco"
+            />
+
+            <div class="p-front-about__content">
+              <h2 class="p-front-about__title">沢木組について</h2>
+              <img
+                src="img/front/front-aboutline.png"
+                alt=""
+                aria-hidden="true"
+                class="p-front-about__title-line"
+              />
+
+              <p class="p-front-about__lead">
+                昭和26年の創業以来、<br />
+                秋田のまちづくりを<br class="sp-only" />支えてきた<br />
+                総合建設会社です。
+              </p>
+
+              <p class="p-front-about__text">
+                建築工事、土木工事や、<br class="sp-only" />海岸土木工事、<br
+                  class="sp-only"
+                />舗装工事、<br class="pc-only" />
+                造園工事、<br class="sp-only" />水道設備工事<br
+                  class="sp-only"
+                />など幅広い事業を通じて、<br />
+                地域のインフラ設備を<br class="sp-only" />支え、安心・安全な<br
+                  class="sp-only"
+                />暮らしの<br class="pc-only" />
+                実現に取り組んでいます。
+              </p>
+
+              <div class="p-front-about__btn-wrap">
+                <a href="about.html" class="p-front-about__btn c-btn-box">
+                  <span>沢木組について</span>
+                  <span class="c-btn-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-front-about__media">
+            <div class="p-front-about__photo-wrap">
+              <img
+                src="img/front/honsya.jpg"
+                alt="株式会社沢木組の社屋と周辺の風景"
+                loading="lazy"
+              />
+              <img
+                src="img/front/front-aboutdeco2.png"
+                alt=""
+                aria-hidden="true"
+                class="p-front-about__photo-deco"
+              />
+            </div>
+
+            <div class="p-front-about__handwriting">
+              <img
+                src="img/front/02-about-white 1.png"
+                alt="地域の今を支え、次の世代へ。"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- works施工事例の紹介 -->
+      <section class="p-front-works">
+        <div class="p-front-works__inner l-inner">
+          <div class="p-front-works__head">
+            <div class="p-front-works__title-area">
+              <h2 class="p-front-works__title">施工事例の紹介</h2>
+              <p class="p-front-works__lead">
+                秋田の暮らしを支える多様な<br
+                  class="sp-only"
+                />インフラ整備に取り組んでいます。
+              </p>
+            </div>
+
+            <a href="works.html" class="p-front-works__link c-link-underline">
+              <span>すべての施工事例を見る</span>
+              <span class="c-btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="p-front-works__list">
+            <article class="p-front-works__card">
+              <a href="#" class="p-front-works__card-link">
+                <div class="p-front-works__card-img">
+                  <img
+                    src="img/front/front-works01.jpg"
+                    alt="土木工事の施工事例"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-front-works__card-body">
+                  <span class="p-front-works__card-tag">土木工事</span>
+                  <p class="p-front-works__card-text">
+                    地域をつなぐ橋梁工事<br />
+                    暮らしを支える基盤を整備。
+                  </p>
+                  <span
+                    class="c-btn-arrow p-front-works__card-arrow"
+                    aria-hidden="true"
+                    >→</span
+                  >
+                </div>
+              </a>
+            </article>
+
+            <article class="p-front-works__card">
+              <a href="#" class="p-front-works__card-link">
+                <div class="p-front-works__card-img">
+                  <img
+                    src="img/front/front-works02.jpg"
+                    alt="建築工事の施工事例"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-front-works__card-body">
+                  <span class="p-front-works__card-tag">建築工事</span>
+                  <p class="p-front-works__card-text">
+                    公共施設・医療・教育施設<br />
+                    地域に根ざした建築を。
+                  </p>
+                  <span
+                    class="c-btn-arrow p-front-works__card-arrow"
+                    aria-hidden="true"
+                    >→</span
+                  >
+                </div>
+              </a>
+            </article>
+
+            <article class="p-front-works__card">
+              <a href="#" class="p-front-works__card-link">
+                <div class="p-front-works__card-img">
+                  <img
+                    src="img/front/front-works03.jpg"
+                    alt="海岸土木工事の施工事例"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-front-works__card-body">
+                  <span class="p-front-works__card-tag">海岸土木工事</span>
+                  <p class="p-front-works__card-text">
+                    地域の海を守る<br />
+                    安全な港町づくり。
+                  </p>
+                  <span
+                    class="c-btn-arrow p-front-works__card-arrow"
+                    aria-hidden="true"
+                    >→</span
+                  >
+                </div>
+              </a>
+            </article>
+
+            <article class="p-front-works__card">
+              <a href="#" class="p-front-works__card-link">
+                <div class="p-front-works__card-img">
+                  <img
+                    src="img/front/front-works04.jpg"
+                    alt="舗装工事の施工事例"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-front-works__card-body">
+                  <span class="p-front-works__card-tag">舗装工事</span>
+                  <p class="p-front-works__card-text">
+                    快適で安全な道路環境を<br />
+                    次の世代へ。
+                  </p>
+                  <span
+                    class="c-btn-arrow p-front-works__card-arrow"
+                    aria-hidden="true"
+                    >→</span
+                  >
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- sawakiからのメッセージ -->
+      <section class="p-front-message">
+        <!-- 背景の空撮写真 -->
+        <div class="p-front-message__bg" aria-hidden="true">
+          <img
+            src="img/front/front-message.jpg"
+            alt="背景画像"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- 左側の白い背景・斜めあしらい画像 -->
+        <div class="p-front-message__shape" aria-hidden="true">
+          <img
+            src="img/front/front-message-whitebg.png"
+            alt="白い斜め枠"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- 左下のハーフドットなどのあしらい画像 -->
+        <div class="p-front-message__dots" aria-hidden="true">
+          <img
+            src="img/front/front-message-deco.png"
+            alt="あしらい"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- 右側の手書き文字（「ふるさとの未来をつくる仕事がある。」） -->
+        <div class="p-front-message__handwriting-sub">
+          <img
+            src="img/front/front-message04.png"
+            alt="ふるさとの未来をつくる仕事がある。"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="p-front-message__inner l-inner">
+          <div class="p-front-message__content">
+            <!-- 見出し（「SAWAKIからのメッセージ」） -->
+            <h2 class="p-front-message__title">
+              <img
+                src="img/front/03-message-title 1.png"
+                alt="SAWAKIからのメッセージ"
+                loading="lazy"
+              />
+            </h2>
+
+            <!-- リード文 -->
+            <p class="p-front-message__lead">
+              秋田の豊かな自然と<br class="sp-only" />人の暮らしを、<br />
+              ものづくりの力で<br class="sp-only" />未来へつなぐ。
+            </p>
+
+            <!-- 本文 -->
+            <p class="p-front-message__text">
+              私たちは、これまで積み上げてきた技術と信頼を大切にし、<br
+                class="pc-only"
+              />
+              地域に寄り添いながら、次の世代が誇れるまちづくりに挑戦し続けます。<br
+                class="pc-only"
+              />
+              秋田の未来のために、これからも。
+            </p>
+
+            <!-- ボタン -->
+            <div class="p-front-message__btn-wrap">
+              <a href="/message/" class="p-front-message__btn c-btn-box">
+                <span>SAWAKIからのメッセージ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- staff SAWAKIで働く人たち -->
+      <section class="p-front-staff">
+        <div class="p-front-staff__inner l-inner">
+          <div class="p-front-staff__head">
+            <div class="p-front-staff__title-area">
+              <h2 class="p-front-staff__title">
+                <img
+                  src="img/front/front-staff-line.png"
+                  alt=""
+                  class="p-front-staff__title-line"
+                  aria-hidden="true"
+                />
+                <span class="p-front-staff__title-text">
+                  <span class="p-front-staff__title-en">SAWAKI</span>で<br
+                    class="sp-only"
+                  />働く人たち
+                </span>
+              </h2>
+              <p class="p-front-staff__lead">
+                現場で挑戦する社員たちの想いを紹介します。<br />
+                地域を支える仕事のやりがい、そして成長のストーリー。
+              </p>
+            </div>
+
+            <a href="/staff/" class="p-front-staff__link c-link-underline">
+              <span>インタビューをもっと見る</span>
+              <span class="c-btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="p-front-staff__list">
+            <article class="p-front-staff__card is-staff-01">
+              <a href="/staff/01/" class="p-front-staff__card-link">
+                <div class="p-front-staff__card-media">
+                  <img
+                    src="img/front/front-staff01.jpg"
+                    alt="社員インタビュー1"
+                    loading="lazy"
+                  />
+                  <div class="p-front-staff__card-copy">
+                    <span><span>現場をつくる。</span></span>
+                    <span><span>地域の未来につながる。</span></span>
+                  </div>
+                </div>
+              </a>
+            </article>
+
+            <article class="p-front-staff__card is-staff-02">
+              <a href="/staff/02/" class="p-front-staff__card-link">
+                <div class="p-front-staff__card-media">
+                  <img
+                    src="img/front/front-staff02.jpg"
+                    alt="社員インタビュー2"
+                    loading="lazy"
+                  />
+                  <div class="p-front-staff__card-copy">
+                    <span><span>人とのつながりが、</span></span>
+                    <span><span>大きな力になる。</span></span>
+                  </div>
+                </div>
+              </a>
+            </article>
+
+            <article class="p-front-staff__card is-staff-03">
+              <a href="/staff/03/" class="p-front-staff__card-link">
+                <div class="p-front-staff__card-media">
+                  <img
+                    src="img/front/front-staff03.jpg"
+                    alt="社員インタビュー3"
+                    loading="lazy"
+                  />
+                  <div class="p-front-staff__card-copy">
+                    <span><span>技術を磨き、</span></span>
+                    <span><span>信頼を積み上げる。</span></span>
+                  </div>
+                </div>
+              </a>
+            </article>
+
+            <article class="p-front-staff__card is-staff-04">
+              <a href="/staff/04/" class="p-front-staff__card-link">
+                <div class="p-front-staff__card-media">
+                  <img
+                    src="img/front/front-staff04.jpg"
+                    alt="社員インタビュー4"
+                    loading="lazy"
+                  />
+                  <div class="p-front-staff__card-copy">
+                    <span><span>秋田の暮らしを支える</span></span>
+                    <span><span>誇りを胸に。</span></span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- instagram 現場のリアルを身近に -->
+      <section class="p-front-instagram">
+        <!-- 左右のハーフドットあしらい -->
+        <img
+          src="img/front/front-instaleft.png"
+          alt=""
+          class="p-front-instagram__dot p-front-instagram__dot--left"
+          aria-hidden="true"
+        />
+        <img
+          src="img/front/front-instaright.png"
+          alt=""
+          class="p-front-instagram__dot p-front-instagram__dot--right"
+          aria-hidden="true"
+        />
+
+        <div class="p-front-instagram__inner l-inner">
+          <div class="p-front-instagram__head">
+            <p class="p-front-instagram__en">Instagram</p>
+            <h2 class="p-front-instagram__title">
+              <span class="p-front-instagram__title-text"
+                >現場のリアルを身近に</span
+              >
+              <img
+                src="img/front/front-aboutline.png"
+                alt=""
+                class="p-front-instagram__title-line"
+                aria-hidden="true"
+              />
+            </h2>
+            <p class="p-front-instagram__lead">
+              日々の施工の様子とともに、<br
+                class="sp-only"
+              />現場を支えるスタッフの<br />リアルな日常をInstagramで<br
+                class="sp-only"
+              />発信しています。
+            </p>
+
+            <div class="p-front-instagram__btn-wrap">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-front-instagram__btn"
+              >
+                <span>公式Instagramを見る</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <img
+              src="img/front/front-instadeco.png"
+              alt=""
+              class="p-front-instagram__bracket"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div class="p-front-instagram__body">
+            <!-- ※仮画像（Instagram投稿連携・記事確定後に差し替え） -->
+            <div class="p-front-instagram__grid">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-front-instagram__item"
+              >
+                <img
+                  src="img/front/front-insta01.jpg"
+                  alt="現場の様子（仮）"
+                  loading="lazy"
+                />
+              </a>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-front-instagram__item"
+              >
+                <img
+                  src="img/front/front-insta02.jpg"
+                  alt="社内・現場スタッフの様子（仮）"
+                  loading="lazy"
+                />
+              </a>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-front-instagram__item"
+              >
+                <img
+                  src="img/front/front-insta03.jpg"
+                  alt="施工現場の様子（仮）"
+                  loading="lazy"
+                />
+              </a>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-front-instagram__item"
+              >
+                <img
+                  src="img/front/front-insta04.jpg"
+                  alt="重機・現場作業の様子（仮）"
+                  loading="lazy"
+                />
+              </a>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-front-instagram__item"
+              >
+                <img
+                  src="img/front/front-insta05.jpg"
+                  alt="現場確認の様子（仮）"
+                  loading="lazy"
+                />
+              </a>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-front-instagram__item"
+              >
+                <img
+                  src="img/front/front-insta06.jpg"
+                  alt="打合せ・業務の様子（仮）"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- recruit 採用バナー -->
+      <section class="p-front-recruit">
+        <div class="p-front-recruit__inner l-inner">
+          <div class="p-front-recruit__catch">
+            <img
+              src="img/front/front-message05.png"
+              alt="つくるのは、秋田のこれからだ。"
+              class="p-front-recruit__catch-img"
+            />
+            <img
+              src="img/front/Lineyellow.png"
+              alt=""
+              class="p-front-recruit__catch-line"
+              aria-hidden="true"
+            />
+          </div>
+
+          <!-- 中央：見出し・リード文・ボタン -->
+          <div class="p-front-recruit__content">
+            <h2 class="p-front-recruit__title">
+              就活生・転職をお考えの<br class="sp-only" />みなさまへ
+            </h2>
+            <p class="p-front-recruit__lead">
+              沢木組では、一緒に働く仲間を募集しています。<br />
+              ものづくりの力で、地域の暮らしを支える仕事に取り組んでみませんか？
+            </p>
+            <div class="p-front-recruit__btn-wrap">
+              <a href="recruit.html" class="p-front-recruit__btn">
+                <span>採用情報を見る</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：現場写真（インナーの外・セクション右端配置） -->
+        <div class="p-front-recruit__photo">
+          <img
+            src="img/front/front-recuruit.jpg"
+            alt="現場で打ち合わせをする沢木組のスタッフたち"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <!-- contact お問い合わせ -->
+      <section class="p-front-contact">
+        <img
+          src="img/front/front-contact-deco.png"
+          alt=""
+          class="p-front-contact__deco"
+          aria-hidden="true"
+        />
+
+        <div class="p-front-contact__inner">
+          <div class="p-front-contact__head">
+            <h2 class="p-front-contact__title">
+              <img
+                src="img/front/front-staff-line.png"
+                alt=""
+                class="p-front-contact__title-line"
+                aria-hidden="true"
+              />
+              <span>お問い合わせ</span>
+            </h2>
+            <p class="p-front-contact__lead">
+              工事のご相談、採用に関するご質問など、<br />
+              お気軽にお問い合わせください。
+            </p>
+            <div class="p-front-contact__btn-wrap">
+              <a href="contact.html" class="p-front-contact__btn">
+                <span class="p-front-contact__btn-icon" aria-hidden="true"
+                  >✉</span
+                >
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 中央：斜め切り抜きの現場写真 -->
+          <div class="p-front-contact__photo">
+            <img
+              src="img/front/front-contact.jpg"
+              alt="現場に掲げられた安全旗とクレーン"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- 右：手書き風メッセージ -->
+          <div class="p-front-contact__message">
+            <img
+              src="img/front/front-message06.png"
+              alt="秋田の未来を、ともに。"
+              class="p-front-contact__message-img"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="l-footer" id="top">
+      <div class="l-footer__inner">
+        <div class="l-footer__top">
+          <!-- 左カラム：ロゴ・住所・連絡先・お問い合わせボタン -->
+          <div class="l-footer__info">
+            <a href="index.html" class="l-footer__logo">
+              <img src="img/sawakigumi-logowhite.svg" alt="株式会社 沢木組" />
+              <span class="l-footer__logo-text">株式会社 沢木組</span>
+            </a>
+            <p class="l-footer__address">
+              〒010-0000 秋田県秋田市〇〇町1丁目1-1<br />
+              TEL：0185-23-3434 FAX：0185-00-0000
+            </p>
+            <div class="l-footer__contact-wrap">
+              <a href="contact.html" class="l-footer__contact-btn">
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右カラム：6列のサイトマップ -->
+          <!-- リンク仮で入れているため、コーディングの最後に必ず確認すること -->
+          <nav class="l-footer__nav" aria-label="フッターナビゲーション">
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="about.html">沢木組を知る</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="business.html">事業領域</a></li>
+                <li><a href="strength.html">沢木組の強み</a></li>
+                <li><a href="equipment.html">ICTと保有設備</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="company.html">会社案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="message.html">代表挨拶</a></li>
+                <li><a href="overview.html">会社概要</a></li>
+                <li><a href="history.html">沿革</a></li>
+                <li><a href="organization.html">組織図</a></li>
+                <li><a href="access.html">アクセス</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works-division.html">事業案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="architecture.html">建築部門</a></li>
+                <li><a href="civil.html">土木部門</a></li>
+                <li><a href="marine.html">海洋土木部門</a></li>
+                <li><a href="piping.html">管工事部門</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="voices.html">先輩社員の声</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="voices-arch.html">建築部</a></li>
+                <li><a href="voices-civil.html">土木部</a></li>
+                <li><a href="voices-marine.html">海洋土木作業員</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works.html">施工事例</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="works-medical.html">医療施設</a></li>
+                <li><a href="works-public.html">学校・公共施設</a></li>
+                <li><a href="works-building.html">ビル建設・商業空間</a></li>
+                <li><a href="works-housing.html">一般住宅・特殊建造物</a></li>
+                <li>
+                  <a href="works-infra.html">公共土木工事・港湾施設工事</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="recruit.html">採用情報</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="recruit-message.html">採用メッセージ</a></li>
+                <li><a href="recruit-voices.html">先輩社員の声</a></li>
+                <li><a href="recruit-jobs.html">募集職種</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <!-- 中段：サブリンク（横線＋縦区切り） -->
+        <div class="l-footer__sub">
+          <ul class="l-footer__sub-list">
+            <li><a href="news.html">お知らせ</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li><a href="privacy.html">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+
+        <!-- 最下部：コピーライト -->
+        <div class="l-footer__bottom">
+          <p class="l-footer__copyright">
+            &copy;2026 株式会社沢木組 All Rights Reserved.
+          </p>
+        </div>
+      </div>
+
+      <!-- 右下のトップへ戻るボタン -->
+      <a
+        href="index.html"
+        class="l-footer__pagetop"
+        aria-label="ページ上部へ戻る"
+      >
+        <span aria-hidden="true">∧</span>
+      </a>
+    </footer>
+
+    <!-- スクリプト読み込み -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
+      defer
+    ></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

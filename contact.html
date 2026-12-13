@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ファビコン設定 -->
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/favicon.png" />
+
+    <!-- SEO初期設定 -->
+    <title>
+      株式会社 沢木組 ｜
+      秋田県の総合建設業（建築・土木・海洋土木・舗装・道路・水道設備）
+    </title>
+    <meta
+      name="description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。施工実績や企業情報などをご紹介します。"
+    />
+    <meta
+      name="keywords"
+      content="沢木組,秋田県,建設業,総合建設,土木,建築,舗装,水道設備,海洋土木"
+    />
+
+    <!-- canonical URL（※本番公開時は実際のページURLに変更） -->
+    <link rel="canonical" href="https://sawaki-g.co.jp/" />
+
+    <!-- 構造化データ：Organization -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "株式会社 沢木組",
+        "url": "https://sawaki-g.co.jp/",
+        "logo": "https://sawaki-g.co.jp/img/logo.png"
+      }
+    </script>
+
+    <!-- OGP設定 -->
+    <meta property="og:title" content="株式会社 沢木組 ｜ 秋田県の総合建設業" />
+    <meta
+      property="og:description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="株式会社 沢木組" />
+
+    <!-- Twitterカード設定 -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://sawaki-g.co.jp/" />
+    <meta
+      name="twitter:title"
+      content="株式会社 沢木組 ｜ 秋田県の総合建設業"
+    />
+    <meta
+      name="twitter:description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。"
+    />
+
+    <!-- 外部フォント・アイコン -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700;900&family=Noto+Serif+JP:wght@400;500;600;700;900&family=Roboto+Condensed:wght@400;500;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- SwiperのCSS（FVスライダー用） -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- メインCSS-->
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- header -->
+    <header class="l-header">
+      <div class="l-header__inner">
+        <div class="l-header__logo">
+          <a href="index.html">
+            <img src="img/sawakigumi-logo.svg" alt="株式会社 沢木組" />
+            <span class="l-header__logo-text">株式会社 沢木組</span>
+          </a>
+        </div>
+
+        <nav class="l-header__nav" id="js-nav">
+          <ul class="l-header__menu">
+            <li class="l-header__item">
+              <a href="about.html">沢木組を知る</a>
+            </li>
+            <li class="l-header__item"><a href="company.html">会社案内</a></li>
+            <li class="l-header__item"><a href="service.html">事業内容</a></li>
+            <li class="l-header__item">
+              <a href="staff.html">先輩社員の声</a>
+            </li>
+            <li class="l-header__item"><a href="works.html">施工事例</a></li>
+            <li class="l-header__item"><a href="news.html">お知らせ</a></li>
+          </ul>
+
+          <div class="l-header__btns">
+            <a href="recruit.html" class="c-btn c-btn--recruit">
+              <img src="img/peopleicon.svg" alt="" class="c-btn__icon" />
+              採用情報
+            </a>
+            <a href="contact.html" class="c-btn c-btn--contact">
+              <i class="fa-regular fa-envelope"></i> お問い合わせ
+            </a>
+          </div>
+        </nav>
+
+        <!-- ハンバーガーメニュー -->
+        <button
+          class="l-header__hamburger"
+          id="js-hamburger"
+          aria-label="メニューを開閉する"
+        >
+          <span class="l-header__hamburger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <!-- メニュー展開時の背景マスク -->
+        <div class="l-header__mask" id="js-mask"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="p-contact-fv">
+        <div class="p-contact-fv__deco" aria-hidden="true">
+          <img src="img/company/company-fv-deco.svg" alt="" />
+        </div>
+
+        <div class="p-contact-fv__sp-media">
+          <img src="img/contact/contact-fv__sp.jpg" alt="お問い合わせ" />
+        </div>
+
+        <div class="p-contact-fv__sp-deco" aria-hidden="true">
+          <img src="img/front/front-fv__spdeco.png" alt="" />
+        </div>
+
+        <div class="p-contact-fv__inner l-inner">
+          <div class="p-contact-fv__text-box">
+            <p class="p-contact-fv__en">CONTACT</p>
+            <h1 class="p-contact-fv__title">お問い合わせ</h1>
+            <p class="p-contact-fv__text">
+              地域の未来をつくるために。<br />どんなことでも、<br
+                class="sp-only"
+              />お気軽にご相談ください。
+            </p>
+          </div>
+
+          <nav class="p-contact-fv__breadcrumb" aria-label="パンくずリスト">
+            <ol class="p-contact-fv__breadcrumb-list">
+              <li class="p-contact-fv__breadcrumb-item">
+                <a href="./">ホーム</a>
+              </li>
+              <li class="p-contact-fv__breadcrumb-item" aria-current="page">
+                お問い合わせ
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <!-- お問い合わせ：電話案内 -->
+      <section class="p-contact-tel">
+        <div class="p-contact-tel__media p-contact-tel__media--left">
+          <img src="img/contact/contact01.jpg" alt="測量機器を扱う社員の様子" />
+        </div>
+
+        <div class="p-contact-tel__media p-contact-tel__media--right">
+          <img src="img/front/honsya.jpg" alt="沢木組の社屋外観" />
+          <span class="p-contact-tel__corner" aria-hidden="true"></span>
+        </div>
+
+        <div class="p-contact-tel__inner l-inner">
+          <div class="p-contact-tel__body">
+            <p class="p-contact-tel__lead">
+              お問い合わせの際は、<br
+                class="sp-only"
+              />こちらの入力フォームもしくは、<br />
+              以下の電話番号にて<br class="sp-only" />お問い合わせください。
+            </p>
+
+            <div class="p-contact-tel__info-band">
+              <div class="p-contact-tel__info">
+                <span class="p-contact-tel__icon" aria-hidden="true">
+                  <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <div class="p-contact-tel__detail">
+                  <p class="p-contact-tel__label">
+                    電話でのお問い合わせはこちら
+                  </p>
+                  <p class="p-contact-tel__number">
+                    <span class="p-contact-tel__prefix">TEL：</span>
+                    <a href="tel:0185-23-3434">0185-23-3434</a>
+                  </p>
+                  <p class="p-contact-tel__hours">
+                    受付時間 8:00 ～ 17:00<br
+                      class="sp-only"
+                    />（土日祝日を除く）
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- お問い合わせ：ステップ＆フォーム -->
+      <section class="p-contact-form">
+        <div class="p-contact-form__inner l-inner">
+          <!-- ステップ表示 -->
+          <ol class="p-contact-form__steps" aria-label="お問い合わせの手順">
+            <li class="p-contact-form__step is-current" aria-current="step">
+              <span class="p-contact-form__step-dot" aria-hidden="true"></span>
+              <span class="p-contact-form__step-label">入力</span>
+            </li>
+            <li class="p-contact-form__step">
+              <span class="p-contact-form__step-dot" aria-hidden="true"></span>
+              <span class="p-contact-form__step-label">確認</span>
+            </li>
+            <li class="p-contact-form__step">
+              <span class="p-contact-form__step-dot" aria-hidden="true"></span>
+              <span class="p-contact-form__step-label">完了</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- フォームエリア（背景写真＋白カード） -->
+        <div class="p-contact-form__stage">
+          <div class="p-contact-form__bg" aria-hidden="true">
+            <img src="img/contact/contact-bg.jpg" alt="" />
+          </div>
+
+          <div class="p-contact-form__inner l-inner">
+            <div class="p-contact-form__wrap">
+              <!-- 左側：見出し＆リード文 -->
+              <div class="p-contact-form__intro">
+                <p class="p-contact-form__en">CONTACT FORM</p>
+                <h2 class="p-contact-form__heading">
+                  お問い合わせ<br />
+                  フォーム
+                </h2>
+                <img
+                  src="img/front/front-aboutline.png"
+                  alt=""
+                  class="p-contact-form__line"
+                  aria-hidden="true"
+                />
+                <p class="p-contact-form__desc">
+                  秋田のまちづくりについて、<br />
+                  工事のご相談、採用に関する<br />
+                  ご質問など、どのような内容でも<br />
+                  お気軽にお問い合わせください。
+                </p>
+              </div>
+
+              <!-- 右側：入力フォーム -->
+              <form
+                class="p-contact-form__panel"
+                action=""
+                method="post"
+                novalidate
+              >
+                <dl class="p-contact-form__list">
+                  <!-- お名前（漢字） -->
+                  <div class="p-contact-form__row">
+                    <dt class="p-contact-form__label-wrap">
+                      <label for="contact-name" class="p-contact-form__label">
+                        お名前(漢字)
+                      </label>
+                      <span class="p-contact-form__badge is-required"
+                        >※必須</span
+                      >
+                    </dt>
+                    <dd class="p-contact-form__field">
+                      <input
+                        id="contact-name"
+                        name="your-name"
+                        type="text"
+                        class="p-contact-form__input"
+                        placeholder="例) 沢木 太郎"
+                        required
+                      />
+                    </dd>
+                  </div>
+
+                  <!-- メールアドレス -->
+                  <div class="p-contact-form__row">
+                    <dt class="p-contact-form__label-wrap">
+                      <label for="contact-email" class="p-contact-form__label">
+                        メールアドレス
+                      </label>
+                      <span class="p-contact-form__badge is-required"
+                        >※必須</span
+                      >
+                    </dt>
+                    <dd class="p-contact-form__field">
+                      <input
+                        id="contact-email"
+                        name="your-email"
+                        type="email"
+                        class="p-contact-form__input"
+                        placeholder="例) taro@sawaki.co.jp"
+                        required
+                      />
+                    </dd>
+                  </div>
+
+                  <!-- 電話番号 -->
+                  <div class="p-contact-form__row">
+                    <dt class="p-contact-form__label-wrap">
+                      <label for="contact-tel" class="p-contact-form__label">
+                        電話番号
+                      </label>
+                      <span class="p-contact-form__badge is-required"
+                        >※必須</span
+                      >
+                    </dt>
+                    <dd class="p-contact-form__field">
+                      <input
+                        id="contact-tel"
+                        name="your-tel"
+                        type="tel"
+                        class="p-contact-form__input"
+                        placeholder="例) 0185-23-3434"
+                        required
+                      />
+                    </dd>
+                  </div>
+
+                  <!-- ご住所 -->
+                  <div class="p-contact-form__row p-contact-form__row--top">
+                    <dt class="p-contact-form__label-wrap">
+                      <label for="contact-zip" class="p-contact-form__label">
+                        ご住所
+                      </label>
+                    </dt>
+                    <dd
+                      class="p-contact-form__field p-contact-form__field--address"
+                    >
+                      <div class="p-contact-form__zip-wrap">
+                        <span
+                          class="p-contact-form__zip-mark"
+                          aria-hidden="true"
+                        >
+                          〒
+                        </span>
+                        <input
+                          id="contact-zip"
+                          name="your-zip"
+                          type="text"
+                          inputmode="numeric"
+                          class="p-contact-form__input p-contact-form__input--zip"
+                          placeholder="例) 010-0000"
+                          aria-label="郵便番号"
+                        />
+                      </div>
+                      <input
+                        id="contact-address"
+                        name="your-address"
+                        type="text"
+                        class="p-contact-form__input"
+                        placeholder="例) 秋田県秋田市〇〇町1丁目1-1"
+                        aria-label="住所"
+                      />
+                    </dd>
+                  </div>
+
+                  <!-- お問い合わせ内容 -->
+                  <div class="p-contact-form__row p-contact-form__row--top">
+                    <dt class="p-contact-form__label-wrap">
+                      <label
+                        for="contact-message"
+                        class="p-contact-form__label"
+                      >
+                        お問い合わせ内容
+                      </label>
+                      <span class="p-contact-form__badge is-required"
+                        >※必須</span
+                      >
+                    </dt>
+                    <dd class="p-contact-form__field">
+                      <textarea
+                        id="contact-message"
+                        name="your-message"
+                        rows="5"
+                        class="p-contact-form__textarea"
+                        placeholder="例) お問い合わせ内容をご記入ください"
+                        required
+                      ></textarea>
+                    </dd>
+                  </div>
+                </dl>
+
+                <!-- 個人情報保護方針同意 -->
+                <div class="p-contact-form__agree">
+                  <label class="p-contact-form__agree-label">
+                    <input
+                      type="checkbox"
+                      name="privacy-agree"
+                      class="p-contact-form__checkbox"
+                      required
+                    />
+                    <span class="p-contact-form__agree-text">
+                      <a href="/privacy/" class="p-contact-form__privacy-link">
+                        個人情報保護方針
+                      </a>
+                      に同意する
+                    </span>
+                  </label>
+                </div>
+
+                <!-- 送信ボタン -->
+                <div class="p-contact-form__submit-wrap">
+                  <button type="submit" class="p-contact-form__submit">
+                    <span>入力内容を確認する</span>
+                    <span
+                      class="p-contact-form__submit-arrow"
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- お問い合わせ：よくあるご質問 -->
+      <section class="p-contact-faq">
+        <div class="p-contact-faq__inner l-inner">
+          <div class="p-contact-faq__wrap">
+            <!-- 左側：見出し・リード・ボタン -->
+            <div class="p-contact-faq__head">
+              <div class="p-contact-faq__title-wrap">
+                <h2 class="p-contact-faq__title">よくあるご質問</h2>
+                <span
+                  class="p-contact-faq__title-line"
+                  aria-hidden="true"
+                ></span>
+              </div>
+
+              <p class="p-contact-faq__lead">
+                お問い合わせの前に、よくあるご質問もぜひご覧ください。<br />
+                皆さまから多くいただくご質問をまとめています。
+              </p>
+
+              <div class="p-contact-faq__btn-wrap">
+                <a href="/faq/" class="p-contact-faq__btn c-btn-box">
+                  <span>よくあるご質問を見る</span>
+                  <span class="c-btn-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 右側：3枚のカード -->
+            <ul class="p-contact-faq__list">
+              <li class="p-contact-faq__item">
+                <a href="/faq/#construction" class="p-contact-faq__card">
+                  <div class="p-contact-faq__icon">
+                    <img src="img/contact/file.svg" alt="" aria-hidden="true" />
+                  </div>
+                  <h3 class="p-contact-faq__card-title">工事の相談について</h3>
+                  <p class="p-contact-faq__card-text">
+                    個人・法人を問わず、工事に関するご相談を受け付けています。
+                  </p>
+                  <span class="p-contact-faq__card-arrow" aria-hidden="true"
+                    >→</span
+                  >
+                </a>
+              </li>
+
+              <li class="p-contact-faq__item">
+                <a href="/faq/#recruit" class="p-contact-faq__card">
+                  <div class="p-contact-faq__icon">
+                    <img
+                      src="img/contact/people-group.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <h3 class="p-contact-faq__card-title">採用について</h3>
+                  <p class="p-contact-faq__card-text">
+                    採用に関するご質問やエントリー方法についてご案内しています。
+                  </p>
+                  <span class="p-contact-faq__card-arrow" aria-hidden="true"
+                    >→</span
+                  >
+                </a>
+              </li>
+
+              <li class="p-contact-faq__item">
+                <a href="/faq/#other" class="p-contact-faq__card">
+                  <div class="p-contact-faq__icon">
+                    <img
+                      src="img/contact/comment-outlined.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <h3 class="p-contact-faq__card-title">
+                    その他のお問い合わせ
+                  </h3>
+                  <p class="p-contact-faq__card-text">
+                    その他のお問い合わせについても、お気軽にご連絡ください。
+                  </p>
+                  <span class="p-contact-faq__card-arrow" aria-hidden="true"
+                    >→</span
+                  >
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="l-footer" id="top">
+      <div class="l-footer__inner">
+        <div class="l-footer__top">
+          <!-- 左カラム：ロゴ・住所・連絡先・お問い合わせボタン -->
+          <div class="l-footer__info">
+            <a href="index.html" class="l-footer__logo">
+              <img src="img/sawakigumi-logowhite.svg" alt="株式会社 沢木組" />
+              <span class="l-footer__logo-text">株式会社 沢木組</span>
+            </a>
+            <p class="l-footer__address">
+              〒010-0000 秋田県秋田市〇〇町1丁目1-1<br />
+              TEL：0185-23-3434 FAX：0185-00-0000
+            </p>
+            <div class="l-footer__contact-wrap">
+              <a href="contact.html" class="l-footer__contact-btn">
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右カラム：6列のサイトマップ -->
+          <nav class="l-footer__nav" aria-label="フッターナビゲーション">
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="about.html">沢木組を知る</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="business.html">事業領域</a></li>
+                <li><a href="strength.html">沢木組の強み</a></li>
+                <li><a href="equipment.html">ICTと保有設備</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="company.html">会社案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="message.html">代表挨拶</a></li>
+                <li><a href="overview.html">会社概要</a></li>
+                <li><a href="history.html">沿革</a></li>
+                <li><a href="organization.html">組織図</a></li>
+                <li><a href="access.html">アクセス</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works-division.html">事業案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="architecture.html">建築部門</a></li>
+                <li><a href="civil.html">土木部門</a></li>
+                <li><a href="marine.html">海洋土木部門</a></li>
+                <li><a href="piping.html">管工事部門</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="voices.html">先輩社員の声</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="voices-arch.html">建築部</a></li>
+                <li><a href="voices-civil.html">土木部</a></li>
+                <li><a href="voices-marine.html">海洋土木作業員</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works.html">施工事例</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="works-medical.html">医療施設</a></li>
+                <li><a href="works-public.html">学校・公共施設</a></li>
+                <li><a href="works-building.html">ビル建設・商業空間</a></li>
+                <li><a href="works-housing.html">一般住宅・特殊建造物</a></li>
+                <li>
+                  <a href="works-infra.html">公共土木工事・港湾施設工事</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="recruit.html">採用情報</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="recruit-message.html">採用メッセージ</a></li>
+                <li><a href="recruit-voices.html">先輩社員の声</a></li>
+                <li><a href="recruit-jobs.html">募集職種</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <!-- 中段：サブリンク（横線＋縦区切り） -->
+        <div class="l-footer__sub">
+          <ul class="l-footer__sub-list">
+            <li><a href="news.html">お知らせ</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li><a href="privacy.html">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+
+        <!-- 最下部：コピーライト -->
+        <div class="l-footer__bottom">
+          <p class="l-footer__copyright">
+            &copy;2026 株式会社沢木組 All Rights Reserved.
+          </p>
+        </div>
+      </div>
+
+      <!-- 右下のトップへ戻るボタン -->
+      <a
+        href="index.html"
+        class="l-footer__pagetop"
+        aria-label="ページ上部へ戻る"
+      >
+        <span aria-hidden="true">∧</span>
+      </a>
+    </footer>
+
+    <!-- スクリプト読み込み -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
+      defer
+    ></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

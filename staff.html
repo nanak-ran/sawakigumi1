@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ファビコン設定 -->
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/favicon.png" />
+
+    <!-- SEO初期設定 -->
+    <title>
+      株式会社 沢木組 ｜
+      秋田県の総合建設業（建築・土木・海洋土木・舗装・道路・水道設備）
+    </title>
+    <meta
+      name="description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。施工実績や企業情報などをご紹介します。"
+    />
+    <meta
+      name="keywords"
+      content="沢木組,秋田県,建設業,総合建設,土木,建築,舗装,水道設備,海洋土木"
+    />
+
+    <!-- canonical URL（※本番公開時は実際のページURLに変更） -->
+    <link rel="canonical" href="https://sawaki-g.co.jp/" />
+
+    <!-- 構造化データ：Organization -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "株式会社 沢木組",
+        "url": "https://sawaki-g.co.jp/",
+        "logo": "https://sawaki-g.co.jp/img/logo.png"
+      }
+    </script>
+
+    <!-- OGP設定 -->
+    <meta property="og:title" content="株式会社 沢木組 ｜ 秋田県の総合建設業" />
+    <meta
+      property="og:description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="株式会社 沢木組" />
+
+    <!-- Twitterカード設定 -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://sawaki-g.co.jp/" />
+    <meta
+      name="twitter:title"
+      content="株式会社 沢木組 ｜ 秋田県の総合建設業"
+    />
+    <meta
+      name="twitter:description"
+      content="株式会社沢木組は秋田県を拠点に、建築・土木・海洋土木・舗装・道路・水道設備の総合建設業として、地域の安全で豊かな暮らしに貢献します。"
+    />
+
+    <!-- 外部フォント・アイコン -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700;900&family=Noto+Serif+JP:wght@400;500;600;700;900&family=Roboto+Condensed:wght@400;500;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- SwiperのCSS（FVスライダー用） -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- メインCSS-->
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- header -->
+    <header class="l-header">
+      <div class="l-header__inner">
+        <div class="l-header__logo">
+          <a href="index.html">
+            <img src="img/sawakigumi-logo.svg" alt="株式会社 沢木組" />
+            <span class="l-header__logo-text">株式会社 沢木組</span>
+          </a>
+        </div>
+
+        <nav class="l-header__nav" id="js-nav">
+          <ul class="l-header__menu">
+            <li class="l-header__item">
+              <a href="about.html">沢木組を知る</a>
+            </li>
+            <li class="l-header__item"><a href="company.html">会社案内</a></li>
+            <li class="l-header__item"><a href="service.html">事業内容</a></li>
+            <li class="l-header__item">
+              <a href="staff.html">先輩社員の声</a>
+            </li>
+            <li class="l-header__item"><a href="works.html">施工事例</a></li>
+            <li class="l-header__item"><a href="news.html">お知らせ</a></li>
+          </ul>
+
+          <div class="l-header__btns">
+            <a href="recruit.html" class="c-btn c-btn--recruit">
+              <img src="img/peopleicon.svg" alt="" class="c-btn__icon" />
+              採用情報
+            </a>
+            <a href="contact.html" class="c-btn c-btn--contact">
+              <i class="fa-regular fa-envelope"></i> お問い合わせ
+            </a>
+          </div>
+        </nav>
+
+        <!-- ハンバーガーメニュー -->
+        <button
+          class="l-header__hamburger"
+          id="js-hamburger"
+          aria-label="メニューを開閉する"
+        >
+          <span class="l-header__hamburger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <!-- メニュー展開時の背景マスク -->
+        <div class="l-header__mask" id="js-mask"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="p-staff-fv">
+        <div class="p-staff-fv__deco" aria-hidden="true">
+          <img src="img/company/company-fv-deco.svg" alt="" />
+        </div>
+
+        <div class="p-staff-fv__sp-media">
+          <img src="img/staff/staff-fv__sp.jpg" alt="先輩社員の声" />
+        </div>
+
+        <div class="p-staff-fv__sp-deco" aria-hidden="true">
+          <img src="img/front/front-fv__spdeco.png" alt="" />
+        </div>
+
+        <div class="p-staff-fv__inner l-inner">
+          <div class="p-staff-fv__text-box">
+            <h1 class="p-staff-fv__title">先輩社員の声</h1>
+            <img
+              class="p-staff-fv__line"
+              src="img/front/front-aboutline.png"
+              alt=""
+            />
+            <p class="p-staff-fv__text">
+              現場で活躍する先輩技術者・<br class="sp-only" />作業員の声を<br
+                class="pc-only"
+              />お届けします。
+            </p>
+            <div class="p-staff-fv__message" aria-hidden="true">
+              <img src="img/staff/staff-message.svg" alt="" />
+            </div>
+          </div>
+
+          <nav class="p-staff-fv__breadcrumb" aria-label="パンくずリスト">
+            <ol class="p-staff-fv__breadcrumb-list">
+              <li class="p-staff-fv__breadcrumb-item">
+                <a href="./">ホーム</a>
+              </li>
+              <li class="p-staff-fv__breadcrumb-item" aria-current="page">
+                先輩社員の声
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <!-- 先輩の声一覧 -->
+      <section class="p-staff-archive">
+        <div class="p-staff-archive__inner l-inner">
+          <div class="p-staff-archive__hero">
+            <div class="p-staff-archive__hero-body">
+              <h2 class="p-staff-archive__title">
+                先輩たちが語る、<br />
+                沢木組で働くということ。
+              </h2>
+              <p class="p-staff-archive__lead">
+                ここには、地域のインフラを支え、まちの未来をつくる<br
+                  class="pc-only"
+                />
+                ために挑戦し続ける先輩たちのリアルな声があります。<br
+                  class="pc-only"
+                />
+                それぞれの想い、仕事のやりがい、沢木組だからこそ得られる<br
+                  class="pc-only"
+                />経験をご覧ください。
+              </p>
+            </div>
+
+            <div class="p-staff-archive__hero-media">
+              <img
+                src="img/staff/staff-top.jpg"
+                alt="先輩たちが働く現場の風景"
+                class="p-staff-archive__hero-img"
+              />
+              <img
+                src="img/staff/staff-top-message.svg"
+                alt="このまちの、これからを。"
+                class="p-staff-archive__hero-message"
+              />
+            </div>
+          </div>
+
+          <!-- 絞り込みボタン -->
+          <div
+            class="p-staff-archive__filters"
+            role="group"
+            aria-label="社員を絞り込む"
+          >
+            <span class="p-staff-archive__filter-label">社員を絞り込む</span>
+            <button
+              type="button"
+              class="p-staff-archive__filter-btn is-active"
+              data-department="all"
+            >
+              すべて
+            </button>
+            <button
+              type="button"
+              class="p-staff-archive__filter-btn"
+              data-department="architecture"
+            >
+              建築部
+            </button>
+            <button
+              type="button"
+              class="p-staff-archive__filter-btn"
+              data-department="civil"
+            >
+              土木部
+            </button>
+            <button
+              type="button"
+              class="p-staff-archive__filter-btn"
+              data-department="marine"
+            >
+              海洋土木作業員
+            </button>
+          </div>
+
+          <!-- 先輩の声カード一覧（5名分・ページネーションなし） -->
+          <div class="p-staff-archive__grid">
+            <!-- 1人目：大友 翔馬（写真あり・イニシャル表記） -->
+            <article class="p-staff-archive__card" data-department="civil">
+              <a href="staff-single.html" class="p-staff-archive__card-link">
+                <div class="p-staff-archive__thumb">
+                  <img src="img/staff/staff-o.s.jpg" alt="O.S. の写真" />
+                  <span
+                    class="p-staff-archive__accent"
+                    aria-hidden="true"
+                  ></span>
+                </div>
+                <div class="p-staff-archive__body">
+                  <div class="p-staff-archive__meta">
+                    <span class="p-staff-archive__dept">土木部</span>
+                    <span class="p-staff-archive__joined">／ 2020年入社</span>
+                  </div>
+                  <p class="p-staff-archive__name">O.S.</p>
+                  <p class="p-staff-archive__catch">
+                    将来地図に残るような<br />
+                    仕事がしたい。
+                  </p>
+                  <span class="p-staff-archive__arrow" aria-hidden="true"
+                    >→</span
+                  >
+                </div>
+              </a>
+            </article>
+
+            <!-- 2人目：呉宮 彩奈（写真あり・イニシャル表記） -->
+            <article class="p-staff-archive__card" data-department="civil">
+              <a href="staff-single.html" class="p-staff-archive__card-link">
+                <div class="p-staff-archive__thumb">
+                  <img src="img/staff/staff-k.a.jpg" alt="K.A. の写真" />
+                  <span
+                    class="p-staff-archive__accent"
+                    aria-hidden="true"
+                  ></span>
+                </div>
+                <div class="p-staff-archive__body">
+                  <div class="p-staff-archive__meta">
+                    <span class="p-staff-archive__dept">土木部</span>
+                    <span class="p-staff-archive__joined">／ 2016年入社</span>
+                  </div>
+                  <p class="p-staff-archive__name">K.A.</p>
+                  <p class="p-staff-archive__catch">
+                    楽しそうに仕事をしていた<br />
+                    姿に惹かれました。
+                  </p>
+                  <span class="p-staff-archive__arrow" aria-hidden="true"
+                    >→</span
+                  >
+                </div>
+              </a>
+            </article>
+
+            <!-- 3人目（工藤大輝 写真不明） -->
+            <article
+              class="p-staff-archive__card"
+              data-department="architecture"
+            >
+              <a href="staff-single.html" class="p-staff-archive__card-link">
+                <div class="p-staff-archive__thumb">
+                  <img src="img/staff/staff-o.s.jpg" alt="K.D. の写真" />
+                  <span
+                    class="p-staff-archive__accent"
+                    aria-hidden="true"
+                  ></span>
+                </div>
+                <div class="p-staff-archive__body">
+                  <div class="p-staff-archive__meta">
+                    <span class="p-staff-archive__dept">建築部</span>
+                    <span class="p-staff-archive__joined">／ 2020年入社</span>
+                  </div>
+                  <p class="p-staff-archive__name">K.D.</p>
+                  <p class="p-staff-archive__catch">
+                    地域の暮らしを<br />
+                    支えるために。
+                  </p>
+                  <span class="p-staff-archive__arrow" aria-hidden="true"
+                    >→</span
+                  >
+                </div>
+              </a>
+            </article>
+
+            <!-- 4人目（石垣颯士 名前読み・写真不明） -->
+            <article class="p-staff-archive__card" data-department="marine">
+              <a href="staff-single.html" class="p-staff-archive__card-link">
+                <div class="p-staff-archive__thumb">
+                  <img src="img/staff/staff-o.s.jpg" alt="I.H. の写真" />
+                  <span
+                    class="p-staff-archive__accent"
+                    aria-hidden="true"
+                  ></span>
+                </div>
+                <div class="p-staff-archive__body">
+                  <div class="p-staff-archive__meta">
+                    <span class="p-staff-archive__dept">海洋土木作業員</span>
+                    <span class="p-staff-archive__joined">／ 2019年入社</span>
+                  </div>
+                  <p class="p-staff-archive__name">I.H.</p>
+                  <p class="p-staff-archive__catch">
+                    学生時代に取った資格を活かす<br />
+                    仕事を探していました。
+                  </p>
+                  <span class="p-staff-archive__arrow" aria-hidden="true"
+                    >→</span
+                  >
+                </div>
+              </a>
+            </article>
+
+            <!-- 5人目（目黒琉樹 写真不明） -->
+            <article
+              class="p-staff-archive__card"
+              data-department="architecture"
+            >
+              <a href="staff-single.html" class="p-staff-archive__card-link">
+                <div class="p-staff-archive__thumb">
+                  <img src="img/staff/staff-o.s.jpg" alt="M.R. の写真" />
+                  <span
+                    class="p-staff-archive__accent"
+                    aria-hidden="true"
+                  ></span>
+                </div>
+                <div class="p-staff-archive__body">
+                  <div class="p-staff-archive__meta">
+                    <span class="p-staff-archive__dept">建築部</span>
+                    <span class="p-staff-archive__joined">／ 2021年入社</span>
+                  </div>
+                  <p class="p-staff-archive__name">M.R.</p>
+                  <p class="p-staff-archive__catch">
+                    建築に興味がある方は、<br />
+                    ぜひ一緒に頑張りましょう。
+                  </p>
+                  <span class="p-staff-archive__arrow" aria-hidden="true"
+                    >→</span
+                  >
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 共通CTA：ともにつくる、秋田の未来。 -->
+      <section class="c-cta-future">
+        <!-- PC・Tab用の1枚背景画像 -->
+        <div class="c-cta-future__pc-bg" aria-hidden="true"></div>
+
+        <!-- SP版用の紺色背景・黄色い三角 -->
+        <div class="c-cta-future__sp-bg" aria-hidden="true">
+          <span class="c-cta-future__sp-yellow"></span>
+        </div>
+
+        <div class="c-cta-future__inner l-inner">
+          <!-- 左側：タイトル・リード・ボタン -->
+          <div class="c-cta-future__content">
+            <h2 class="c-cta-future__title">
+              <span class="c-cta-future__title-skew">
+                ともにつくる、<br />
+                秋田の未来。
+              </span>
+            </h2>
+
+            <p class="c-cta-future__lead">
+              地域の発展のために、私たちは挑戦し続けます。
+            </p>
+
+            <div class="c-cta-future__btn-wrap">
+              <a href="contact.html" class="c-cta-future__btn">
+                <span class="c-cta-future__btn-icon" aria-hidden="true">✉</span>
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SP版下段：人物＋現場画像（PC・Tabでは非表示） -->
+        <div class="c-cta-future__sp-visual">
+          <img
+            src="img/company/cta-right.png"
+            alt="ともにつくる、秋田の未来。"
+          />
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="l-footer" id="top">
+      <div class="l-footer__inner">
+        <div class="l-footer__top">
+          <!-- 左カラム：ロゴ・住所・連絡先・お問い合わせボタン -->
+          <div class="l-footer__info">
+            <a href="index.html" class="l-footer__logo">
+              <img src="img/sawakigumi-logowhite.svg" alt="株式会社 沢木組" />
+              <span class="l-footer__logo-text">株式会社 沢木組</span>
+            </a>
+            <p class="l-footer__address">
+              〒010-0000 秋田県秋田市〇〇町1丁目1-1<br />
+              TEL：0185-23-3434 FAX：0185-00-0000
+            </p>
+            <div class="l-footer__contact-wrap">
+              <a href="contact.html" class="l-footer__contact-btn">
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右カラム：6列のサイトマップ -->
+          <nav class="l-footer__nav" aria-label="フッターナビゲーション">
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="about.html">沢木組を知る</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="business.html">事業領域</a></li>
+                <li><a href="strength.html">沢木組の強み</a></li>
+                <li><a href="equipment.html">ICTと保有設備</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="company.html">会社案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="message.html">代表挨拶</a></li>
+                <li><a href="overview.html">会社概要</a></li>
+                <li><a href="history.html">沿革</a></li>
+                <li><a href="organization.html">組織図</a></li>
+                <li><a href="access.html">アクセス</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works-division.html">事業案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="architecture.html">建築部門</a></li>
+                <li><a href="civil.html">土木部門</a></li>
+                <li><a href="marine.html">海洋土木部門</a></li>
+                <li><a href="piping.html">管工事部門</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="voices.html">先輩社員の声</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="voices-arch.html">建築部</a></li>
+                <li><a href="voices-civil.html">土木部</a></li>
+                <li><a href="voices-marine.html">海洋土木作業員</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works.html">施工事例</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="works-medical.html">医療施設</a></li>
+                <li><a href="works-public.html">学校・公共施設</a></li>
+                <li><a href="works-building.html">ビル建設・商業空間</a></li>
+                <li><a href="works-housing.html">一般住宅・特殊建造物</a></li>
+                <li>
+                  <a href="works-infra.html">公共土木工事・港湾施設工事</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="recruit.html">採用情報</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="recruit-message.html">採用メッセージ</a></li>
+                <li><a href="recruit-voices.html">先輩社員の声</a></li>
+                <li><a href="recruit-jobs.html">募集職種</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <!-- 中段：サブリンク（横線＋縦区切り） -->
+        <div class="l-footer__sub">
+          <ul class="l-footer__sub-list">
+            <li><a href="news.html">お知らせ</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li><a href="privacy.html">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+
+        <!-- 最下部：コピーライト -->
+        <div class="l-footer__bottom">
+          <p class="l-footer__copyright">
+            &copy;2026 株式会社沢木組 All Rights Reserved.
+          </p>
+        </div>
+      </div>
+
+      <!-- 右下のトップへ戻るボタン -->
+      <a
+        href="index.html"
+        class="l-footer__pagetop"
+        aria-label="ページ上部へ戻る"
+      >
+        <span aria-hidden="true">∧</span>
+      </a>
+    </footer>
+
+    <!-- スクリプト読み込み -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
+      defer
+    ></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

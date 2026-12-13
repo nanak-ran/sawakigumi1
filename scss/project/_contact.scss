@@ -1,0 +1,1215 @@
+@use "../global" as *;
+
+// ==========================================
+// お問い合わせ FV
+// ==========================================
+.p-contact-fv {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  min-height: 30rem;
+  max-height: 100vh;
+  max-height: 100svh;
+  margin-bottom: 0;
+  overflow: hidden;
+  background-color: #fff;
+  background-image: url("../img/contact/contact-fv.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right center;
+
+  @include tab {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    min-height: 28rem;
+    max-height: 100vh;
+    max-height: 100svh;
+    background-position: 85% center;
+  }
+
+  @include sp {
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    background-image: none;
+    background-color: #fff;
+  }
+
+  &__deco {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+
+    @include sp {
+      display: none;
+    }
+
+    img {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      object-position: left top;
+    }
+  }
+
+  &__sp-media {
+    display: none;
+
+    @include sp {
+      display: block;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  &__sp-deco {
+    display: none;
+
+    @include sp {
+      display: block;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 18rem;
+      z-index: 1;
+      pointer-events: none;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    padding-top: 8.5rem;
+    padding-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    @include tab {
+      padding-top: 8rem;
+      padding-bottom: 2rem;
+    }
+
+    @include sp {
+      position: static;
+      height: auto;
+      padding-top: 1.75rem;
+      padding-bottom: 2rem;
+      gap: 1.5rem;
+    }
+  }
+
+  &__text-box {
+    max-width: 48rem;
+
+    @include tab {
+      max-width: 30rem;
+    }
+
+    @include sp {
+      position: static;
+      max-width: 100%;
+    }
+  }
+
+  &__en {
+    display: inline-block;
+    font-family: $font-barlow;
+    font-size: 1.125rem;
+    font-weight: $fw-bold;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    color: $color-main;
+    margin-bottom: 0.5rem;
+    transform: skewX(-4deg);
+    transform-origin: left bottom;
+    text-shadow:
+      0.0625rem 0.0625rem 0 #fff,
+      -0.0625rem 0.0625rem 0 #fff,
+      0.0625rem -0.0625rem 0 #fff,
+      -0.0625rem -0.0625rem 0 #fff,
+      0 0.0625rem 0 #fff,
+      0.0625rem 0 0 #fff,
+      0 -0.0625rem 0 #fff,
+      -0.0625rem 0 0 #fff;
+
+    @include tab {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    @include sp {
+      position: absolute;
+      top: 6.5rem;
+      left: 1.25rem;
+      z-index: 5;
+      font-size: 0.8rem;
+      margin-bottom: 0;
+    }
+  }
+
+  &__title {
+    display: block;
+    font-family: $font-zen;
+    font-size: 5rem;
+    font-weight: $fw-black;
+    line-height: 1.15;
+    color: $color-main;
+    margin-bottom: 2rem;
+    transform: skewX(-10deg);
+    transform-origin: left bottom;
+    white-space: nowrap;
+    text-shadow:
+      0.125rem 0.125rem 0 #fff,
+      -0.125rem 0.125rem 0 #fff,
+      0.125rem -0.125rem 0 #fff,
+      -0.125rem -0.125rem 0 #fff,
+      0 0.125rem 0 #fff,
+      0.125rem 0 0 #fff,
+      0 -0.125rem 0 #fff,
+      -0.125rem 0 0 #fff;
+
+    @include tab {
+      font-size: 3rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @include sp {
+      position: absolute;
+      top: 8rem;
+      left: 1.25rem;
+      z-index: 5;
+      font-size: 2.125rem;
+      margin-bottom: 0;
+      text-shadow:
+        0.08rem 0.08rem 0 #fff,
+        -0.08rem 0.08rem 0 #fff,
+        0.08rem -0.08rem 0 #fff,
+        -0.08rem -0.08rem 0 #fff;
+    }
+  }
+
+  &__text {
+    font-size: 1.25rem;
+    font-weight: $fw-bold;
+    line-height: 1.8;
+    color: $color-text-main;
+    margin-bottom: 1.25rem;
+
+    @include tab {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__breadcrumb {
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    color: $color-text-sub;
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 0.8rem;
+    }
+  }
+
+  &__breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: $fw-bold;
+    color: $color-text-sub;
+
+    &:not(:last-child)::after {
+      content: ">";
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+    }
+
+    a {
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-main;
+      }
+    }
+
+    &[aria-current="page"] {
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+    }
+  }
+}
+
+// ==========================================
+// お問い合わせ：電話案内
+// ==========================================
+.p-contact-tel {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: #f7fcff;
+  padding-block: 3.75rem;
+  margin-top: 3.75rem;
+
+  @include tab {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.25rem 1rem;
+    padding-block: 2rem;
+    margin-top: 2rem;
+  }
+
+  @include sp {
+    gap: 1rem;
+  }
+
+  &__media {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 28%;
+    overflow: hidden;
+    z-index: 2;
+
+    @include tab {
+      position: static;
+      width: calc(50% - 0.5rem);
+      aspect-ratio: 16 / 10;
+      max-height: 11rem;
+      clip-path: none;
+    }
+
+    @include sp {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 10rem;
+      clip-path: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &--left {
+      left: 0;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 3.5rem) 100%, 0 100%);
+
+      @include tab {
+        order: 2;
+        clip-path: none;
+      }
+    }
+
+    &--right {
+      right: 0;
+      clip-path: polygon(3.5rem 0, 100% 0, 100% 100%, 0 100%);
+
+      @include tab {
+        order: 3;
+        clip-path: none;
+      }
+    }
+  }
+
+  &__corner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 3rem;
+    height: 4.5rem;
+    background-color: $color-main;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+
+    @include tab {
+      display: none;
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 1;
+
+    @include tab {
+      order: 1;
+      width: 100%;
+    }
+  }
+
+  &__body {
+    max-width: 44rem;
+    margin-inline: auto;
+    text-align: center;
+
+    @include tab {
+      max-width: 100%;
+    }
+  }
+
+  &__lead {
+    font-size: 1.125rem;
+    font-weight: $fw-bold;
+    line-height: 1.7;
+    color: $color-main;
+    padding-inline: 1.5rem;
+    margin-bottom: 1.25rem;
+
+    @include sp {
+      font-size: 0.9375rem;
+      padding-inline: 0.5rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__info-band {
+    position: relative;
+    z-index: 1;
+    background-color: $color-bg-base;
+    padding: 1.5rem 2.5rem;
+    clip-path: polygon(1.5rem 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
+
+    @include tab {
+      clip-path: none;
+      padding: 1.25rem 1.5rem;
+    }
+
+    @include sp {
+      clip-path: none;
+      padding: 1.25rem 1rem;
+    }
+  }
+
+  &__info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    text-align: left;
+
+    @include sp {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.625rem;
+      text-align: center;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    background-color: $color-main;
+    color: $color-bg-base;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+
+    @include sp {
+      order: 1;
+      width: 2.75rem;
+      height: 2.75rem;
+      font-size: 1.125rem;
+    }
+  }
+
+  &__detail {
+    min-width: 0;
+
+    @include sp {
+      display: contents;
+    }
+  }
+
+  &__label {
+    font-size: 0.9375rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    color: $color-main;
+    margin-bottom: 0.25rem;
+
+    @include sp {
+      display: none;
+    }
+  }
+
+  &__number {
+    font-size: 2.5rem; // 40px
+    font-weight: $fw-bold;
+    line-height: 1.15;
+    color: $color-main;
+    margin-bottom: 0.35rem;
+
+    @include tab {
+      font-size: 2rem;
+    }
+
+    @include sp {
+      order: 2;
+      font-size: 1.5rem;
+      white-space: nowrap;
+      margin-bottom: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  &__prefix {
+    font-size: 1.375rem;
+
+    @include sp {
+      font-size: 1rem;
+    }
+  }
+
+  &__hours {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: $color-text-main;
+
+    @include sp {
+      order: 3;
+    }
+  }
+}
+
+// ==========================================
+// お問い合わせ：ステップ＆フォーム
+// ==========================================
+.p-contact-form {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  padding-top: 3.75rem;
+  padding-bottom: 3.75rem;
+
+  @include tab {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 2;
+
+    @include sp {
+      padding-inline: 1rem;
+    }
+  }
+
+  // ------------------------------------------
+  // ステップ表示（入力・確認・完了）
+  // ------------------------------------------
+  &__steps {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    max-width: 36rem;
+    margin-inline: auto;
+    margin-bottom: 3.75rem;
+    padding: 0;
+    list-style: none;
+
+    @include tab {
+      margin-bottom: 2rem;
+    }
+
+    @include sp {
+      max-width: 100%;
+    }
+  }
+
+  &__step {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 1rem;
+      left: calc(50% + 1rem);
+      width: calc(100% - 2rem);
+      height: 2px;
+      background-color: $color-sub;
+      transform: translateY(-50%);
+
+      @include sp {
+        top: 0.875rem;
+        left: calc(50% + 0.875rem);
+        width: calc(100% - 1.75rem);
+      }
+    }
+
+    &.is-current {
+      .p-contact-form__step-dot {
+        background-color: $color-sub;
+        border-color: $color-sub;
+      }
+
+      .p-contact-form__step-label {
+        color: $color-main;
+        font-weight: $fw-bold;
+      }
+    }
+  }
+
+  &__step-dot {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 2px solid #b9cef5;
+    background-color: $color-bg-base;
+
+    @include sp {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+
+  &__step:last-child &__step-dot {
+    border-color: #8fb0e8;
+    background-color: #b9cef5;
+  }
+
+  &__step-label {
+    font-size: 0.9375rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    color: $color-main;
+
+    @include sp {
+      font-size: 0.875rem;
+    }
+  }
+
+  // ------------------------------------------
+  // フォームエリア（背景写真＋白カード）
+  // ------------------------------------------
+  &__stage {
+    position: relative;
+    padding-block: 3.75rem;
+
+    @include tab {
+      padding-block: 2rem;
+    }
+
+    // 右下の濃い青あしらい
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 3.5rem;
+      height: 5rem;
+      background-color: $color-main;
+      clip-path: polygon(1.5rem 0, 100% 0, 100% 100%, 0 100%);
+      z-index: 2;
+      pointer-events: none;
+
+      @include tab {
+        width: 2.5rem;
+        height: 3.5rem;
+        clip-path: polygon(1rem 0, 100% 0, 100% 100%, 0 100%);
+      }
+
+      @include sp {
+        width: 2rem;
+        height: 2.75rem;
+        clip-path: polygon(0.75rem 0, 100% 0, 100% 100%, 0 100%);
+      }
+    }
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(210, 223, 250, 0.25) 0%,
+        rgba(210, 223, 250, 0.45) 55%,
+        rgba(210, 223, 250, 0.75) 100%
+      );
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__wrap {
+    display: grid;
+    grid-template-columns: 23rem 1fr;
+    gap: 2.5rem;
+    align-items: flex-start;
+    width: 100%;
+
+    @include tab {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  // 左側：見出し＆リード文
+  &__intro {
+    width: 100%;
+    min-width: 0;
+    padding-top: 0.5rem;
+  }
+
+  &__en {
+    font-size: 0.75rem;
+    font-weight: $fw-bold;
+    letter-spacing: 0.12em;
+    color: $color-bg-base;
+    margin-bottom: 0.5rem;
+  }
+
+  &__heading {
+    font-size: 3.75rem; // 60px
+    font-weight: $fw-bold;
+    line-height: 1.25;
+    color: $color-main;
+    margin-bottom: 0.75rem;
+    white-space: nowrap;
+    text-shadow:
+      -2px -2px 0 $color-bg-base,
+      2px -2px 0 $color-bg-base,
+      -2px 2px 0 $color-bg-base,
+      2px 2px 0 $color-bg-base,
+      0 -2px 0 $color-bg-base,
+      0 2px 0 $color-bg-base,
+      -2px 0 0 $color-bg-base,
+      2px 0 0 $color-bg-base;
+
+    @include tab {
+      font-size: 2.5rem;
+    }
+
+    @include sp {
+      font-size: 2rem;
+      white-space: normal;
+    }
+  }
+
+  &__line {
+    display: block;
+    width: 7.5rem;
+    height: auto;
+    margin-bottom: 1rem;
+  }
+
+  &__desc {
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: $color-text-main;
+  }
+
+  // 右側：白カードフォーム（右上淡い水色 #D2DFFA）
+  &__panel {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    background: linear-gradient(
+      215deg,
+      rgba(210, 223, 250, 0.55) 0%,
+      $color-bg-base 36%,
+      $color-bg-base 100%
+    );
+    padding: 3rem 3.5rem;
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.06);
+
+    @include tab {
+      padding: 2rem 1.75rem;
+    }
+
+    @include sp {
+      padding: 1.5rem 1rem;
+    }
+  }
+
+  &__list {
+    margin: 0;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 1rem 1.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    @include sp {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    &--top {
+      align-items: flex-start;
+    }
+  }
+
+  &__label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: 0.9375rem;
+    font-weight: $fw-bold;
+    line-height: 1.5;
+    color: $color-main;
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: 0.125rem 0.45rem;
+    font-size: 0.75rem;
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    border-radius: 0.2rem;
+
+    &.is-required {
+      background-color: #ffe24a;
+      color: $color-main;
+    }
+  }
+
+  &__field {
+    min-width: 0;
+    margin: 0;
+
+    &--address {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid $line-light;
+    border-radius: 0.375rem;
+    background-color: $color-bg-base;
+    color: $color-text-main;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+
+    &::placeholder {
+      color: #a8b3be;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-sub;
+      box-shadow: 0 0 0 2px rgba(45, 130, 216, 0.2);
+    }
+  }
+
+  &__zip-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  &__zip-mark {
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    color: $color-main;
+  }
+
+  &__input--zip {
+    max-width: 12rem;
+  }
+
+  &__textarea {
+    min-height: 8.5rem;
+    resize: vertical;
+  }
+
+  // 個人情報保護方針同意
+  &__agree {
+    margin-top: 1.75rem;
+    margin-bottom: 2rem;
+    text-align: center;
+
+    @include sp {
+      margin-top: 1.25rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+  }
+
+  &__agree-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: $color-text-main;
+  }
+
+  &__checkbox {
+    width: 1rem;
+    height: 1rem;
+    accent-color: $color-main;
+    cursor: pointer;
+  }
+
+  &__privacy-link {
+    color: $color-sub;
+    font-weight: $fw-bold;
+    text-decoration: underline;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  // 送信ボタン
+  &__submit-wrap {
+    text-align: center;
+  }
+
+  &__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    min-width: 16rem;
+    padding: 1rem 2.25rem;
+    border: 2px solid $color-main;
+    border-radius: 0.375rem;
+    background-color: $color-main;
+    color: $color-bg-base;
+    font-size: 0.9375rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    @include sp {
+      min-width: 100%;
+      padding: 0.95rem 1.25rem;
+    }
+
+    &:hover {
+      background-color: $color-sub;
+      border-color: $color-sub;
+      color: $color-bg-base;
+      transform: translateY(-0.2rem);
+      box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.18);
+
+      .p-contact-form__submit-arrow {
+        transform: translateX(0.45rem);
+      }
+    }
+  }
+
+  &__submit-arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+}
+
+// ==========================================
+// お問い合わせ：よくあるご質問
+// ==========================================
+.p-contact-faq {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: $color-bg-base;
+  padding-block: 3.75rem;
+
+  @include tab {
+    padding-block: 2rem;
+    margin-top: 2rem;
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__wrap {
+    display: grid;
+    grid-template-columns: minmax(17.5rem, 20rem) minmax(0, 1fr);
+    gap: 2rem 1.5rem;
+    align-items: center;
+
+    @include tab {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  // 左側：見出し・リード・ボタン
+  &__head {
+    min-width: 0;
+  }
+
+  &__title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.125rem;
+
+    @include sp {
+      gap: 0.75rem;
+      margin-bottom: 0.875rem;
+    }
+  }
+
+  &__title {
+    flex-shrink: 0;
+    font-size: 1.875rem;
+    font-weight: $fw-bold;
+    line-height: 1.35;
+    color: $color-main;
+
+    @include sp {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__title-line {
+    flex: 1;
+    height: 1px;
+    background-color: $line-light;
+  }
+
+  &__lead {
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: $color-text-main;
+    margin-bottom: 1.75rem;
+
+    @include sp {
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  &__btn-wrap {
+    display: block;
+  }
+
+  &__btn {
+    @include btn-box(
+      $bg: $color-bg-base,
+      $color: $color-main,
+      $border-color: $color-main,
+      $min-width: 15.5rem,
+      $padding: 0.9rem 1.25rem,
+      $font-size: 0.9375rem,
+      $gap: 1.25rem
+    );
+
+    @include sp {
+      min-width: 14rem;
+    }
+  }
+
+  // 右側：3枚のカード
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tab {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.875rem;
+    }
+
+    @include sp {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  &__item {
+    min-width: 0;
+  }
+
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 14.5rem;
+    padding: 1.35rem 1.125rem 2.5rem;
+    border: 1px solid #d7e3fa;
+    border-radius: 0.5rem;
+    background-color: $color-bg-base;
+    box-shadow: 0 0.5rem 1.5rem rgba(185, 206, 245, 0.35);
+    text-decoration: none;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+
+    @include tab {
+      min-height: 13.5rem;
+      padding: 1.25rem 1rem 2.25rem;
+    }
+
+    @include sp {
+      min-height: 0;
+      padding: 1.35rem 1.125rem 2.5rem;
+    }
+
+    &:hover {
+      transform: translateY(-0.2rem);
+      border-color: $color-main;
+      box-shadow: 0 0.75rem 1.5rem rgba(185, 206, 245, 0.5);
+
+      .p-contact-faq__card-arrow {
+        transform: translateX(0.35rem);
+      }
+    }
+  }
+
+  &__icon {
+    width: 2.35rem;
+    height: 2.35rem;
+    margin-bottom: 0.875rem;
+
+    @include sp {
+      width: 2.25rem;
+      height: 2.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__card-title {
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    color: $color-main;
+    margin-bottom: 0.5rem;
+
+    @include tab {
+      font-size: 0.9375rem;
+    }
+  }
+
+  &__card-text {
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: $color-text-main;
+    margin: 0;
+
+    @include tab {
+      font-size: 0.75rem;
+      line-height: 1.6;
+    }
+  }
+
+  &__card-arrow {
+    position: absolute;
+    right: 1.125rem;
+    bottom: 1rem;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    color: $color-main;
+    transition: transform 0.25s ease;
+
+    @include tab {
+      right: 1rem;
+      bottom: 0.875rem;
+    }
+  }
+}

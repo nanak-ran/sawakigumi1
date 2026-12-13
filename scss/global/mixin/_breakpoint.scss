@@ -1,0 +1,20 @@
+// SP（スマートフォン）：767px以下
+@mixin sp {
+  @media screen and (max-width: 767px) {
+    @content;
+  }
+}
+
+// TAB（タブレット）：1023px以下
+@mixin tab {
+  @media screen and (max-width: 1023px) {
+    @content;
+  }
+}
+
+// NAV ヘッダー等のハンバーガー切り替え
+@mixin nav {
+  @media screen and (max-width: 1203px) {
+    @content;
+  }
+}

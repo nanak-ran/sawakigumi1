@@ -1,0 +1,285 @@
+@use "../global" as *;
+
+// ==========================================
+// お知らせ詳細 FV
+// ==========================================
+.p-news-single-fv {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  min-height: 30rem;
+  max-height: 100vh;
+  max-height: 100svh;
+  margin-bottom: 0;
+  overflow: hidden;
+  background-color: #fff;
+  background-image: url("../img/news-single/news-single-fv.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right center;
+
+  @include tab {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    min-height: 28rem;
+    max-height: 100vh;
+    max-height: 100svh;
+    background-position: 85% center;
+  }
+
+  @include sp {
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    background-image: none;
+    background-color: #fff;
+  }
+
+  &__deco {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 70%;
+    width: auto;
+    z-index: 2;
+    pointer-events: none;
+
+    @include sp {
+      display: none;
+    }
+
+    img {
+      display: block;
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__sp-media {
+    display: none;
+
+    @include sp {
+      display: block;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  &__sp-deco {
+    display: none;
+
+    @include sp {
+      display: block;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 18rem;
+      z-index: 1;
+      pointer-events: none;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    padding-top: 8.5rem;
+    padding-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    @include tab {
+      padding-top: 8rem;
+      padding-bottom: 2rem;
+    }
+
+    @include sp {
+      position: static;
+      height: auto;
+      padding-top: 1.75rem;
+      padding-bottom: 2rem;
+      gap: 1.5rem;
+    }
+  }
+
+  &__text-box {
+    max-width: 48rem;
+
+    @include tab {
+      max-width: 30rem;
+    }
+
+    @include sp {
+      position: static;
+      max-width: 100%;
+    }
+  }
+
+  &__en {
+    display: inline-block;
+    font-family: $font-barlow;
+    font-size: 1.125rem;
+    font-weight: $fw-bold;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    color: $color-main;
+    margin-bottom: 0.5rem;
+    transform: skewX(-4deg);
+    transform-origin: left bottom;
+    text-shadow:
+      0.0625rem 0.0625rem 0 #fff,
+      -0.0625rem 0.0625rem 0 #fff,
+      0.0625rem -0.0625rem 0 #fff,
+      -0.0625rem -0.0625rem 0 #fff,
+      0 0.0625rem 0 #fff,
+      0.0625rem 0 0 #fff,
+      0 -0.0625rem 0 #fff,
+      -0.0625rem 0 0 #fff;
+
+    @include tab {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    @include sp {
+      position: absolute;
+      top: 6.5rem;
+      left: 1.25rem;
+      z-index: 5;
+      font-size: 0.8rem;
+      margin-bottom: 0;
+    }
+  }
+
+  &__title {
+    display: block;
+    font-family: $font-zen;
+    font-size: 5rem;
+    font-weight: $fw-black;
+    line-height: 1.15;
+    color: $color-main;
+    margin-bottom: 1.5625rem;
+    transform: skewX(-10deg);
+    transform-origin: left bottom;
+    white-space: nowrap;
+    text-shadow:
+      0.125rem 0.125rem 0 #fff,
+      -0.125rem 0.125rem 0 #fff,
+      0.125rem -0.125rem 0 #fff,
+      -0.125rem -0.125rem 0 #fff,
+      0 0.125rem 0 #fff,
+      0.125rem 0 0 #fff,
+      0 -0.125rem 0 #fff,
+      -0.125rem 0 0 #fff;
+
+    @include tab {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    @include sp {
+      position: absolute;
+      top: 8rem;
+      left: 1.25rem;
+      z-index: 5;
+      font-size: 2.125rem;
+      margin-bottom: 0;
+      text-shadow:
+        0.08rem 0.08rem 0 #fff,
+        -0.08rem 0.08rem 0 #fff,
+        0.08rem -0.08rem 0 #fff,
+        -0.08rem -0.08rem 0 #fff;
+    }
+  }
+
+  &__text {
+    font-size: 1.25rem;
+    font-weight: $fw-bold;
+    line-height: 1.75;
+    color: $color-text-main;
+    margin-bottom: 1.25rem;
+
+    @include tab {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__breadcrumb {
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    color: $color-text-sub;
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 0.8rem;
+    }
+  }
+
+  &__breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: $fw-bold;
+    color: $color-text-sub;
+
+    &:not(:last-child)::after {
+      content: ">";
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+    }
+
+    a {
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-main;
+      }
+    }
+
+    &[aria-current="page"] {
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+    }
+  }
+}

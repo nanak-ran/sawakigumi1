@@ -1,0 +1,2595 @@
+@use "../global" as *;
+
+// PCのみ改行（タブレット以下では改行しない）
+.pc-only {
+  @include tab {
+    display: none;
+  }
+}
+
+// SPのみ改行（PC・タブレットでは改行しない）
+.sp-only {
+  display: none;
+
+  @include sp {
+    display: inline;
+  }
+}
+
+// ==========================================
+// FV
+// ==========================================
+.p-front-fv {
+  position: relative;
+  width: 100%;
+  margin-bottom: 0;
+  overflow-x: clip;
+  background-color: #fff;
+
+  // ------------------------------------------
+  // スライダー
+  // ------------------------------------------
+  &__slider {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    min-height: 26rem;
+    max-height: 100vh;
+    max-height: 100svh;
+
+    @include tab {
+      height: auto;
+      aspect-ratio: 4 / 3;
+      min-height: 24rem;
+      max-height: 100vh;
+      max-height: 100svh;
+    }
+
+    @include sp {
+      aspect-ratio: 375 / 390;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+    }
+  }
+
+  // 背景画像スライド
+  &__slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: right center;
+
+    @include tab {
+      background-position: 90% center;
+    }
+
+    // 1枚目
+    &--1 {
+      background-image: url("../img/front/front-fv1.jpg");
+
+      @include sp {
+        background-image: url("../img/front/front-fv__sp.jpg");
+      }
+    }
+
+    // 2枚目
+    &--2 {
+      background-image: url("../img/front/front-fv2.jpg");
+
+      @include sp {
+        background-image: url("../img/front/front-fv2__sp.jpg");
+      }
+    }
+
+    // 3枚目
+    &--3 {
+      background-image: url("../img/front/front-fv3.jpg");
+
+      @include sp {
+        background-image: url("../img/front/front-fv3__sp.jpg");
+      }
+    }
+
+    @include sp {
+      background-position: center center;
+      background-size: 100% 100%;
+    }
+  }
+
+  // 左側ハーフドットなどのあしらい
+  &__deco {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+
+    @include sp {
+      display: none;
+    }
+
+    img {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: none;
+    }
+  }
+
+  // SP用：右下のあしらい（front-fv__spdeco.png）
+  &__sp-deco {
+    display: none;
+
+    @include sp {
+      display: block;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: clamp(7rem, 30vw, 10rem);
+      z-index: 2;
+      pointer-events: none;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  // 左側テキストエリア
+  &__content {
+    position: absolute;
+    top: 7.5rem;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    pointer-events: none;
+
+    .l-inner {
+      @include inner;
+      pointer-events: auto;
+    }
+
+    @include tab {
+      top: 8rem;
+    }
+
+    @include sp {
+      position: static;
+      top: auto;
+      left: auto;
+      padding: 1.5rem 0 2rem;
+      background-color: transparent;
+      pointer-events: auto;
+    }
+  }
+
+  &__text-box {
+    max-width: 37.5rem;
+
+    @include tab {
+      max-width: 30rem;
+    }
+
+    @include sp {
+      max-width: 100%;
+    }
+  }
+
+  &__title {
+    font-family: $font-zen;
+    font-weight: $fw-black;
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+    color: $color-main;
+    display: inline-block;
+    transform: skew(-15deg, -3deg);
+    transform-origin: left bottom;
+    white-space: nowrap;
+    text-shadow:
+      0.125rem 0.125rem 0 #fff,
+      -0.125rem 0.125rem 0 #fff,
+      0.125rem -0.125rem 0 #fff,
+      -0.125rem -0.125rem 0 #fff,
+      0 0.125rem 0 #fff,
+      0.125rem 0 0 #fff,
+      0 -0.125rem 0 #fff,
+      -0.125rem 0 0 #fff,
+      0 0.25rem 0.75rem rgba(0, 0, 0, 0.2);
+
+    margin-bottom: clamp(0.75rem, 1.5vw, 1.5rem);
+
+    &-line1 {
+      display: inline-block;
+      font-size: clamp(2rem, 5vw, 5rem);
+    }
+
+    &-line2 {
+      display: inline-block;
+      font-size: clamp(2.25rem, 5.625vw, 5.625rem);
+    }
+
+    &-small {
+      display: inline-block;
+      font-size: clamp(1.375rem, 3.125vw, 3.125rem);
+    }
+
+    @include sp {
+      position: absolute;
+      top: clamp(7.5rem, 23vw, 10.5rem);
+      bottom: auto;
+      left: 1.25rem;
+      z-index: 10;
+      margin-bottom: 0;
+      text-shadow:
+        0.08rem 0.08rem 0 #fff,
+        -0.08rem 0.08rem 0 #fff,
+        0.08rem -0.08rem 0 #fff,
+        -0.08rem -0.08rem 0 #fff;
+
+      &-line1 {
+        font-size: clamp(1.3rem, 5vw, 1.8rem);
+      }
+
+      &-line2 {
+        font-size: clamp(1.5rem, 5.6vw, 2rem);
+      }
+
+      &-small {
+        font-size: clamp(0.95rem, 3.6vw, 1.2rem);
+      }
+    }
+  }
+
+  &__lead {
+    font-size: 2rem;
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: $color-main;
+    margin-bottom: clamp(0.65rem, 1.4vw, 1.5rem);
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  &__text {
+    font-size: clamp(0.875rem, 1.4vw, 1.25rem);
+    line-height: 1.7;
+    color: $color-text-main;
+    margin-bottom: clamp(1rem, 2.2vw, 2.5rem);
+    font-weight: $fw-medium;
+
+    @include tab {
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  &__btn-wrap {
+    @include sp {
+      position: relative;
+      z-index: 3;
+    }
+
+    .c-btn {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: clamp(0.625rem, 1.1vw, 0.9375rem) clamp(1rem, 1.5vw, 1.25rem);
+      background-color: $color-accent;
+      color: $color-text-main;
+      font-size: clamp(0.9375rem, 1.4vw, 1.25rem);
+      font-weight: bold;
+      text-decoration: none;
+      border: 1px solid $color-accent;
+      border-radius: 0.25rem;
+      box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.15);
+      transition:
+        color 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease;
+
+      @include sp {
+        width: 100%;
+        justify-content: space-between;
+        padding: 0.85rem 1.25rem;
+        font-size: 1rem;
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 120%;
+        height: 0;
+        background-color: $color-main;
+        border-radius: 0.3125rem;
+        transform: translate(-50%, -50%) rotate(-30deg);
+        transition: height 0.5s ease;
+        z-index: -1;
+      }
+
+      &:hover {
+        color: #fff;
+        border-color: $color-main;
+        box-shadow: 0 0.5rem 1.125rem rgba(0, 0, 0, 0.2);
+
+        &::before {
+          height: 350%;
+        }
+      }
+    }
+  }
+
+  // ------------------------------------------
+  // 右側の手書き文字画像
+  // ------------------------------------------
+  &__handwriting {
+    position: absolute;
+    right: clamp(1.25rem, 3.5vw, 3.5rem);
+    top: clamp(5rem, 7.5vw, 7rem);
+    width: clamp(8rem, 22vw, 24rem);
+    max-width: 28vw;
+    z-index: 10;
+    pointer-events: none;
+
+    @include sp {
+      display: block;
+      top: clamp(10.5rem, 36vw, 14rem);
+      right: 0.75rem;
+      left: auto;
+      width: clamp(6.5rem, 28vw, 9.5rem);
+      max-width: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      @include sp {
+        filter: drop-shadow(0 0 0.5rem rgba(0, 0, 0, 0.35));
+      }
+    }
+  }
+}
+
+// ==========================================
+// お知らせ
+// ==========================================
+.p-front-news {
+  position: relative;
+  width: 100%;
+  padding-block: 3.75rem;
+  overflow: hidden;
+  background-color: #fff;
+
+  @include tab {
+    padding-block: 2rem;
+  }
+
+  @include sp {
+    padding-block: 1rem;
+    overflow: visible;
+  }
+
+  &__bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 32%;
+    height: 100%;
+    z-index: 1;
+
+    @include tab {
+      width: 36%;
+    }
+
+    @include sp {
+      display: none;
+    }
+
+    img {
+      @include img;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  // 左側の斜めカット白背景
+  &__white-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-color: #fff;
+    clip-path: polygon(0 0, 78% 0, 71% 100%, 0 100%);
+
+    @include tab {
+      clip-path: polygon(0 0, 80% 0, 72% 100%, 0 100%);
+    }
+
+    @include sp {
+      display: none;
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 3;
+
+    @include sp {
+      padding-inline: 0;
+    }
+  }
+
+  &__head {
+    @include flex;
+    max-width: 72%;
+    margin-bottom: 1.75rem;
+
+    @include tab {
+      max-width: 74%;
+    }
+
+    @include sp {
+      max-width: 100%;
+      padding-inline: 1rem;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  &__title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    color: $color-main;
+    font-weight: $fw-bold;
+    line-height: 1.2;
+
+    &-en {
+      font-family: $font-barlow;
+      font-size: clamp(2.25rem, 3.5vw, 3rem);
+      font-weight: $fw-bold;
+      letter-spacing: 0.02em;
+      line-height: 1;
+
+      @include sp {
+        font-size: 1.5rem;
+      }
+    }
+
+    &-slash {
+      font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+      font-weight: $fw-regular;
+
+      @include sp {
+        font-size: 1rem;
+      }
+    }
+
+    &-ja {
+      font-size: clamp(1rem, 1.5vw, 1.5rem);
+      letter-spacing: 0.05em;
+
+      @include sp {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  &__more {
+    @include btn-underline(
+      $color: $color-main,
+      $hover-color: $color-accent,
+      $font-size: clamp(0.875rem, 1.1vw, 1rem),
+      $gap: 0.75rem,
+      $line-color: $color-main,
+      $hover-line-color: $color-accent
+    );
+
+    @include sp {
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+  }
+
+  // 記事
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 72%;
+    border-top: 1px solid $line-light;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    @include tab {
+      max-width: 74%;
+    }
+
+    @include sp {
+      display: block;
+      max-width: 100%;
+      border-bottom: 1px solid $line-light;
+    }
+  }
+
+  &__item {
+    position: relative;
+
+    &:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 1px;
+      background-color: $line-light;
+
+      @include sp {
+        display: none;
+      }
+    }
+
+    @include sp {
+      &:not(:first-child) {
+        display: none;
+      }
+    }
+  }
+
+  &__link {
+    display: block;
+    height: 100%;
+    padding: 1.5rem 1.5rem 1.25rem;
+    text-decoration: none;
+    color: $color-text-main;
+    transition: background-color 0.25s ease;
+
+    &:hover {
+      background-color: rgba(248, 250, 252, 0.7);
+
+      .p-front-news__item-title {
+        color: $color-main;
+      }
+    }
+
+    @include sp {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      overflow: hidden;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-bottom: 0.875rem;
+
+    @include tab {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    @include sp {
+      flex-direction: row;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 0.4rem;
+      margin-bottom: 0;
+    }
+  }
+
+  &__date {
+    font-size: 0.875rem;
+    font-weight: $fw-medium;
+    color: $color-text-main;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+
+    @include sp {
+      font-size: 0.75rem;
+    }
+  }
+
+  &__cat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.25rem;
+    padding: 0.2rem 0.75rem;
+    background-color: $color-main;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+
+    @include sp {
+      min-width: auto;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.6875rem;
+    }
+  }
+
+  &__item-title {
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    font-weight: $fw-medium;
+    line-height: 1.6;
+    color: $color-text-main;
+    transition: color 0.25s ease;
+
+    @include sp {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+// ==========================================
+// 秋田を応援（support）
+// ==========================================
+$skew-x: 3.5rem;
+
+.p-front-support {
+  position: relative;
+  width: 100%;
+  background-color: $color-main;
+  overflow: hidden;
+
+  &__inner {
+    @include inner;
+    display: flex;
+    align-items: stretch;
+    min-height: clamp(15rem, 19vw, 18.5rem);
+
+    @include tab {
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem 1rem;
+      min-height: auto;
+      padding-block: 2rem;
+    }
+
+    @include sp {
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem 0.75rem;
+      min-height: auto;
+      padding-block: 2rem;
+    }
+  }
+
+  &__info {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 38%;
+    display: flex;
+    align-items: center;
+    background-color: $color-main;
+    padding: clamp(2rem, 3.5vw, 3.5rem) clamp(1.5rem, 2.5vw, 2.5rem)
+      clamp(2rem, 3.5vw, 3.5rem) 0;
+
+    @include tab {
+      order: 1;
+      flex: 0 0 100%;
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 0;
+    }
+
+    @include sp {
+      order: 1;
+      flex: 0 0 100%;
+      width: 100%;
+      text-align: left;
+      padding: 0;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+
+    @include sp {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  &__title {
+    font-family: $font-barlow;
+    font-size: clamp(2rem, 3.2vw, 3.125rem);
+    font-weight: $fw-bold;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: #fff;
+    white-space: nowrap;
+    transform: skewX(-5deg);
+    transform-origin: left center;
+    margin-bottom: 0.75rem;
+
+    @include tab {
+      transform: skewX(-5deg);
+      transform-origin: left center;
+      font-size: 2.25rem;
+    }
+
+    @include sp {
+      white-space: normal;
+      transform: skewX(-5deg);
+      transform-origin: left center;
+      font-size: 2rem;
+    }
+
+    &-accent {
+      color: $color-accent;
+    }
+  }
+
+  &__text {
+    font-size: clamp(0.875rem, 1.15vw, 1.0625rem);
+    font-weight: $fw-medium;
+    line-height: 1.6;
+    color: #fff;
+    margin-bottom: clamp(1.1rem, 1.8vw, 1.65rem);
+  }
+
+  &__btn {
+    @include btn-box(
+      $min-width: clamp(11rem, 15vw, 14.5rem),
+      $border-color: #fff,
+      $gap: 2.5rem
+    );
+
+    @include sp {
+      min-width: 11.5rem;
+      width: fit-content;
+      gap: 1.5rem;
+      align-self: flex-end;
+    }
+  }
+
+  &__media {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    background-color: transparent;
+    margin-left: -#{$skew-x};
+    padding: 2px;
+    clip-path: polygon(
+      #{$skew-x} 0,
+      100% 0,
+      calc(100% - #{$skew-x}) 100%,
+      0 100%
+    );
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #fff;
+      z-index: 0;
+      clip-path: polygon(
+        #{$skew-x} 0,
+        100% 0,
+        calc(100% - #{$skew-x}) 100%,
+        0 100%
+      );
+    }
+
+    img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      clip-path: polygon(
+        #{$skew-x} 0,
+        100% 0,
+        calc(100% - #{$skew-x}) 100%,
+        0 100%
+      );
+
+      @include tab {
+        clip-path: none;
+      }
+
+      @include sp {
+        clip-path: none;
+      }
+    }
+
+    @include tab {
+      flex: 1 1 calc(50% - 0.5rem);
+      width: auto;
+      height: 11rem;
+      margin-left: 0;
+      padding: 0;
+      border: 2px solid #fff;
+      clip-path: none;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    @include sp {
+      flex: 1 1 calc(50% - 0.375rem);
+      width: auto;
+      height: 8.5rem;
+      margin-left: 0;
+      padding: 0;
+      border: 2px solid #fff;
+      clip-path: none;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &--rugby {
+      z-index: 3;
+
+      @include tab {
+        order: 2;
+      }
+
+      @include sp {
+        order: 2;
+      }
+    }
+
+    &--basket {
+      z-index: 2;
+
+      @include tab {
+        order: 3;
+      }
+
+      @include sp {
+        order: 3;
+      }
+    }
+  }
+
+  &__go {
+    position: relative;
+    z-index: 4;
+    flex: 0 0 22%;
+    margin-left: -#{$skew-x};
+    padding-left: #{$skew-x};
+    background-color: $color-main;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(#{$skew-x} 0, 100% 0, 100% 100%, 0 100%);
+
+    @include tab {
+      order: 4;
+      flex: 0 0 100%;
+      width: 100%;
+      justify-content: flex-end;
+      margin-left: 0;
+      padding: 0.5rem 0 0;
+      clip-path: none;
+    }
+
+    @include sp {
+      order: 4;
+      flex: 0 0 100%;
+      width: 100%;
+      justify-content: flex-end;
+      margin-left: 0;
+      padding: 0.5rem 0 0;
+      clip-path: none;
+    }
+  }
+
+  &__go-group {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: #fff;
+  }
+
+  &__go-sub {
+    display: block;
+    font-family: $font-barlow;
+    font-weight: $fw-regular;
+    line-height: 1;
+    color: #fff;
+    font-size: clamp(2rem, 3.8vw, 3.75rem);
+    transform: skewX(-12deg) rotate(-10deg);
+    transform-origin: left bottom;
+    margin-bottom: 0.15rem;
+
+    @include tab {
+      font-size: 2.5rem;
+    }
+
+    @include sp {
+      font-size: 2.25rem;
+    }
+  }
+
+  &__go-main {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 0.65rem;
+  }
+
+  &__go-word {
+    display: block;
+    font-family: $font-barlow;
+    font-weight: $fw-regular;
+    line-height: 1;
+    color: #fff;
+    font-size: clamp(2.75rem, 5vw, 5rem);
+    letter-spacing: 0.01em;
+    transform: skewX(-10deg) rotate(-12deg);
+    transform-origin: left bottom;
+
+    @include tab {
+      font-size: 3.5rem;
+    }
+
+    @include sp {
+      font-size: 3rem;
+    }
+  }
+
+  &__go-line {
+    display: block;
+    width: 100%;
+    max-width: 10.5rem;
+    height: auto;
+    margin-top: -0.35rem;
+    margin-left: -0.2rem;
+    transform: skewX(-14deg) rotate(-11deg);
+    transform-origin: left top;
+
+    @include tab {
+      max-width: 8.5rem;
+      margin-top: -0.25rem;
+    }
+
+    @include sp {
+      max-width: 7.5rem;
+      margin-top: -0.2rem;
+    }
+  }
+}
+
+// ==========================================
+// 沢木組について(会社概要)
+// ==========================================
+.p-front-about {
+  position: relative;
+  width: 100%;
+  background-color: #fff;
+  padding-block: 3.75rem;
+  overflow-x: clip;
+
+  @include tab {
+    padding-block: 2rem;
+  }
+
+  &__inner {
+    @include inner;
+    @include flex;
+    position: relative;
+    gap: clamp(1.5rem, 3vw, 4rem);
+
+    @include tab {
+      gap: 1rem;
+    }
+
+    @include sp {
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+  }
+
+  &__body {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 44%;
+    min-width: 0;
+    padding: clamp(2rem, 3.2vw, 3.25rem) clamp(1.25rem, 2.5vw, 2.75rem);
+
+    @include tab {
+      flex: 0 0 54%;
+      padding: 1.5rem 1rem;
+    }
+
+    @include sp {
+      flex: none;
+      width: 100%;
+      max-width: 34rem;
+      margin-inline: auto;
+      padding: 2.25rem 2rem;
+    }
+  }
+
+  &__deco {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__title {
+    display: block;
+    font-size: clamp(1.75rem, 2.8vw, 3rem);
+    font-family: $font-sans;
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: $color-main;
+    margin-bottom: 0.45rem;
+
+    @include tab {
+      font-size: 1.6rem;
+      margin-bottom: 0.35rem;
+    }
+  }
+
+  &__title-line {
+    display: block;
+    width: auto;
+    max-width: clamp(9rem, 18vw, 15rem);
+    height: auto;
+    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+
+    @include tab {
+      max-width: 10.5rem;
+      margin-bottom: 1rem;
+    }
+
+    @include sp {
+      max-width: 9.5rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__lead {
+    font-size: clamp(1.05rem, 1.55vw, 2rem);
+    font-weight: $fw-bold;
+    line-height: 1.65;
+    color: $color-main;
+    margin-bottom: clamp(1rem, 1.6vw, 1.35rem);
+
+    @include tab {
+      font-size: 1.2rem;
+      line-height: 1.55;
+      margin-bottom: 0.85rem;
+    }
+
+    @include sp {
+      margin-top: 1rem;
+    }
+  }
+
+  &__text {
+    font-size: clamp(0.8125rem, 1vw, 1rem);
+    line-height: 1.85;
+    color: $color-text-main;
+    margin-bottom: clamp(1.5rem, 2.4vw, 2.25rem);
+
+    @include tab {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      margin-bottom: 1.15rem;
+    }
+
+    @include sp {
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  &__btn-wrap {
+    display: flex;
+
+    @include sp {
+      justify-content: flex-end;
+    }
+  }
+
+  &__btn {
+    @include btn-box($min-width: clamp(11rem, 14vw, 13.5rem), $gap: 2.5rem);
+
+    @include tab {
+      min-width: 10rem;
+      gap: 1.25rem;
+      padding: 0.65rem 1rem;
+      font-size: 1rem;
+    }
+
+    @include sp {
+      min-width: 11.5rem;
+      width: fit-content;
+      gap: 1.5rem;
+    }
+  }
+
+  &__media {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    min-width: 0;
+
+    @include tab {
+      flex: 1 1 0;
+    }
+
+    @include sp {
+      flex: none;
+      width: 100%;
+      max-width: 34rem;
+      margin-inline: auto;
+    }
+  }
+
+  &__photo-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+
+    > img:first-child {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @include tab {
+      aspect-ratio: 4 / 3;
+      clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    }
+
+    @include sp {
+      aspect-ratio: 4 / 3;
+      clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+    }
+  }
+
+  &__photo-deco {
+    position: absolute;
+    bottom: 0;
+    left: 2%;
+    z-index: 2;
+    width: auto;
+    max-width: none;
+    height: 55%;
+    pointer-events: none;
+
+    @include tab {
+      left: 1%;
+      height: 50%;
+    }
+
+    @include sp {
+      left: 1%;
+      height: 48%;
+    }
+  }
+
+  &__handwriting {
+    position: absolute;
+    right: clamp(4rem, 11%, 7.5rem);
+    bottom: clamp(2rem, 8%, 4rem);
+    width: clamp(10.5rem, 28%, 16.5rem);
+    z-index: 3;
+    pointer-events: none;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+    }
+
+    @include tab {
+      right: 2.5rem;
+      bottom: 1.5rem;
+      width: 9rem;
+    }
+
+    @include sp {
+      right: 2.25rem;
+      bottom: 0.75rem;
+      width: 6.75rem;
+    }
+  }
+}
+
+// ==========================================
+// 施工事例（works）
+// ==========================================
+.p-front-works {
+  position: relative;
+  width: 100%;
+  background-color: $color-main;
+  background-image: url("../img/front-worksbg.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  padding-block: clamp(3.5rem, 6vw, 3.75rem);
+  overflow: hidden;
+
+  @include tab {
+    padding-block: 2rem;
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 3.5vw, 3rem);
+
+    @include sp {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+  }
+
+  &__title-area {
+    position: relative;
+    padding-inline: 1rem;
+  }
+
+  &__title {
+    position: relative;
+    display: inline-block;
+    font-size: clamp(1.75rem, 2.8vw, 3rem);
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: #fff;
+    margin-bottom: 0.75rem;
+
+    &::before,
+    &::after {
+      content: "“";
+      position: absolute;
+      color: #fff;
+      font-size: 0.65em;
+      font-weight: $fw-bold;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    &::before {
+      top: -0.25em;
+      left: -0.95em;
+    }
+
+    &::after {
+      content: "”";
+      right: -0.95em;
+      bottom: -0.25em;
+    }
+
+    @include tab {
+      font-size: 1.6rem;
+    }
+  }
+
+  &__lead {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  &__link {
+    @include btn-underline(
+      $color: #fff,
+      $hover-color: $color-accent,
+      $line-color: rgba(255, 255, 255, 0.6),
+      $hover-line-color: $color-accent
+    );
+    padding-bottom: 0.4rem;
+
+    @include sp {
+      align-self: flex-end;
+      gap: 1rem;
+      padding-bottom: 0.35rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 1.8vw, 1rem);
+
+    @include tab {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    @include sp {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+
+  &__card {
+    background-color: #fff;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+
+    &:hover {
+      transform: translateY(-0.2rem);
+
+      .p-front-works__card-img img {
+        transform: scale(1.03);
+      }
+
+      .p-front-works__card-arrow {
+        transform: translateX(0.25rem);
+      }
+    }
+  }
+
+  &__card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__card-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+  }
+
+  &__card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 1 auto;
+    padding: 1.15rem 1rem 1.1rem;
+  }
+
+  &__card-tag {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    background-color: $color-main;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.2;
+    margin-bottom: 0.85rem;
+  }
+
+  &__card-text {
+    font-size: 0.9rem;
+    font-weight: $fw-bold;
+    line-height: 1.65;
+    color: $color-main;
+  }
+
+  &__card-arrow {
+    align-self: flex-end;
+    margin-top: auto;
+    color: $color-main;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    transition: transform 0.25s ease;
+  }
+}
+
+// ==========================================
+// メッセージ（message）
+// ==========================================
+.p-front-message {
+  position: relative;
+  width: 100%;
+  min-height: clamp(30rem, 42vw, 38rem);
+  padding-block: 3.75rem;
+  background-color: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+
+  @include tab {
+    min-height: auto;
+    padding-block: 2rem;
+  }
+
+  @include sp {
+    min-height: auto;
+    padding-block: 2rem;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right top;
+    }
+
+    @include sp {
+      opacity: 0.3;
+
+      img {
+        object-position: center top;
+      }
+    }
+  }
+
+  &__shape {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: clamp(-8rem, -6vw, -2rem);
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+
+    img {
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: none;
+    }
+
+    @include tab {
+      left: -7rem;
+    }
+
+    @include sp {
+      display: none;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: clamp(8rem, 16vw, 15rem);
+    z-index: 3;
+    pointer-events: none;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @include sp {
+      display: none;
+    }
+  }
+
+  &__handwriting-sub {
+    position: absolute;
+    top: clamp(6rem, 12vw, 10rem);
+    right: clamp(2rem, 6vw, 6rem);
+    width: clamp(10rem, 16vw, 15.5rem);
+    z-index: 5;
+    pointer-events: none;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @include tab {
+      top: 3rem;
+      right: 1.5rem;
+      width: 10.5rem;
+    }
+
+    @include sp {
+      display: none;
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 4;
+  }
+
+  &__content {
+    max-width: 38rem;
+
+    @include tab {
+      max-width: 35rem;
+    }
+
+    @include sp {
+      max-width: 100%;
+    }
+  }
+
+  &__title {
+    margin-bottom: clamp(1.25rem, 2.2vw, 2rem);
+
+    @include sp {
+      margin-bottom: 1.25rem;
+    }
+
+    img {
+      display: block;
+      width: clamp(15rem, 26vw, 24rem);
+      height: auto;
+
+      @include tab {
+        width: 16rem;
+      }
+
+      @include sp {
+        width: 15.5rem;
+        max-width: 100%;
+        margin-inline: auto;
+      }
+    }
+  }
+
+  &__lead {
+    font-size: clamp(1.125rem, 1.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.65;
+    color: $color-main;
+    margin-bottom: clamp(1rem, 1.6vw, 1.35rem);
+
+    @include sp {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+  }
+
+  &__text {
+    font-size: clamp(1rem, 1.05vw, 1.125rem);
+    line-height: 1.85;
+    color: $color-text-main;
+    margin-bottom: clamp(1.5rem, 2.4vw, 2.25rem);
+
+    @include sp {
+      font-size: 1rem;
+    }
+  }
+
+  &__btn-wrap {
+    display: flex;
+
+    @include sp {
+      justify-content: center;
+    }
+  }
+
+  &__btn {
+    @include btn-box(
+      $bg: rgba(255, 255, 255, 0.92),
+      $min-width: clamp(14rem, 19vw, 18rem),
+      $padding: 0.9rem 1.35rem,
+      $gap: 2rem
+    );
+
+    @include sp {
+      min-width: 11.5rem;
+      width: fit-content;
+      gap: 1.25rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+// ==========================================
+// 働く人たち（staff）
+// ==========================================
+.p-front-staff {
+  position: relative;
+  width: 100%;
+  background-color: #fff;
+  padding-block: 3.75rem;
+  overflow-x: clip;
+
+  @include tab {
+    padding-block: 2rem;
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 3.5vw, 3rem);
+
+    @include sp {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+  }
+
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: $font-sans;
+    font-size: clamp(1.75rem, 2.8vw, 3rem);
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: $color-main;
+    margin-bottom: 0.75rem;
+
+    @include sp {
+      gap: 0.6rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  &__title-line {
+    display: block;
+    flex: 0 0 auto;
+    width: clamp(2.5rem, 4.375vw, 4.375rem);
+    height: auto;
+  }
+
+  &__title-text {
+    display: inline-block;
+    font-family: $font-sans;
+  }
+
+  &__title-en {
+    font-family: "Barlow Condensed", $font-sans;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-right: 0.1em;
+  }
+
+  &__lead {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: $color-text-main;
+  }
+
+  &__link {
+    @include btn-underline;
+    padding-bottom: 0.4rem;
+
+    @include sp {
+      align-self: flex-end;
+      gap: 1rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.25rem, 0.5vw, 0.5rem);
+
+    @include tab {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    @include sp {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  &__card {
+    position: relative;
+    transition: transform 0.25s ease;
+
+    &:hover {
+      transform: translateY(-0.2rem);
+
+      .p-front-staff__card-media img {
+        transform: scale(1.03);
+      }
+    }
+  }
+
+  &__card-link {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  &__card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      transition: transform 0.35s ease;
+    }
+
+    @include tab {
+      aspect-ratio: 4 / 3;
+      clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    }
+
+    @include sp {
+      aspect-ratio: 4 / 3;
+      clip-path: none;
+    }
+  }
+
+  .is-staff-01 .p-front-staff__card-media img {
+    object-position: 28% 18%;
+  }
+
+  .is-staff-02 .p-front-staff__card-media img {
+    object-position: 50% 22%;
+  }
+
+  .is-staff-03 .p-front-staff__card-media img {
+    object-position: 52% 20%;
+  }
+
+  .is-staff-04 .p-front-staff__card-media img {
+    object-position: 58% 22%;
+  }
+
+  &__card-copy {
+    position: absolute;
+    left: 11%;
+    bottom: clamp(1rem, 6%, 2rem);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    pointer-events: none;
+
+    @include sp {
+      left: 1.5rem;
+      bottom: 1.25rem;
+      gap: 0.55rem;
+    }
+
+    > span {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      background-color: $color-main;
+      color: #fff;
+      font-size: clamp(0.75rem, 1vw, 0.875rem);
+      font-weight: $fw-bold;
+      line-height: 1.45;
+      transform: skew(-10deg, -5deg);
+      transform-origin: left bottom;
+
+      &:nth-child(2) {
+        margin-left: 1.25rem;
+      }
+
+      @include sp {
+        padding: 0.35rem 0.85rem;
+        font-size: clamp(0.875rem, 3.6vw, 1.05rem);
+        transform: skew(-10deg, -5deg);
+
+        &:nth-child(2) {
+          margin-left: 1rem;
+        }
+      }
+
+      > span {
+        display: inline-block;
+        padding-inline: 0.1rem;
+      }
+    }
+  }
+}
+
+// ==========================================
+// インスタグラム（instagram）
+// ==========================================
+.p-front-instagram {
+  position: relative;
+  width: 100%;
+  background-color: #f6f9fb;
+  padding-block: 3.75rem;
+  overflow: hidden;
+
+  @include tab {
+    padding-block: 2rem;
+  }
+
+  @include sp {
+    padding-block: 2rem;
+  }
+
+  // 左右のハーフドット
+  &__dot {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    width: clamp(6.5rem, 13vw, 12rem);
+    height: auto;
+
+    &--left {
+      top: 0;
+      left: 0;
+    }
+
+    &--right {
+      right: 0;
+      bottom: 0;
+    }
+
+    @include sp {
+      width: 5.5rem;
+      opacity: 0.75;
+    }
+  }
+
+  // 2カラム構成（左：テキスト・ボタン・かぎかっこ／右：6枚グリッド）
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3.5rem);
+
+    @include tab {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+
+    @include sp {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+  }
+
+  &__head {
+    position: relative;
+    z-index: 2;
+
+    @include tab {
+      max-width: 38rem;
+    }
+  }
+
+  &__en {
+    font-family: $font-sans;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: $color-main;
+    margin-bottom: 0.35rem;
+  }
+
+  &__title {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-family: $font-sans;
+    font-size: clamp(1.75rem, 3.2vw, 3rem);
+    font-weight: $fw-bold;
+    line-height: 1.35;
+    color: $color-main;
+    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+
+    @include sp {
+      font-size: 1.6rem;
+    }
+  }
+
+  &__title-line {
+    display: block;
+    width: clamp(9rem, 18vw, 15rem);
+    height: auto;
+  }
+
+  &__lead {
+    font-size: clamp(0.875rem, 1.05vw, 1rem);
+    line-height: 1.85;
+    color: $color-text-main;
+    margin-bottom: clamp(1.5rem, 2.4vw, 2.25rem);
+    max-width: 34rem;
+  }
+
+  &__btn-wrap {
+    display: flex;
+
+    @include sp {
+      justify-content: flex-end;
+    }
+  }
+
+  &__btn {
+    @include btn-box(
+      $bg: $color-accent,
+      $color: $color-main,
+      $border-color: $color-accent,
+      $min-width: clamp(14rem, 19vw, 18rem),
+      $gap: 2rem,
+      $hover-bg: transparent
+    );
+    isolation: isolate;
+    border-radius: 0.25rem;
+    width: fit-content;
+    max-width: 100%;
+    transition:
+      color 0.35s ease,
+      border-color 0.35s ease;
+
+    &::before {
+      left: 0;
+      opacity: 0;
+      background: linear-gradient(
+        45deg,
+        #f58529 0%,
+        #dd2a7b 45%,
+        #8134af 75%,
+        #515bd4 100%
+      );
+      transition: opacity 0.35s ease;
+    }
+
+    &:hover {
+      color: #fff;
+      border-color: transparent;
+
+      &::before {
+        left: 0;
+        opacity: 1;
+      }
+
+      .c-btn-arrow {
+        transform: translateX(0.25rem);
+      }
+    }
+
+    @include sp {
+      min-width: 0;
+      gap: 1.5rem;
+    }
+  }
+
+  &__bracket {
+    position: absolute;
+    top: 50%;
+    right: clamp(-1rem, 0.5vw, 0.5rem);
+    transform: translateY(-50%);
+    width: clamp(3rem, 5.5vw, 5rem);
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+
+    @include tab {
+      top: 50%;
+      right: clamp(3rem, 14vw, 10rem);
+      width: clamp(2.5rem, 6vw, 4rem);
+    }
+
+    @include sp {
+      display: none;
+    }
+  }
+
+  &__body {
+    position: relative;
+    z-index: 2;
+  }
+
+  // 3列×2段の投稿グリッド
+  &__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.35rem, 0.7vw, 0.65rem);
+
+    @include sp {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+  }
+
+  &__item {
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #e6ecf0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.35s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.04);
+    }
+  }
+}
+
+// ==========================================
+// 採用バナー（recruit）
+// ==========================================
+.p-front-recruit {
+  position: relative;
+  width: 100%;
+  background-color: $color-main;
+  color: #fff;
+  overflow: hidden;
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+    align-items: center;
+    min-height: 0;
+
+    @include tab {
+      grid-template-columns: 1fr;
+      padding-block: 2rem;
+      gap: 1.5rem;
+    }
+
+    @include sp {
+      grid-template-columns: 1fr;
+      padding-block: 2rem;
+      gap: 1.25rem;
+    }
+  }
+
+  // 左：手書き風文字＋黄色い下線
+  &__catch {
+    position: relative;
+    z-index: 2;
+    padding-block: 3.75rem;
+    padding-right: clamp(0.75rem, 1.2vw, 1.25rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+
+    @include tab {
+      order: 1;
+      padding: 0;
+      align-items: flex-start;
+      margin-inline: 0;
+    }
+
+    @include sp {
+      order: 1;
+      padding: 0;
+      align-items: center;
+      margin-inline: auto;
+    }
+  }
+
+  &__catch-img {
+    display: block;
+    width: clamp(14rem, 22vw, 21rem);
+    height: auto;
+
+    @include tab {
+      width: clamp(16rem, 48vw, 21rem);
+    }
+
+    @include sp {
+      width: clamp(14rem, 68vw, 18rem);
+    }
+  }
+
+  &__catch-line {
+    display: block;
+    width: clamp(14.5rem, 23vw, 22rem);
+    height: auto;
+    margin-top: clamp(-2.6rem, -3.5vw, -1.7rem);
+    margin-left: clamp(0.2rem, 0.6vw, 0.6rem);
+    transform: rotate(-5.5deg);
+    transform-origin: left center;
+
+    @include tab {
+      width: clamp(16.5rem, 50vw, 22rem);
+      margin-top: -2.1rem;
+      margin-left: 0.25rem;
+    }
+
+    @include sp {
+      width: clamp(14.5rem, 70vw, 18.5rem);
+      margin-top: -1.7rem;
+      margin-left: 0;
+      transform: rotate(-5.5deg);
+    }
+  }
+
+  // 中央：テキスト・ボタン
+  &__content {
+    position: relative;
+    z-index: 2;
+    padding-block: 3.75rem;
+    padding-inline: clamp(0.5rem, 1vw, 1rem) clamp(1rem, 1.75vw, 1.75rem);
+
+    @include tab {
+      display: contents;
+    }
+
+    @include sp {
+      display: contents;
+    }
+  }
+
+  &__title {
+    font-family: $font-sans;
+    font-size: 1.375rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    color: #fff;
+    margin-bottom: 0.6rem;
+
+    @include tab {
+      order: 2;
+      margin-bottom: 0;
+    }
+
+    @include sp {
+      order: 2;
+      margin-bottom: 0;
+      text-align: center;
+    }
+  }
+
+  &__lead {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: clamp(1rem, 1.4vw, 1.35rem);
+
+    @include tab {
+      order: 3;
+      margin-top: -0.75rem;
+      margin-bottom: 0;
+    }
+
+    @include sp {
+      order: 3;
+      margin-top: -0.5rem;
+      margin-bottom: 0;
+    }
+  }
+
+  &__btn-wrap {
+    display: flex;
+
+    @include tab {
+      order: 4;
+      justify-content: flex-end;
+    }
+
+    @include sp {
+      order: 4;
+      justify-content: flex-end;
+    }
+  }
+
+  &__btn {
+    @include btn-box(
+      $bg: $color-main,
+      $color: #fff,
+      $border-color: #fff,
+      $min-width: clamp(13rem, 17vw, 16rem),
+      $gap: 1.75rem,
+      $hover-bg: $color-accent
+    );
+    border-radius: 0.2rem;
+    width: fit-content;
+    max-width: 100%;
+
+    &:hover {
+      color: #fff;
+      border-color: $color-accent;
+    }
+
+    @include sp {
+      min-width: 0;
+      gap: 1.25rem;
+    }
+  }
+
+  &__photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 35vw;
+    z-index: 1;
+
+    $poly: polygon(12% 0, 102% 0, 86% 100%, 4% 100%);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #fff;
+      clip-path: $poly;
+      transform: translate(-2px, -2px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      clip-path: $poly;
+      position: relative;
+      z-index: 2;
+    }
+
+    @include tab {
+      position: relative;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      min-height: 18rem;
+      $tab-poly: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+
+      &::before {
+        clip-path: $tab-poly;
+      }
+
+      img {
+        clip-path: $tab-poly;
+      }
+    }
+
+    @include sp {
+      position: relative;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      min-height: 13rem;
+      $sp-poly: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+
+      &::before {
+        clip-path: $sp-poly;
+      }
+
+      img {
+        clip-path: $sp-poly;
+      }
+    }
+  }
+}
+
+// ==========================================
+// お問い合わせ（contact）
+// ==========================================
+.p-front-contact {
+  position: relative;
+  width: 100%;
+  background-color: #f3f5f8;
+  overflow: hidden;
+
+  &__deco {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: block;
+    width: clamp(30rem, 45vw, 52rem);
+    height: 100%;
+    object-fit: cover;
+    object-position: right bottom;
+    pointer-events: none;
+
+    @include tab {
+      inset: 0;
+      width: 100%;
+    }
+
+    @include sp {
+      inset: 0;
+      width: 100%;
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center;
+    min-height: 0;
+
+    @include tab {
+      grid-template-columns: 1fr;
+    }
+
+    @include sp {
+      grid-template-columns: 1fr;
+      padding-block: 2rem;
+    }
+  }
+
+  // 左：見出し・リード文・ボタン
+  &__head {
+    position: relative;
+    z-index: 2;
+    padding-block: 3.75rem;
+    padding-inline: 0 clamp(1.25rem, 2.5vw, 2.5rem);
+
+    @include tab {
+      padding: 3.75rem 0 2rem;
+      text-align: left;
+    }
+
+    @include sp {
+      padding: 0 0 1.75rem;
+      text-align: left;
+    }
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: $font-sans;
+    font-size: clamp(1.85rem, 3vw, 2.85rem);
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: $color-main;
+    white-space: nowrap;
+    margin-bottom: 0.9rem;
+
+    @include sp {
+      font-size: 1.6rem;
+    }
+  }
+
+  &__title-line {
+    display: block;
+    width: clamp(2.5rem, 4vw, 3.75rem);
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  &__lead {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: $color-text-main;
+    margin-bottom: clamp(1.25rem, 1.8vw, 1.75rem);
+  }
+
+  &__btn-wrap {
+    display: flex;
+    justify-content: flex-start;
+
+    @include sp {
+      justify-content: flex-end;
+    }
+  }
+
+  &__btn {
+    @include btn-box(
+      $bg: #fff,
+      $color: $color-main,
+      $border-color: $color-main,
+      $min-width: clamp(13rem, 17vw, 16rem),
+      $gap: 1.5rem,
+      $hover-bg: $color-accent
+    );
+    border-radius: 0.2rem;
+    width: fit-content;
+    max-width: 100%;
+
+    &:hover {
+      color: $color-main;
+      border-color: $color-accent;
+    }
+
+    @include sp {
+      min-width: 0;
+      gap: 1rem;
+    }
+  }
+
+  &__btn-icon {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    font-size: 1.2rem;
+  }
+
+  // 中央：斜め切り抜きの現場写真（セクション全体の高さに自動追従）
+  &__photo {
+    position: relative;
+    z-index: 2;
+    align-self: stretch;
+    min-height: 0;
+    margin-inline: -1.5rem;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+
+    img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    @include tab {
+      align-self: auto;
+      min-height: 15rem;
+      margin-inline: 0;
+      clip-path: none;
+
+      img {
+        position: relative;
+      }
+    }
+
+    @include sp {
+      align-self: auto;
+      min-height: 12rem;
+      margin-inline: 0;
+      clip-path: none;
+
+      img {
+        position: relative;
+      }
+    }
+  }
+
+  // 右：手書き風メッセージ（セクション全体の高さに自動追従）
+  &__message {
+    position: relative;
+    z-index: 2;
+    align-self: stretch;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 3.75rem;
+    padding-inline: clamp(1.5rem, 3vw, 3rem);
+    margin-left: -2.5rem;
+    padding-left: calc(clamp(1.5rem, 3vw, 3rem) + 2.5rem);
+
+    @include tab {
+      align-self: auto;
+      min-height: 13rem;
+      margin-left: 0;
+      padding: 2.5rem 2rem;
+      justify-content: flex-end;
+    }
+
+    @include sp {
+      align-self: auto;
+      min-height: 11rem;
+      margin-left: 0;
+      padding: 2rem 1.25rem 0;
+      justify-content: flex-end;
+    }
+  }
+
+  &__message-img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: clamp(14rem, 21vw, 20.5rem);
+    height: auto;
+    transform: rotate(-4deg);
+
+    @include tab {
+      width: clamp(14.5rem, 38vw, 19.5rem);
+    }
+
+    @include sp {
+      width: clamp(12.5rem, 56vw, 16rem);
+    }
+  }
+}

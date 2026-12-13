@@ -1,0 +1,301 @@
+@use "../global" as *;
+
+// ==========================================
+// フッター（footer）
+// ==========================================
+.l-footer {
+  position: relative;
+  width: 100%;
+  background-color: $color-main;
+  background-image: url("../img/footerbg.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  color: #fff;
+  padding-top: clamp(3.5rem, 6vw, 5rem);
+  padding-bottom: 1.5rem;
+  overflow: hidden;
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+
+    @include tab {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @include sp {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  // 左カラム：ロゴ・会社名・住所・ボタン
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: #fff;
+    width: fit-content;
+    transition: opacity 0.25s ease;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    img {
+      display: block;
+      width: 2.25rem;
+      height: auto;
+      flex-shrink: 0;
+    }
+  }
+
+  &__logo-text {
+    font-family: $font-sans;
+    font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+    font-weight: $fw-bold;
+    letter-spacing: 0.06em;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  &__address {
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  &__contact-wrap {
+    margin-top: 0.25rem;
+  }
+
+  &__contact-btn {
+    @include btn-box(
+      $bg: transparent,
+      $color: #fff,
+      $border-color: rgba(255, 255, 255, 0.75),
+      $min-width: 13.5rem,
+      $padding: 0.9rem 1.35rem,
+      $gap: 2rem,
+      $hover-bg: $color-accent
+    );
+    border-radius: 0.2rem;
+    width: fit-content;
+
+    &:hover {
+      color: #fff;
+      border-color: $color-accent;
+    }
+  }
+
+  // 右カラム：6列ナビゲーション＋縦区切り線
+  &__nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    @include tab {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem 0;
+    }
+
+    @include sp {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 0;
+    }
+  }
+
+  &__nav-col {
+    padding-inline: clamp(0.75rem, 1.3vw, 1.35rem);
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    @include tab {
+      &:nth-child(3n) {
+        border-right: none;
+      }
+      &:nth-child(3n + 1) {
+        padding-left: 0;
+      }
+    }
+
+    @include sp {
+      &:nth-child(2n) {
+        border-right: none;
+      }
+      &:nth-child(odd) {
+        padding-left: 0;
+      }
+    }
+  }
+
+  &__nav-heading a,
+  &__nav-list a,
+  &__sub-list a {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -3px;
+      width: 100%;
+      height: 2px;
+      background-color: $color-accent;
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+  }
+
+  &__nav-heading {
+    font-size: 0.875rem;
+    font-weight: $fw-bold;
+    line-height: 1.5;
+    margin-bottom: 0.9rem;
+
+    a {
+      color: #fff;
+    }
+  }
+
+  &__nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+
+    a {
+      font-size: 0.78125rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.85);
+      transition: color 0.25s ease;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  // 中段：お知らせ／サイトマップ／プライバシーポリシー
+  &__sub {
+    margin-top: clamp(2.5rem, 4vw, 3.5rem);
+    padding-top: 1.35rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  &__sub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    li {
+      display: flex;
+      align-items: center;
+
+      &:not(:last-child)::after {
+        content: "";
+        display: inline-block;
+        width: 1px;
+        height: 1rem;
+        background-color: rgba(255, 255, 255, 0.25);
+        margin-inline: 1.5rem;
+      }
+    }
+
+    a {
+      font-size: 0.8125rem;
+      font-weight: $fw-bold;
+      color: #fff;
+    }
+
+    @include sp {
+      gap: 0.75rem 0;
+
+      li:not(:last-child)::after {
+        margin-inline: 1rem;
+      }
+    }
+  }
+
+  // 最下部：コピーライト
+  &__bottom {
+    margin-top: clamp(2rem, 3.5vw, 2.75rem);
+    text-align: center;
+  }
+
+  &__copyright {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.78);
+    letter-spacing: 0.04em;
+  }
+
+  // 右下の丸いトップへ戻るボタン
+  &__pagetop {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2.5rem);
+    bottom: clamp(1.25rem, 3vw, 2.25rem);
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: #fff;
+    color: $color-main;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    z-index: 20;
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      background-color: $color-accent;
+      color: $color-main;
+    }
+
+    @include sp {
+      width: 2.5rem;
+      height: 2.5rem;
+      right: 1rem;
+      bottom: 1rem;
+    }
+  }
+}

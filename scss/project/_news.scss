@@ -1,0 +1,668 @@
+@use "../global" as *;
+
+// ==========================================
+// お知らせ FV
+// ==========================================
+.p-news-fv {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  min-height: 30rem;
+  max-height: 100vh;
+  max-height: 100svh;
+  margin-bottom: 0;
+  overflow: hidden;
+  background-color: #fff;
+  background-image: url("../img/news/news-fv.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right center;
+
+  @include tab {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    min-height: 28rem;
+    max-height: 100vh;
+    max-height: 100svh;
+    background-position: 85% center;
+  }
+
+  @include sp {
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    background-image: none;
+    background-color: #fff;
+  }
+
+  &__deco {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+
+    @include sp {
+      display: none;
+    }
+
+    img {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      object-position: left top;
+    }
+  }
+
+  &__sp-media {
+    display: none;
+
+    @include sp {
+      display: block;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  &__sp-deco {
+    display: none;
+
+    @include sp {
+      display: block;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 18rem;
+      z-index: 1;
+      pointer-events: none;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    padding-top: 8.5rem;
+    padding-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    @include tab {
+      padding-top: 8rem;
+      padding-bottom: 2rem;
+    }
+
+    @include sp {
+      position: static;
+      height: auto;
+      padding-top: 1.75rem;
+      padding-bottom: 2rem;
+      gap: 1.5rem;
+    }
+  }
+
+  &__text-box {
+    max-width: 48rem;
+
+    @include tab {
+      max-width: 30rem;
+    }
+
+    @include sp {
+      position: static;
+      max-width: 100%;
+    }
+  }
+
+  &__en {
+    display: inline-block;
+    font-family: $font-barlow;
+    font-size: 1.125rem;
+    font-weight: $fw-bold;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    color: $color-main;
+    margin-bottom: 0.5rem;
+    transform: skewX(-4deg);
+    transform-origin: left bottom;
+    text-shadow:
+      0.0625rem 0.0625rem 0 #fff,
+      -0.0625rem 0.0625rem 0 #fff,
+      0.0625rem -0.0625rem 0 #fff,
+      -0.0625rem -0.0625rem 0 #fff,
+      0 0.0625rem 0 #fff,
+      0.0625rem 0 0 #fff,
+      0 -0.0625rem 0 #fff,
+      -0.0625rem 0 0 #fff;
+
+    @include tab {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    @include sp {
+      position: absolute;
+      top: 6.5rem;
+      left: 1.25rem;
+      z-index: 5;
+      font-size: 0.8rem;
+      margin-bottom: 0;
+    }
+  }
+
+  &__title {
+    display: block;
+    font-family: $font-zen;
+    font-size: 5rem;
+    font-weight: $fw-black;
+    line-height: 1.15;
+    color: $color-main;
+    margin-bottom: 1.5625rem;
+    transform: skewX(-10deg);
+    transform-origin: left bottom;
+    white-space: nowrap;
+    text-shadow:
+      0.125rem 0.125rem 0 #fff,
+      -0.125rem 0.125rem 0 #fff,
+      0.125rem -0.125rem 0 #fff,
+      -0.125rem -0.125rem 0 #fff,
+      0 0.125rem 0 #fff,
+      0.125rem 0 0 #fff,
+      0 -0.125rem 0 #fff,
+      -0.125rem 0 0 #fff;
+
+    @include tab {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    @include sp {
+      position: absolute;
+      top: 8rem;
+      left: 1.25rem;
+      z-index: 5;
+      font-size: 2.125rem;
+      margin-bottom: 0;
+      text-shadow:
+        0.08rem 0.08rem 0 #fff,
+        -0.08rem 0.08rem 0 #fff,
+        0.08rem -0.08rem 0 #fff,
+        -0.08rem -0.08rem 0 #fff;
+    }
+  }
+
+  &__lead {
+    font-size: 1.75rem;
+    font-weight: $fw-bold;
+    line-height: 1.45;
+    color: $color-text-main;
+    margin-bottom: 1.25rem;
+
+    @include tab {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  &__text {
+    font-size: 1.125rem;
+    font-weight: $fw-medium;
+    line-height: 1.75;
+    color: $color-text-main;
+    margin-bottom: 1.25rem;
+
+    @include tab {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__breadcrumb {
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    color: $color-text-sub;
+
+    @include sp {
+      position: relative;
+      z-index: 3;
+      font-size: 0.8rem;
+    }
+  }
+
+  &__breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: $fw-bold;
+    color: $color-text-sub;
+
+    &:not(:last-child)::after {
+      content: ">";
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+    }
+
+    a {
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-main;
+      }
+    }
+
+    &[aria-current="page"] {
+      font-weight: $fw-bold;
+      color: $color-text-sub;
+    }
+  }
+}
+
+// ==========================================
+// お知らせ一覧
+// ==========================================
+.p-news {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: $color-bg-base;
+  padding-block: 3.75rem;
+
+  @include tab {
+    padding-block: 2rem;
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__title {
+    font-size: 2rem;
+    font-weight: $fw-bold;
+    line-height: 1.35;
+    color: $color-main;
+    margin-bottom: 2.25rem;
+
+    @include tab {
+      margin-bottom: 1.5rem;
+    }
+
+    @include sp {
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  // ------------------------------------------
+  // カテゴリフィルタータブ
+  // ------------------------------------------
+  &__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+
+    @include tab {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.875rem;
+      margin-bottom: 2rem;
+    }
+
+    @include sp {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.625rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: none;
+    border-radius: 9999px;
+    background-color: #eef4ff;
+    color: $color-main;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.2s ease;
+
+    @include sp {
+      padding: 0.65rem 0.75rem;
+      font-size: 1rem;
+    }
+
+    &:hover {
+      background-color: #dce8ff;
+    }
+
+    &.is-active {
+      background-color: $color-main;
+      color: $color-bg-base;
+
+      &:hover {
+        background-color: $color-main;
+      }
+    }
+  }
+
+  // ------------------------------------------
+  // お知らせリスト
+  // ------------------------------------------
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid $line-light;
+  }
+
+  &__item {
+    border-bottom: 1px solid $line-light;
+
+    &.is-hidden {
+      display: none;
+    }
+  }
+
+  &__link {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr) 11.5rem 2rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.35rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s ease;
+
+    @include tab {
+      grid-template-columns: 13.5rem minmax(0, 1fr) 8.5rem 1.5rem;
+      gap: 1rem;
+      padding-block: 1.125rem;
+    }
+
+    @include sp {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "meta arrow"
+        "heading arrow"
+        "thumb thumb";
+      gap: 0.625rem 0.75rem;
+      padding-block: 1rem;
+    }
+
+    &:hover {
+      .p-news__heading {
+        color: $color-sub;
+      }
+
+      .p-news__thumb img {
+        transform: scale(1.04);
+      }
+
+      .p-news__arrow {
+        transform: translateX(0.35rem);
+      }
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+
+    @include tab {
+      gap: 0.75rem;
+    }
+
+    @include sp {
+      grid-area: meta;
+      gap: 0.75rem;
+    }
+  }
+
+  &__date {
+    flex-shrink: 0;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    color: $color-main;
+
+    @include sp {
+      font-size: 1rem;
+    }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.5rem;
+    padding: 0.3rem 0.625rem;
+    border-radius: 0.25rem;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: $color-bg-base;
+    white-space: nowrap;
+
+    @include tab {
+      min-width: 5rem;
+      padding: 0.25rem 0.5rem;
+    }
+
+    @include sp {
+      min-width: 5rem;
+    }
+
+    &.is-news {
+      background-color: #2a83e1;
+      color: $color-bg-base;
+    }
+
+    &.is-recruit {
+      background-color: #addbfd;
+      color: $color-main;
+    }
+
+    &.is-community {
+      background-color: $color-accent;
+      color: $color-main;
+    }
+  }
+
+  &__heading {
+    min-width: 0;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.55;
+    color: $color-main;
+    transition: color 0.2s ease;
+
+    @include tab {
+      font-size: 1rem;
+    }
+
+    @include sp {
+      grid-area: heading;
+      font-size: 1rem;
+    }
+  }
+
+  &__thumb {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    background-color: #eef4ff;
+
+    @include sp {
+      grid-area: thumb;
+      aspect-ratio: 16 / 9;
+      margin-top: 0.25rem;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  &__arrow {
+    justify-self: end;
+    font-size: 1.125rem;
+    font-weight: $fw-bold;
+    color: $color-main;
+    transition: transform 0.25s ease;
+
+    @include sp {
+      grid-area: arrow;
+      align-self: center;
+    }
+  }
+
+  // ------------------------------------------
+  // ページネーション
+  // ------------------------------------------
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    margin-top: 3rem;
+
+    @include tab {
+      margin-top: 2rem;
+    }
+
+    @include sp {
+      gap: 0.375rem;
+      margin-top: 1.5rem;
+    }
+  }
+
+  &__page-list {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include sp {
+      gap: 0.375rem;
+    }
+  }
+
+  &__page-item {
+    min-width: 0;
+  }
+
+  &__page-btn,
+  &__page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid $line-light;
+    border-radius: 0.25rem;
+    background-color: $color-bg-base;
+    color: $color-main;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      opacity 0.2s ease;
+
+    @include sp {
+      width: 2.25rem;
+      height: 2.25rem;
+      font-size: 1rem;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: $color-main;
+      background-color: #eef4ff;
+    }
+
+    &.is-current {
+      border-color: $color-main;
+      background-color: $color-main;
+      color: $color-bg-base;
+
+      &:hover {
+        background-color: $color-main;
+      }
+    }
+
+    &:disabled,
+    &.is-disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
