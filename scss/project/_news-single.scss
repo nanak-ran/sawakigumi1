@@ -8,7 +8,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  min-height: 30rem;
+  min-height: 28rem;
   max-height: 100vh;
   max-height: 100svh;
   margin-bottom: 0;
@@ -22,7 +22,7 @@
   @include tab {
     height: auto;
     aspect-ratio: 4 / 3;
-    min-height: 28rem;
+    min-height: 26rem;
     max-height: 100vh;
     max-height: 100svh;
     background-position: 85% center;
@@ -101,20 +101,21 @@
     position: relative;
     z-index: 3;
     height: 100%;
-    padding-top: 8.5rem;
-    padding-bottom: 2.5rem;
+    padding-top: 5rem;
+    padding-bottom: 4.5rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
 
     @include tab {
-      padding-top: 8rem;
-      padding-bottom: 2rem;
+      padding-top: 4.5rem;
+      padding-bottom: 4rem;
     }
 
     @include sp {
       position: static;
       height: auto;
+      justify-content: flex-start;
       padding-top: 1.75rem;
       padding-bottom: 2rem;
       gap: 1.5rem;
@@ -122,10 +123,10 @@
   }
 
   &__text-box {
-    max-width: 48rem;
+    max-width: 44rem;
 
     @include tab {
-      max-width: 30rem;
+      max-width: 28rem;
     }
 
     @include sp {
@@ -137,50 +138,15 @@
   &__en {
     display: inline-block;
     font-family: $font-barlow;
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: $fw-bold;
     letter-spacing: 0.08em;
     line-height: 1.4;
     color: $color-main;
-    margin-bottom: 0.5rem;
+    margin-left: 0.8rem;
+    margin-bottom: 0.35rem;
     transform: skewX(-4deg);
     transform-origin: left bottom;
-    text-shadow:
-      0.0625rem 0.0625rem 0 #fff,
-      -0.0625rem 0.0625rem 0 #fff,
-      0.0625rem -0.0625rem 0 #fff,
-      -0.0625rem -0.0625rem 0 #fff,
-      0 0.0625rem 0 #fff,
-      0.0625rem 0 0 #fff,
-      0 -0.0625rem 0 #fff,
-      -0.0625rem 0 0 #fff;
-
-    @include tab {
-      font-size: 1rem;
-      margin-bottom: 0.25rem;
-    }
-
-    @include sp {
-      position: absolute;
-      top: 6.5rem;
-      left: 1.25rem;
-      z-index: 5;
-      font-size: 0.8rem;
-      margin-bottom: 0;
-    }
-  }
-
-  &__title {
-    display: block;
-    font-family: $font-zen;
-    font-size: 5rem;
-    font-weight: $fw-black;
-    line-height: 1.15;
-    color: $color-main;
-    margin-bottom: 1.5625rem;
-    transform: skewX(-10deg);
-    transform-origin: left bottom;
-    white-space: nowrap;
     text-shadow:
       0.125rem 0.125rem 0 #fff,
       -0.125rem 0.125rem 0 #fff,
@@ -192,7 +158,45 @@
       -0.125rem 0 0 #fff;
 
     @include tab {
-      font-size: 3rem;
+      font-size: 1rem;
+      margin-left: 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    @include sp {
+      position: absolute;
+      top: 6.5rem;
+      left: 1.25rem;
+      z-index: 5;
+      font-size: 1rem;
+      margin-left: 0.8rem;
+      margin-bottom: 0;
+    }
+  }
+
+  &__title {
+    display: block;
+    font-family: $font-zen;
+    font-size: 4.25rem;
+    font-weight: $fw-black;
+    line-height: 1.15;
+    color: $color-main;
+    margin-bottom: 1.5rem;
+    transform: skewX(-10deg);
+    transform-origin: left bottom;
+    white-space: nowrap;
+    text-shadow:
+      0.1875rem 0.1875rem 0 #fff,
+      -0.1875rem 0.1875rem 0 #fff,
+      0.1875rem -0.1875rem 0 #fff,
+      -0.1875rem -0.1875rem 0 #fff,
+      0 0.1875rem 0 #fff,
+      0.1875rem 0 0 #fff,
+      0 -0.1875rem 0 #fff,
+      -0.1875rem 0 0 #fff;
+
+    @include tab {
+      font-size: 2.5rem;
       margin-bottom: 1rem;
     }
 
@@ -201,7 +205,7 @@
       top: 8rem;
       left: 1.25rem;
       z-index: 5;
-      font-size: 2.125rem;
+      font-size: 1.875rem;
       margin-bottom: 0;
       text-shadow:
         0.08rem 0.08rem 0 #fff,
@@ -212,16 +216,25 @@
   }
 
   &__text {
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
     font-weight: $fw-bold;
     line-height: 1.75;
     color: $color-text-main;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
+    text-shadow:
+      0.1rem 0.1rem 0 #fff,
+      -0.1rem 0.1rem 0 #fff,
+      0.1rem -0.1rem 0 #fff,
+      -0.1rem -0.1rem 0 #fff,
+      0 0.1rem 0 #fff,
+      0.1rem 0 0 #fff,
+      0 -0.1rem 0 #fff,
+      -0.1rem 0 0 #fff;
 
     @include tab {
       font-size: 1rem;
       line-height: 1.6;
-      margin-bottom: 1rem;
+      margin-bottom: 0.875rem;
     }
 
     @include sp {
@@ -229,19 +242,39 @@
       z-index: 3;
       font-size: 1rem;
       line-height: 1.65;
-      margin-bottom: 1rem;
+      margin-bottom: 0.875rem;
+      text-shadow: none;
     }
   }
 
   &__breadcrumb {
+    position: absolute;
+    left: var(--inner-padding, 1.5rem);
+    bottom: 2rem;
     font-size: 1rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     color: $color-text-sub;
+    text-shadow:
+      0.1rem 0.1rem 0 #fff,
+      -0.1rem 0.1rem 0 #fff,
+      0.1rem -0.1rem 0 #fff,
+      -0.1rem -0.1rem 0 #fff,
+      0 0.1rem 0 #fff,
+      0.1rem 0 0 #fff,
+      0 -0.1rem 0 #fff,
+      -0.1rem 0 0 #fff;
+
+    @include tab {
+      bottom: 1.5rem;
+    }
 
     @include sp {
       position: relative;
+      left: auto;
+      bottom: auto;
       z-index: 3;
       font-size: 0.8rem;
+      text-shadow: none;
     }
   }
 
@@ -258,17 +291,17 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     color: $color-text-sub;
 
     &:not(:last-child)::after {
       content: ">";
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
     }
 
     a {
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
       transition: color 0.2s ease;
 
@@ -278,8 +311,715 @@
     }
 
     &[aria-current="page"] {
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
+    }
+  }
+}
+
+// ==========================================
+// お知らせ個別ページ
+// ==========================================
+.p-news-detail {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: $color-bg-base;
+  padding-block: 3.75rem;
+
+  @include tab {
+    padding-block: 2rem;
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 1;
+  }
+
+  // ------------------------------------------
+  // 記事ヘッダー
+  // ------------------------------------------
+  &__head {
+    margin-bottom: 2rem;
+
+    @include sp {
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  &__meta {
+    @include flex(flex-start);
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  &__date {
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    color: $color-main;
+  }
+
+  &__badge {
+    @include flex(center);
+    min-width: 5.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    white-space: nowrap;
+
+    &.is-news {
+      background-color: #2a83e1;
+      color: $color-bg-base;
+    }
+
+    &.is-recruit {
+      background-color: #addbfd;
+      color: $color-main;
+    }
+
+    &.is-community {
+      background-color: $color-accent;
+      color: $color-main;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: $fw-bold;
+    line-height: 1.45;
+    color: $color-main;
+
+    @include tab {
+      font-size: 1.625rem;
+    }
+
+    @include sp {
+      font-size: 1.375rem;
+    }
+  }
+
+  // ------------------------------------------
+  // アイキャッチ画像
+  // ------------------------------------------
+  &__eyecatch {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 2.25rem;
+    background-color: #eef4ff;
+
+    @include tab {
+      margin-bottom: 1.75rem;
+    }
+
+    @include sp {
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  &__eyecatch-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  &__catch-wrap {
+    position: absolute;
+    right: 2.5rem;
+    bottom: 2rem;
+    width: 18rem;
+    max-width: 35%;
+    pointer-events: none;
+
+    @include tab {
+      right: 1.5rem;
+      bottom: 1.25rem;
+      width: 13.5rem;
+    }
+
+    @include sp {
+      right: 1rem;
+      bottom: 0.875rem;
+      width: 8.5rem;
+    }
+  }
+
+  &__catch-img {
+    @include img;
+    height: auto;
+  }
+
+  // ------------------------------------------
+  // 記事本文
+  // ------------------------------------------
+  &__body {
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.9;
+    color: $color-text-main;
+
+    @include tab {
+      margin-bottom: 2rem;
+    }
+
+    @include sp {
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // ------------------------------------------
+  // 制度の詳細ボックス（PDF案内）
+  // ------------------------------------------
+  &__box {
+    @include flex;
+    gap: 2rem;
+    padding: 2rem 2.5rem;
+    border-radius: 0.5rem;
+    background-color: #eef4ff;
+    margin-bottom: 2.5rem;
+
+    @include tab {
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    @include sp {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.5rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  &__box-icon {
+    flex-shrink: 0;
+    font-size: 4.5rem;
+    color: $color-sub;
+    line-height: 1;
+
+    @include tab {
+      font-size: 3.75rem;
+    }
+
+    @include sp {
+      font-size: 3.25rem;
+    }
+  }
+
+  &__box-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__box-title {
+    margin: 0 0 0.4rem;
+    font-size: 2.5rem;
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: $color-sub;
+
+    @include tab {
+      font-size: 1.875rem;
+    }
+
+    @include sp {
+      font-size: 1.375rem;
+    }
+  }
+
+  &__box-text {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.6;
+    color: $color-text-main;
+  }
+
+  &__box-action {
+    flex-shrink: 0;
+
+    @include sp {
+      width: 100%;
+    }
+  }
+
+  &__pdf-btn {
+    @include btn-box(
+      $bg: $color-sub,
+      $color: $color-bg-base,
+      $border-color: $color-sub,
+      $min-width: 15rem,
+      $padding: 1rem 1.5rem,
+      $font-size: 1rem,
+      $gap: 1rem
+    );
+
+    @include sp {
+      width: 100%;
+      min-width: 0;
+    }
+
+    &:hover,
+    &:hover span,
+    &:hover i {
+      color: $color-bg-base;
+    }
+  }
+
+  // ------------------------------------------
+  // シェアエリア
+  // ------------------------------------------
+  &__share {
+    @include flex(flex-end);
+    gap: 1rem;
+    padding-bottom: 2.25rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid $line-light;
+
+    @include tab {
+      margin-bottom: 2rem;
+    }
+
+    @include sp {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  &__share-line {
+    flex: 1;
+    height: 1px;
+    background-color: $line-light;
+
+    @include sp {
+      display: none;
+    }
+  }
+
+  &__share-label {
+    flex-shrink: 0;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    color: $color-main;
+  }
+
+  &__share-list {
+    @include flex(flex-start);
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__share-item {
+    min-width: 0;
+  }
+
+  &__share-link {
+    @include flex(center);
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 0.25rem;
+    font-size: 1.125rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+      transform: translateY(-0.125rem);
+    }
+
+    &.is-x {
+      background-color: #111111;
+      color: $color-bg-base;
+    }
+
+    &.is-facebook {
+      background-color: #3b5998;
+      color: $color-bg-base;
+    }
+
+    &.is-line {
+      background-color: #06c755;
+      color: $color-bg-base;
+    }
+
+    &.is-copy {
+      background-color: #eef4ff;
+      color: #2a83e1;
+    }
+  }
+
+  // ------------------------------------------
+  // 前後の記事ナビゲーション
+  // ------------------------------------------
+  &__nav {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4.5rem;
+    margin-bottom: 3.75rem;
+
+    @include tab {
+      gap: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    @include sp {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+      gap: 0.875rem;
+      margin-bottom: 2rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background-color: $line-light;
+      transform: translateX(-50%);
+
+      @include sp {
+        display: none;
+      }
+    }
+  }
+
+  &__nav-item {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    height: 5rem;
+    min-height: 0;
+    border: 1px solid #d2dffa;
+    background-color: $color-bg-base;
+    text-decoration: none;
+    color: $color-main;
+    overflow: hidden;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+
+    @include sp {
+      width: auto;
+      max-width: 100%;
+      height: 2.625rem;
+    }
+
+    &:hover {
+      border-color: $color-sub;
+      box-shadow: 0 0.25rem 0.75rem rgba(1, 34, 120, 0.08);
+
+      .p-news-detail__nav-img {
+        transform: scale(1.05);
+      }
+
+      .p-news-detail__nav-label {
+        color: $color-sub;
+      }
+    }
+  }
+
+  &__nav-media {
+    position: relative;
+    flex: 0 0 42%;
+    height: 100%;
+    min-width: 6.5rem;
+    overflow: hidden;
+
+    @include tab {
+      flex-basis: 38%;
+      min-width: 5rem;
+    }
+
+    @include sp {
+      flex: 0 0 auto;
+      width: 5.5rem;
+      min-width: 0;
+    }
+  }
+
+  &__nav-img {
+    @include img;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  &__nav-body {
+    @include flex(center);
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+    padding: 0 1.25rem;
+    background-color: $color-bg-base;
+
+    @include tab {
+      padding: 0 0.875rem;
+    }
+
+    @include sp {
+      flex: 0 1 auto;
+      padding: 0 0.875rem;
+    }
+  }
+
+  .p-news-detail__nav-item.is-prev &__nav-body {
+    margin-left: -1.125rem;
+    padding-left: 1.875rem;
+    clip-path: polygon(1.125rem 0, 100% 0, 100% 100%, 0 100%);
+
+    @include sp {
+      margin-left: -0.75rem;
+      padding-left: 1.25rem;
+      clip-path: polygon(0.75rem 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  .p-news-detail__nav-item.is-next &__nav-body {
+    margin-right: -1.125rem;
+    padding-right: 1.875rem;
+    clip-path: polygon(0 0, calc(100% - 1.125rem) 0, 100% 100%, 0 100%);
+
+    @include sp {
+      margin-right: -0.75rem;
+      padding-right: 1.25rem;
+      clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 100%, 0 100%);
+    }
+  }
+
+  &__nav-label {
+    @include flex(flex-start);
+    gap: 1.25rem;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.2;
+    color: $color-main;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+
+    @include tab {
+      gap: 0.875rem;
+    }
+
+    @include sp {
+      gap: 0.625rem;
+    }
+
+    .fa-solid {
+      font-size: 1rem;
+      line-height: 1;
+    }
+  }
+
+  // ------------------------------------------
+  // 関連するお知らせ
+  // ------------------------------------------
+  &__related {
+    margin-top: 0;
+  }
+
+  &__related-head {
+    @include flex;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+
+    @include sp {
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  &__related-title {
+    position: relative;
+    margin: 0;
+    padding-left: 1rem;
+    font-size: 1.5rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    color: $color-main;
+    white-space: nowrap;
+
+    @include sp {
+      font-size: 1.25rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.15em;
+      bottom: 0.15em;
+      width: 0.3rem;
+      border-radius: 0.125rem;
+      background-color: #2a83e1;
+    }
+  }
+
+  &__related-more {
+    @include btn-underline(
+      $color: $color-main,
+      $hover-color: $color-accent,
+      $font-size: 1rem,
+      $gap: 1.5rem,
+      $line-color: $color-main,
+      $hover-line-color: $color-accent
+    );
+
+    &.is-pc {
+      @include sp {
+        display: none;
+      }
+    }
+
+    &.is-sp {
+      display: none;
+
+      @include sp {
+        display: inline-flex;
+      }
+    }
+  }
+
+  &__related-foot {
+    display: none;
+
+    @include sp {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1.25rem;
+    }
+  }
+
+  &__related-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+
+    @include tab {
+      gap: 1rem;
+    }
+
+    @include sp {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  &__related-item {
+    min-width: 0;
+  }
+
+  &__related-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #d2dffa;
+    background-color: $color-bg-base;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      border-color: $color-sub;
+      box-shadow: 0 0.25rem 0.75rem rgba(1, 34, 120, 0.08);
+
+      .p-news-detail__related-thumb img {
+        transform: scale(1.04);
+      }
+
+      .p-news-detail__related-heading {
+        color: $color-sub;
+      }
+
+      .p-news-detail__related-card-arrow {
+        transform: translateX(0.25rem);
+      }
+    }
+  }
+
+  &__related-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #eef4ff;
+
+    img {
+      @include img;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  &__related-body {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.125rem 2rem;
+
+    @include sp {
+      padding: 0.875rem 1rem 1.875rem;
+    }
+  }
+
+  &__related-meta {
+    @include flex(flex-start);
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__related-heading {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.55;
+    color: $color-main;
+    transition: color 0.2s ease;
+  }
+
+  &__related-card-arrow {
+    position: absolute;
+    right: 1.125rem;
+    bottom: 0.875rem;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    color: $color-main;
+    transition: transform 0.2s ease;
+
+    @include sp {
+      right: 1rem;
+      bottom: 0.75rem;
     }
   }
 }

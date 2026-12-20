@@ -8,7 +8,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  min-height: 30rem;
+  min-height: 28rem;
   max-height: 100vh;
   max-height: 100svh;
   margin-bottom: 0;
@@ -22,7 +22,7 @@
   @include tab {
     height: auto;
     aspect-ratio: 4 / 3;
-    min-height: 28rem;
+    min-height: 26rem;
     max-height: 100vh;
     max-height: 100svh;
     background-position: 85% center;
@@ -101,20 +101,21 @@
     position: relative;
     z-index: 3;
     height: 100%;
-    padding-top: 8.5rem;
-    padding-bottom: 2.5rem;
+    padding-top: 5rem;
+    padding-bottom: 4.5rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
 
     @include tab {
-      padding-top: 8rem;
-      padding-bottom: 2rem;
+      padding-top: 4.5rem;
+      padding-bottom: 4rem;
     }
 
     @include sp {
       position: static;
       height: auto;
+      justify-content: flex-start;
       padding-top: 1.75rem;
       padding-bottom: 2rem;
       gap: 1.5rem;
@@ -122,10 +123,10 @@
   }
 
   &__text-box {
-    max-width: 48rem;
+    max-width: 44rem;
 
     @include tab {
-      max-width: 30rem;
+      max-width: 28rem;
     }
 
     @include sp {
@@ -137,26 +138,26 @@
   &__title {
     display: block;
     font-family: $font-zen;
-    font-size: 6.25rem;
+    font-size: 4.5rem;
     font-weight: $fw-black;
     line-height: 1.15;
     color: $color-main;
-    margin-bottom: 1.5625rem;
+    margin-bottom: 1.25rem;
     transform: skewX(-10deg);
     transform-origin: left bottom;
     text-shadow:
-      0.125rem 0.125rem 0 #fff,
-      -0.125rem 0.125rem 0 #fff,
-      0.125rem -0.125rem 0 #fff,
-      -0.125rem -0.125rem 0 #fff,
-      0 0.125rem 0 #fff,
-      0.125rem 0 0 #fff,
-      0 -0.125rem 0 #fff,
-      -0.125rem 0 0 #fff;
+      0.1875rem 0.1875rem 0 #fff,
+      -0.1875rem 0.1875rem 0 #fff,
+      0.1875rem -0.1875rem 0 #fff,
+      -0.1875rem -0.1875rem 0 #fff,
+      0 0.1875rem 0 #fff,
+      0.1875rem 0 0 #fff,
+      0 -0.1875rem 0 #fff,
+      -0.1875rem 0 0 #fff;
 
     @include tab {
-      font-size: 3rem;
-      margin-bottom: 1rem;
+      font-size: 2.5rem;
+      margin-bottom: 0.875rem;
     }
 
     @include sp {
@@ -164,7 +165,7 @@
       top: 8rem;
       left: 1.25rem;
       z-index: 5;
-      font-size: 2.25rem;
+      font-size: 1.875rem;
       margin-bottom: 0;
       text-shadow:
         0.08rem 0.08rem 0 #fff,
@@ -176,14 +177,15 @@
 
   &__line {
     display: block;
-    width: auto;
-    max-width: 22rem;
+    width: 18rem;
+    max-width: 100%;
     height: auto;
-    margin-bottom: 1.5625rem;
+    flex-shrink: 0;
+    margin-bottom: 1.25rem;
 
     @include tab {
-      max-width: 14rem;
-      margin-bottom: 1rem;
+      width: 12.5rem;
+      margin-bottom: 0.875rem;
     }
 
     @include sp {
@@ -191,22 +193,31 @@
       top: 11.2rem;
       left: 1.25rem;
       z-index: 5;
-      max-width: 11rem;
+      width: 10.5rem;
       margin-bottom: 0;
     }
   }
 
   &__text {
-    font-size: 1.25rem;
+    font-size: 1rem;
     font-weight: $fw-medium;
-    line-height: 1.7;
+    line-height: 1.75;
     color: $color-text-main;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
+    text-shadow:
+      0.1rem 0.1rem 0 #fff,
+      -0.1rem 0.1rem 0 #fff,
+      0.1rem -0.1rem 0 #fff,
+      -0.1rem -0.1rem 0 #fff,
+      0 0.1rem 0 #fff,
+      0.1rem 0 0 #fff,
+      0 -0.1rem 0 #fff,
+      -0.1rem 0 0 #fff;
 
     @include tab {
       font-size: 1rem;
-      line-height: 1.55;
-      margin-bottom: 1rem;
+      line-height: 1.6;
+      margin-bottom: 0.875rem;
     }
 
     @include sp {
@@ -214,14 +225,15 @@
       z-index: 3;
       font-size: 1rem;
       line-height: 1.65;
-      margin-bottom: 1rem;
+      margin-bottom: 0.875rem;
+      text-shadow: none;
     }
   }
 
   &__message {
     position: absolute;
     left: 3.5rem;
-    bottom: 7.5rem;
+    bottom: 5.5rem;
     z-index: 3;
     width: 22rem;
     pointer-events: none;
@@ -250,14 +262,33 @@
   }
 
   &__breadcrumb {
+    position: absolute;
+    left: var(--inner-padding, 1.5rem);
+    bottom: 2rem;
     font-size: 1rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     color: $color-text-sub;
+    text-shadow:
+      0.1rem 0.1rem 0 #fff,
+      -0.1rem 0.1rem 0 #fff,
+      0.1rem -0.1rem 0 #fff,
+      -0.1rem -0.1rem 0 #fff,
+      0 0.1rem 0 #fff,
+      0.1rem 0 0 #fff,
+      0 -0.1rem 0 #fff,
+      -0.1rem 0 0 #fff;
+
+    @include tab {
+      bottom: 1.5rem;
+    }
 
     @include sp {
       position: relative;
+      left: auto;
+      bottom: auto;
       z-index: 3;
       font-size: 0.8rem;
+      text-shadow: none;
     }
   }
 
@@ -274,17 +305,17 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     color: $color-text-sub;
 
     &:not(:last-child)::after {
       content: ">";
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
     }
 
     a {
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
       transition: color 0.2s ease;
 
@@ -294,7 +325,7 @@
     }
 
     &[aria-current="page"] {
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
     }
   }

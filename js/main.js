@@ -300,6 +300,51 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
+  // 6. 先輩の声一覧の部署絞り込み（URLクエリ対応）
+  // ==========================================
+  const staffArchive = document.querySelector(".p-staff-archive");
+  if (staffArchive) {
+    const filterBtns = Array.from(
+      staffArchive.querySelectorAll(".p-staff-archive__filter-btn"),
+    );
+    const cards = Array.from(
+      staffArchive.querySelectorAll(".p-staff-archive__card"),
+    );
+
+    const applyDepartmentFilter = (targetDept) => {
+      const matchedBtn = filterBtns.find(
+        (btn) => btn.dataset.department === targetDept,
+      );
+      const activeDept = matchedBtn ? targetDept : "all";
+
+      filterBtns.forEach((btn) => {
+        btn.classList.toggle(
+          "is-active",
+          btn.dataset.department === activeDept,
+        );
+      });
+
+      cards.forEach((card) => {
+        const cardDept = card.dataset.department || "";
+        const isMatch = activeDept === "all" || cardDept === activeDept;
+        card.style.display = isMatch ? "" : "none";
+      });
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyDepartmentFilter(btn.dataset.department || "all");
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialDept = params.get("department");
+    if (initialDept) {
+      applyDepartmentFilter(initialDept);
+    }
+  }
+
+  // ==========================================
   // 7. お知らせ一覧のカテゴリ絞り込み・ページネーション（1ページ6件）
   // ==========================================
   const newsSection = document.querySelector("[data-news-section]");
@@ -417,32 +462,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderNews(false);
   }
-});
 
-// ==========================================
-// 6. 先輩の声一覧の部署絞り込み
-// ==========================================
-const staffArchive = document.querySelector(".p-staff-archive");
-if (staffArchive) {
-  const filterBtns = Array.from(
-    staffArchive.querySelectorAll(".p-staff-archive__filter-btn"),
-  );
-  const cards = Array.from(
-    staffArchive.querySelectorAll(".p-staff-archive__card"),
-  );
+  // ==========================================
+  // 8. トップへ戻るボタンの表示制御
+  // ==========================================
+  const pageTopBtn = document.querySelector(".l-footer__pagetop");
+  if (pageTopBtn) {
+    const fvEl = document.querySelector(".p-front-fv");
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetDept = btn.dataset.department || "all";
+    const togglePageTop = () => {
+      const triggerY = fvEl
+        ? fvEl.offsetHeight * 0.8
+        : window.innerHeight * 0.8;
+      const isShow = window.scrollY > triggerY;
+      pageTopBtn.classList.toggle("is-visible", isShow);
+    };
 
-      filterBtns.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
+    window.addEventListener("scroll", togglePageTop, { passive: true });
+    window.addEventListener("resize", togglePageTop);
+    togglePageTop();
 
-      cards.forEach((card) => {
-        const cardDept = card.dataset.department || "";
-        const isMatch = targetDept === "all" || cardDept === targetDept;
-        card.style.display = isMatch ? "" : "none";
-      });
+    pageTopBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
-  });
-}
+  }
+
+  // ==========================================
+  // 9. FV通過後にヘッダーを白背景に切り替える処理
+  // ==========================================
+  const header = document.querySelector(".l-header");
+  if (header) {
+    const fvEl = document.querySelector(".p-front-fv");
+
+    const toggleHeaderBg = () => {
+      const triggerY = fvEl
+        ? Math.max(0, fvEl.offsetHeight - header.offsetHeight)
+        : 80;
+      const isScrolled = window.scrollY >= triggerY;
+      header.classList.toggle("is-scrolled", isScrolled);
+    };
+
+    window.addEventListener("scroll", toggleHeaderBg, { passive: true });
+    window.addEventListener("resize", toggleHeaderBg);
+    toggleHeaderBg();
+  }
+});

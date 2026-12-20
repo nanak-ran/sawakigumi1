@@ -175,7 +175,448 @@
           </nav>
         </div>
       </section>
+
+      <!-- お知らせ個別ページ：記事本文〜関連お知らせ -->
+      <article class="p-news-detail">
+        <div class="p-news-detail__inner l-inner">
+          <!-- 記事ヘッダー（日付・カテゴリ・タイトル） -->
+          <header class="p-news-detail__head">
+            <div class="p-news-detail__meta">
+              <time datetime="2026-03-16" class="p-news-detail__date"
+                >2026.03.16</time
+              >
+              <span class="p-news-detail__badge is-news">お知らせ</span>
+            </div>
+
+            <h2 class="p-news-detail__title">
+              あきた企業連携型奨学金返還助成制度について
+            </h2>
+          </header>
+
+          <!-- アイキャッチ画像（手書き文字透過画像を右下に重ねる） -->
+          <div class="p-news-detail__eyecatch">
+            <img
+              src="img/news-single/news-single-photo.jpg"
+              alt="あきた企業連携型奨学金返還助成制度についての写真"
+              class="p-news-detail__eyecatch-img"
+            />
+            <div class="p-news-detail__catch-wrap" aria-hidden="true">
+              <img
+                src="img/news-single/news-single-message.png"
+                alt=""
+                class="p-news-detail__catch-img"
+              />
+            </div>
+          </div>
+
+          <!-- 記事本文 -->
+          <div class="p-news-detail__body">
+            <p>
+              株式会社沢木組は、秋田県が実施する「あきた企業連携型奨学金返還助成制度」に参画しています。<br />
+              本制度は、秋田県内で働く若い世代の定着を促進し、地域産業の担い手を確保することを目的として、県と企業が連携して奨学金の返還を支援する制度です。<br />
+              当社は、これからも地域の未来を支える人づくりに取り組み、秋田の発展に貢献してまいります。
+            </p>
+          </div>
+
+          <!-- 制度の詳細ボックス（PDF案内） -->
+          <div class="p-news-detail__box">
+            <div class="p-news-detail__box-icon" aria-hidden="true">
+              <i class="fa-regular fa-file-lines"></i>
+            </div>
+            <div class="p-news-detail__box-content">
+              <h3 class="p-news-detail__box-title">制度の詳細について</h3>
+              <p class="p-news-detail__box-text">
+                秋田県の公式情報をご確認いただけます。
+              </p>
+            </div>
+            <div class="p-news-detail__box-action">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-news-detail__pdf-btn c-btn-box"
+              >
+                <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+                <span>PDFを確認する</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- シェアエリア -->
+          <div class="p-news-detail__share">
+            <div class="p-news-detail__share-line" aria-hidden="true"></div>
+            <p class="p-news-detail__share-label">この記事をシェアする</p>
+            <ul class="p-news-detail__share-list">
+              <li class="p-news-detail__share-item">
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="p-news-detail__share-link is-x"
+                  aria-label="Xでシェアする"
+                >
+                  <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li class="p-news-detail__share-item">
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="p-news-detail__share-link is-facebook"
+                  aria-label="Facebookでシェアする"
+                >
+                  <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li class="p-news-detail__share-item">
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="p-news-detail__share-link is-line"
+                  aria-label="LINEでシェアする"
+                >
+                  <i class="fa-brands fa-line" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li class="p-news-detail__share-item">
+                <button
+                  type="button"
+                  class="p-news-detail__share-link is-copy"
+                  aria-label="記事のURLをコピーする"
+                >
+                  <i class="fa-solid fa-link" aria-hidden="true"></i>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 前後の記事ナビゲーション -->
+          <nav class="p-news-detail__nav" aria-label="前後の記事">
+            <a href="#" class="p-news-detail__nav-item is-prev">
+              <div class="p-news-detail__nav-media">
+                <img
+                  src="img/staff/staff-top.jpg"
+                  alt=""
+                  class="p-news-detail__nav-img"
+                />
+              </div>
+              <div class="p-news-detail__nav-body">
+                <span class="p-news-detail__nav-label">
+                  <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                  <span>前の記事</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="#" class="p-news-detail__nav-item is-next">
+              <div class="p-news-detail__nav-body">
+                <span class="p-news-detail__nav-label">
+                  <span>次の記事</span>
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </span>
+              </div>
+              <div class="p-news-detail__nav-media">
+                <img
+                  src="img/front/sakura.jpg"
+                  alt=""
+                  class="p-news-detail__nav-img"
+                />
+              </div>
+            </a>
+          </nav>
+
+          <!-- 関連するお知らせ -->
+          <section
+            class="p-news-detail__related"
+            aria-labelledby="related-news-title"
+          >
+            <div class="p-news-detail__related-head">
+              <h3 id="related-news-title" class="p-news-detail__related-title">
+                関連するお知らせ
+              </h3>
+              <a
+                href="news.html"
+                class="p-news-detail__related-more c-link-underline is-pc"
+              >
+                <span>お知らせ一覧へ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <ul class="p-news-detail__related-list">
+              <li class="p-news-detail__related-item">
+                <a href="#" class="p-news-detail__related-card">
+                  <div class="p-news-detail__related-thumb">
+                    <img
+                      src="img/front/sakura.jpg"
+                      alt="ゴールデンウィーク休業のお知らせの写真"
+                    />
+                  </div>
+                  <div class="p-news-detail__related-body">
+                    <div class="p-news-detail__related-meta">
+                      <time datetime="2026-03-16" class="p-news-detail__date"
+                        >2026.03.16</time
+                      >
+                      <span class="p-news-detail__badge is-news">お知らせ</span>
+                    </div>
+                    <h4 class="p-news-detail__related-heading">
+                      ゴールデンウィーク休業のお知らせ
+                    </h4>
+                    <span
+                      class="p-news-detail__related-card-arrow"
+                      aria-hidden="true"
+                      >→</span
+                    >
+                  </div>
+                </a>
+              </li>
+
+              <li class="p-news-detail__related-item">
+                <a href="#" class="p-news-detail__related-card">
+                  <div class="p-news-detail__related-thumb">
+                    <img
+                      src="img/news/news03.jpg"
+                      alt="地域清掃活動を実施しましたの写真"
+                    />
+                  </div>
+                  <div class="p-news-detail__related-body">
+                    <div class="p-news-detail__related-meta">
+                      <time datetime="2026-04-28" class="p-news-detail__date"
+                        >2026.04.28</time
+                      >
+                      <span class="p-news-detail__badge is-news">お知らせ</span>
+                    </div>
+                    <h4 class="p-news-detail__related-heading">
+                      地域清掃活動を実施しました
+                    </h4>
+                    <span
+                      class="p-news-detail__related-card-arrow"
+                      aria-hidden="true"
+                      >→</span
+                    >
+                  </div>
+                </a>
+              </li>
+
+              <li class="p-news-detail__related-item">
+                <a href="#" class="p-news-detail__related-card">
+                  <div class="p-news-detail__related-thumb">
+                    <img
+                      src="img/service/service02-1.jpg"
+                      alt="施工実績を3件追加しましたの写真"
+                    />
+                  </div>
+                  <div class="p-news-detail__related-body">
+                    <div class="p-news-detail__related-meta">
+                      <time datetime="2026-04-12" class="p-news-detail__date"
+                        >2026.04.12</time
+                      >
+                      <span class="p-news-detail__badge is-news">お知らせ</span>
+                    </div>
+                    <h4 class="p-news-detail__related-heading">
+                      施工実績を3件追加しました
+                    </h4>
+                    <span
+                      class="p-news-detail__related-card-arrow"
+                      aria-hidden="true"
+                      >→</span
+                    >
+                  </div>
+                </a>
+              </li>
+            </ul>
+
+            <div class="p-news-detail__related-foot">
+              <a
+                href="news.html"
+                class="p-news-detail__related-more c-link-underline is-sp"
+              >
+                <span>お知らせ一覧へ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </article>
+      <!-- 共通CTA：ともにつくる、秋田の未来。 -->
+      <section class="c-cta-future">
+        <!-- PC・Tab用：紺色の背景・黄色い三角（CSSで描画） -->
+        <div class="c-cta-future__pc-bg" aria-hidden="true"></div>
+
+        <!-- PC・Tab用：人物写真（右下に固定） -->
+        <div class="c-cta-future__pc-visual" aria-hidden="true">
+          <img src="img/company/cta-right.png" alt="" />
+        </div>
+
+        <!-- SP版用の紺色背景・黄色い三角 -->
+        <div class="c-cta-future__sp-bg" aria-hidden="true">
+          <span class="c-cta-future__sp-yellow"></span>
+        </div>
+
+        <div class="c-cta-future__inner l-inner">
+          <!-- 左側：タイトル・リード・ボタン -->
+          <div class="c-cta-future__content">
+            <h2 class="c-cta-future__title">
+              <span class="c-cta-future__title-skew">
+                ともにつくる、<br />
+                秋田の未来。
+              </span>
+            </h2>
+
+            <p class="c-cta-future__lead">
+              地域の発展のために、私たちは挑戦し続けます。
+            </p>
+
+            <div class="c-cta-future__btn-wrap">
+              <a href="contact.html" class="c-cta-future__btn">
+                <span class="c-cta-future__btn-icon" aria-hidden="true">✉</span>
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="c-cta-future__sp-visual">
+          <img
+            src="img/company/cta-right.png"
+            alt="ともにつくる、秋田の未来。"
+          />
+        </div>
+      </section>
     </main>
+
+    <!-- footer -->
+    <footer class="l-footer" id="top">
+      <div class="l-footer__inner">
+        <div class="l-footer__top">
+          <!-- 左カラム：ロゴ・住所・連絡先・お問い合わせボタン -->
+          <div class="l-footer__info">
+            <a href="index.html" class="l-footer__logo">
+              <img src="img/sawakigumi-logowhite.svg" alt="株式会社 沢木組" />
+              <span class="l-footer__logo-text">株式会社 沢木組</span>
+            </a>
+            <p class="l-footer__address">
+              〒010-0000 秋田県秋田市〇〇町1丁目1-1<br />
+              TEL：0185-23-3434 FAX：0185-00-0000
+            </p>
+            <div class="l-footer__contact-wrap">
+              <a href="contact.html" class="l-footer__contact-btn">
+                <span>お問い合わせ</span>
+                <span class="c-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右カラム：6列のサイトマップ -->
+          <!-- リンク仮で入れているため、コーディングの最後に必ず確認すること -->
+          <nav class="l-footer__nav" aria-label="フッターナビゲーション">
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="about.html">沢木組を知る</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="about.html#business">事業領域</a></li>
+                <li><a href="about.html#strength">沢木組の強み</a></li>
+                <li><a href="about.html#ict">ICTと保有設備</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="company.html">会社案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="company.html#greeting">代表挨拶</a></li>
+                <li><a href="company.html#overview">会社概要</a></li>
+                <li><a href="company.html#history">沿革</a></li>
+                <li><a href="company.html#organization">組織図</a></li>
+                <li><a href="company.html#access">アクセス</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="service.html">事業案内</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="service.html#architecture">建築部門</a></li>
+                <li><a href="service.html#civil">土木部門</a></li>
+                <li><a href="service.html#marine">海洋土木部門</a></li>
+                <li><a href="service.html#piping">管工事部門</a></li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="staff.html">先輩社員の声</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="staff.html?department=architecture">建築部</a></li>
+                <li><a href="staff.html?department=civil">土木部</a></li>
+                <li>
+                  <a href="staff.html?department=marine">海洋土木作業員</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="works.html">施工事例</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="#">医療施設</a></li>
+                <li><a href="#">学校・公共施設</a></li>
+                <li><a href="#">ビル建設・商業空間</a></li>
+                <li><a href="#">一般住宅・特殊建造物</a></li>
+                <li>
+                  <a href="#">公共土木工事・港湾施設工事</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="l-footer__nav-col">
+              <p class="l-footer__nav-heading">
+                <a href="recruit.html">採用情報</a>
+              </p>
+              <ul class="l-footer__nav-list">
+                <li><a href="#">採用メッセージ</a></li>
+                <li><a href="staff.html">先輩社員の声</a></li>
+                <li><a href="#">募集職種</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <!-- 中段：サブリンク（横線＋縦区切り） -->
+        <div class="l-footer__sub">
+          <ul class="l-footer__sub-list">
+            <li><a href="news.html">お知らせ</a></li>
+            <li><a href="#">サイトマップ</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+
+        <!-- 最下部：コピーライト -->
+        <div class="l-footer__bottom">
+          <p class="l-footer__copyright">
+            &copy;2026 株式会社沢木組 All Rights Reserved.
+          </p>
+        </div>
+      </div>
+
+      <!-- 右下のトップへ戻るボタン -->
+      <a
+        href="index.html"
+        class="l-footer__pagetop"
+        aria-label="ページ上部へ戻る"
+      >
+        <span aria-hidden="true">∧</span>
+      </a>
+    </footer>
 
     <!-- スクリプト読み込み -->
     <script

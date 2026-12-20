@@ -139,7 +139,7 @@
   &__title {
     display: block;
     font-family: $font-zen;
-    font-size: clamp(2rem, 3.125vw, 3.125rem); // 50px基準
+    font-size: 3rem;
     font-weight: $fw-black;
     line-height: 1.2;
     color: $color-main;
@@ -298,14 +298,33 @@
   }
 
   &__breadcrumb {
+    position: absolute;
+    left: var(--inner-padding, 1.5rem);
+    bottom: 2rem;
     font-size: 1rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     color: $color-text-sub;
+    text-shadow:
+      0.1rem 0.1rem 0 #fff,
+      -0.1rem 0.1rem 0 #fff,
+      0.1rem -0.1rem 0 #fff,
+      -0.1rem -0.1rem 0 #fff,
+      0 0.1rem 0 #fff,
+      0.1rem 0 0 #fff,
+      0 -0.1rem 0 #fff,
+      -0.1rem 0 0 #fff;
+
+    @include tab {
+      bottom: 1.5rem;
+    }
 
     @include sp {
       position: relative;
+      left: auto;
+      bottom: auto;
       z-index: 3;
       font-size: 0.8rem;
+      text-shadow: none;
     }
   }
 
@@ -322,17 +341,17 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     color: $color-text-sub;
 
     &:not(:last-child)::after {
       content: ">";
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
     }
 
     a {
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
       transition: color 0.2s ease;
 
@@ -342,8 +361,994 @@
     }
 
     &[aria-current="page"] {
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
     }
+  }
+}
+
+// 引用符アイコン（img）
+.p-staff-single__quote,
+.p-staff-flow__quote,
+.p-staff-message__quote {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: auto;
+
+  @include sp {
+    width: 2.25rem;
+  }
+}
+
+// 引用符 + h2 の横並び行
+.p-staff-single__head,
+.p-staff-flow__title-wrap,
+.p-staff-message__head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+
+  @include sp {
+    gap: 0.75rem;
+  }
+}
+
+// h2
+.p-staff-single__title,
+.p-staff-flow__title,
+.p-staff-message__title {
+  margin: 0;
+  font-family: $font-zen;
+  font-size: 2.5rem; // PC: 40px
+  font-weight: $fw-black;
+  line-height: 1.3;
+  color: $color-main;
+
+  @include tab {
+    font-size: 2rem;
+  }
+
+  @include sp {
+    font-size: 1.5rem;
+  }
+}
+
+// h2 下の黄色い下線（front-aboutline.png）
+// ※幅・余白はセクションごとに違うので各セクション側で指定
+.p-staff-single__line,
+.p-staff-flow__line,
+.p-staff-message__line {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+// h3
+.p-staff-single__heading,
+.p-staff-flow__lead,
+.p-staff-message__heading {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: $fw-bold;
+  line-height: 1.45;
+  color: $color-main;
+
+  @include tab {
+    font-size: 1.375rem;
+  }
+
+  @include sp {
+    font-size: 1.125rem;
+  }
+}
+
+// h3 の下のテキスト
+.p-staff-single__text,
+.p-staff-message__text {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: $fw-regular;
+  line-height: 1.9;
+  color: $color-text-main;
+}
+
+// ==========================================
+// 先輩の声 個別ページ：インタビュー
+// ==========================================
+.p-staff-single {
+  --staff-row-h: 29rem; // 1段の高さ
+  --staff-slant: 7.5rem; // 写真の傾き量
+
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background: linear-gradient(135deg, #ffffff 0%, #f3f7ff 100%);
+  padding-block: 3.75rem;
+
+  @include tab {
+    --staff-slant: 4rem;
+    padding-block: 2rem;
+  }
+
+  @include sp {
+    --staff-slant: 2rem;
+    padding-block: 2rem;
+  }
+
+  // ハーフドット装飾（<img>配置）
+  &__dot {
+    position: absolute;
+    z-index: 0;
+    height: auto;
+    pointer-events: none;
+
+    &.is-left {
+      top: 12.5rem;
+      left: 0;
+      width: 11rem;
+
+      @include tab {
+        display: none;
+      }
+    }
+
+    &.is-right {
+      top: 8rem;
+      right: 0;
+      width: 24rem;
+
+      @include tab {
+        display: none;
+      }
+    }
+
+    &.is-bottom {
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      width: 18rem;
+
+      @include tab {
+        display: none;
+      }
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 1;
+  }
+
+  // ------------------------------------------------
+  // 1段分(左右2分割)
+  // 奇数番目:左テキスト／右写真、偶数番目:左写真／右テキスト
+  // ------------------------------------------------
+  &__item {
+    --staff-line-w: 31rem; // 黄色い線の長さ
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: var(--staff-row-h);
+
+    @include tab {
+      grid-template-columns: minmax(0, 1fr);
+      height: auto;
+
+      & + & {
+        margin-top: 2.5rem;
+      }
+    }
+
+    // 偶数番目:写真を左、テキストを右に入れ替える
+    &:nth-child(even) {
+      --staff-line-w: 20rem;
+
+      .p-staff-single__photo {
+        order: -1;
+
+        @include tab {
+          order: 0;
+        }
+      }
+    }
+  }
+
+  // ------------------------------------------------
+  // テキスト部分
+  // ------------------------------------------------
+  &__content {
+    min-width: 0;
+    padding: 1.75rem 1.25rem 0 0.9rem;
+
+    @include tab {
+      padding: 0 0 1.5rem;
+    }
+
+    @include sp {
+      padding-bottom: 1.25rem;
+    }
+
+    // 偶数番目は少し下げる
+    .p-staff-single__item:nth-child(even) & {
+      padding-top: 3.25rem;
+
+      @include tab {
+        padding-top: 0;
+      }
+    }
+  }
+
+  // 共通：flex / align-items / sp の gap
+  &__head {
+    position: relative;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    @include sp {
+      margin-bottom: 0.875rem;
+    }
+  }
+
+  // 共通：幅・高さ・sp の幅。ここは位置の指定だけ
+  &__quote {
+    @media (min-width: 1360px) {
+      .p-staff-single__item:nth-child(odd) & {
+        position: absolute;
+        top: 50%;
+        left: -4.5rem;
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  // 黄色い下線
+  &__line {
+    width: var(--staff-line-w);
+    margin-bottom: 1.5rem;
+
+    @include sp {
+      margin-bottom: 1.125rem;
+    }
+  }
+
+  // h3：色とサイズだけ共通から変更
+  &__heading {
+    margin-bottom: 1rem;
+    color: $color-sub;
+
+    @include tab {
+      font-size: 1.625rem;
+    }
+
+    @include sp {
+      font-size: 1.25rem;
+    }
+  }
+
+  // ------------------------------------------------
+  // 写真部分(キャプションがはみ出ても見切れないよう外枠と内枠を分離)
+  // ------------------------------------------------
+  &__photo {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+
+    @include tab {
+      height: 20rem;
+    }
+
+    @include sp {
+      height: 14rem;
+    }
+  }
+
+  &__photo-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #eef4ff;
+    clip-path: polygon(
+      var(--staff-slant) 0,
+      100% 0,
+      calc(100% - var(--staff-slant)) 100%,
+      0 100%
+    );
+  }
+
+  &__img {
+    @include img;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  // ------------------------------------------------
+  // 写真の上に重ねる紺色のキャッチ
+  // 全体を同じ角度で傾ける（手書き風フォント）
+  // ------------------------------------------------
+  &__caption {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1.75rem; // PC: 28px
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    color: $color-bg-base;
+    transform: rotate(-6deg);
+    pointer-events: none;
+
+    // 奇数番目:右下寄り（写真枠の外へ少し飛び出し可）
+    .p-staff-single__item:nth-child(odd) & {
+      right: -2rem;
+      bottom: 3rem;
+    }
+
+    // 偶数番目:左下寄り
+    .p-staff-single__item:nth-child(even) & {
+      left: -1rem;
+      bottom: 3.75rem;
+    }
+
+    @include tab {
+      font-size: 1.5rem;
+
+      .p-staff-single__item:nth-child(odd) &,
+      .p-staff-single__item:nth-child(even) & {
+        right: auto;
+        left: 2rem;
+        bottom: 1.75rem;
+      }
+    }
+
+    @include sp {
+      font-size: 1.125rem;
+
+      .p-staff-single__item:nth-child(odd) &,
+      .p-staff-single__item:nth-child(even) & {
+        left: 1rem;
+        bottom: 1.25rem;
+      }
+    }
+  }
+
+  // 帯1行分（左右の辺を同じ角度で斜めに切る）
+  &__caption-line {
+    display: block;
+    padding: 0.6rem 1.5rem;
+    background-color: $color-main;
+    clip-path: polygon(0.75rem 0, 100% 0, calc(100% - 0.75rem) 100%, 0 100%);
+    white-space: nowrap;
+
+    // 2行目は少し左へ
+    & + & {
+      margin-left: -0.5rem;
+    }
+
+    @include sp {
+      padding: 0.4rem 1rem;
+      clip-path: polygon(0.5rem 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
+
+      & + & {
+        margin-left: -0.35rem;
+      }
+    }
+  }
+}
+
+// ==========================================
+// 先輩の声 個別ページ：一日の流れ
+// ==========================================
+.p-staff-flow {
+  --flow-head-h: 20rem; // 上の見出し＋写真部分の高さ
+  --flow-photo-w: 65%; // 右の写真の幅
+  --flow-slant: 5rem; // 写真の傾き量
+
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: $color-bg-base;
+  padding-block: 0 4.5rem;
+
+  @include tab {
+    --flow-head-h: auto;
+    --flow-slant: 3rem;
+    padding-block: 2.5rem 3rem;
+  }
+
+  @include sp {
+    --flow-slant: 2rem;
+    padding-block: 2rem 2.5rem;
+  }
+
+  // 下半分の水色パネル(左辺だけ斜め、画面端まで伸ばす)
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--flow-head-h);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    background-color: #eef4ff;
+    clip-path: polygon(4.5rem 0, 100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+
+    @include tab {
+      display: none;
+    }
+  }
+
+  // 右下のドット装飾
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    width: 8rem;
+    height: 8rem;
+    background-image: radial-gradient(#cfe0fb 0.16rem, transparent 0.16rem);
+    background-size: 0.9rem 0.9rem;
+    -webkit-mask-image: linear-gradient(to top left, #000 20%, transparent 80%);
+    mask-image: linear-gradient(to top left, #000 20%, transparent 80%);
+    pointer-events: none;
+
+    @include sp {
+      display: none;
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 1;
+  }
+
+  // ------------------------------------------------
+  // 上:見出し + 右の背景写真
+  // ------------------------------------------------
+  &__head {
+    position: relative;
+    height: var(--flow-head-h);
+    margin-bottom: 2.5rem;
+
+    @include tab {
+      height: auto;
+      margin-bottom: 2rem;
+    }
+  }
+
+  &__head-body {
+    position: relative;
+    z-index: 2;
+    width: 40%;
+    padding-top: 2.5rem;
+
+    @include tab {
+      width: 100%;
+      padding-top: 0;
+    }
+  }
+
+  // 共通：flex / align-items
+  &__title-wrap {
+    gap: 1.5rem;
+    margin-bottom: 0.4rem;
+
+    @include sp {
+      gap: 1rem;
+    }
+  }
+
+  // .p-staff-flow 内
+  &__line {
+    width: 18.75rem;
+    margin: 0 auto 1.25rem 0;
+
+    @include sp {
+      margin-bottom: 1rem;
+    }
+  }
+
+  // h3：行間だけ共通から変更
+  &__lead {
+    line-height: 1.6;
+  }
+
+  // 右の写真:左辺だけ斜めに切り、右は画面端まで伸ばす
+  &__head-photo {
+    position: absolute;
+    top: 0;
+    right: -50vw;
+    bottom: 0;
+    z-index: 1;
+    width: calc(var(--flow-photo-w) + 50vw);
+    overflow: hidden;
+    background-color: #eef4ff;
+    clip-path: polygon(var(--flow-slant) 0, 100% 0, 100% 100%, 0 100%);
+
+    @include tab {
+      position: relative;
+      right: auto;
+      width: 100%;
+      max-width: 40rem;
+      height: 16rem;
+      margin: 1.5rem auto 0;
+      clip-path: polygon(
+        var(--flow-slant) 0,
+        100% 0,
+        calc(100% - var(--flow-slant)) 100%,
+        0 100%
+      );
+    }
+
+    @include sp {
+      height: 13rem;
+    }
+  }
+
+  &__head-img {
+    @include img;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 30%;
+
+    transform: translateX(-15%);
+    transform-origin: center;
+
+    @include tab {
+      transform: none;
+      object-position: center 25%;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 2.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tab {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+  }
+
+  &__item {
+    position: relative;
+    min-width: 0;
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 8.5rem;
+    right: -1.85rem;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: $color-main;
+    pointer-events: none;
+
+    @include tab {
+      display: block;
+      top: auto;
+      right: auto;
+      bottom: -1.85rem;
+      left: 50%;
+      transform: translateX(-50%) rotate(90deg);
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #d2dffa;
+    border-radius: 0.5rem;
+    background-color: $color-bg-base;
+    overflow: hidden;
+    box-shadow: 0 0.25rem 0.75rem rgba(1, 34, 120, 0.05);
+  }
+
+  &__thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9.5;
+    overflow: hidden;
+    background-color: #eef4ff;
+  }
+
+  &__img {
+    @include img;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  &__body {
+    flex: 1;
+    padding: 1.1rem 0.75rem 1.25rem 0.85rem;
+  }
+
+  &__time {
+    margin: 0 0 0.35rem;
+    font-size: 1.375rem;
+    font-weight: $fw-bold;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: $color-main;
+    white-space: nowrap;
+
+    @include tab {
+      font-size: 1.5rem;
+    }
+  }
+
+  // カード内の見出し（pタグ・1rem）
+  &__heading {
+    margin: 0 0 0.6rem;
+    font-size: 1rem;
+    font-weight: $fw-bold;
+    line-height: 1.4;
+    color: $color-main;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: $fw-regular;
+    line-height: 1.65;
+    color: $color-text-main;
+  }
+}
+
+// ==========================================
+// 先輩の声 個別ページ：応募者へのメッセージ
+// ==========================================
+.p-staff-message {
+  --message-slant: 6rem; // 写真の傾き量
+
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: $color-bg-base;
+  padding-block: 3.75rem;
+
+  @include tab {
+    --message-slant: 3.5rem;
+    padding-block: 2rem;
+  }
+
+  @include sp {
+    --message-slant: 2rem;
+    padding-block: 2rem;
+  }
+
+  // 左下ハーフドット装飾（staff-single-deco05.svg）
+  &__dot {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 0;
+    z-index: 0;
+    width: 11rem;
+    height: auto;
+    pointer-events: none;
+
+    @include tab {
+      display: none;
+    }
+  }
+
+  &__inner {
+    @include inner;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 2.5rem;
+
+    @include tab {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  // ------------------------------------------------
+  // 左：見出し・リード文・本文
+  // ------------------------------------------------
+  &__content {
+    min-width: 0;
+  }
+
+  // 共通：flex / align-items / gap(1.25rem)
+  &__head {
+    margin-bottom: 0.5rem;
+  }
+
+  // .p-staff-message 内
+  &__line {
+    width: 22rem;
+    margin: 0 auto 1.5rem 0;
+
+    @include sp {
+      margin-bottom: 1.125rem;
+    }
+  }
+
+  // h3
+  &__heading {
+    margin-bottom: 0.9rem;
+  }
+
+  // テキスト：行間だけ共通から変更
+  &__text {
+    line-height: 1.85;
+  }
+
+  // ------------------------------------------------
+  // 右：写真（画面右端まで伸ばす）＋手書き風文字
+  // ------------------------------------------------
+  &__photo {
+    position: relative;
+    min-width: 0;
+    margin-right: calc(50% - 50vw); // 画面の右端までぴったり伸ばす
+
+    @include tab {
+      margin-right: 0;
+    }
+  }
+
+  &__photo-frame {
+    position: relative;
+    width: 100%;
+    height: 22rem;
+    overflow: hidden;
+    background-color: transparent;
+    clip-path: polygon(var(--message-slant) 0, 100% 0, 100% 100%, 0 100%);
+
+    @include tab {
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background-color: transparent;
+      clip-path: polygon(var(--message-slant) 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    @include sp {
+      clip-path: polygon(var(--message-slant) 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  &__img {
+    @include img;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 32%;
+    transform: translateX(-25%);
+    transform-origin: center;
+
+    @include tab {
+      transform: none;
+      object-position: center 30%;
+    }
+
+    @include sp {
+      transform: scale(1.25) translateX(-12%);
+    }
+  }
+
+  &__handwriting {
+    position: absolute;
+    top: 1.5rem;
+    right: calc(60vw - 50% + 1.5rem);
+    z-index: 2;
+    width: 13.5rem;
+    height: auto;
+    pointer-events: none;
+
+    @include tab {
+      top: 1rem;
+      right: 1rem;
+      width: 10rem;
+    }
+
+    @include sp {
+      top: 0.5rem;
+      right: 1.5rem;
+      width: 5.5rem;
+    }
+  }
+}
+
+// ==========================================
+// 先輩の声 個別ページ：ほかの社員を見る
+// ==========================================
+.p-staff-other {
+  width: 100%;
+  background-color: $color-bg-base;
+  padding-block: 3.75rem 5rem;
+
+  @include tab {
+    padding-block: 2.5rem 3.5rem;
+  }
+
+  &__inner {
+    @include inner;
+  }
+
+  // ------------------------------------------------
+  // 上部：見出し ＋ 横線 ＋ 一覧を見るボタン
+  // ------------------------------------------------
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+
+    @include tab {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+  }
+
+  &__title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-shrink: 0;
+
+    @include sp {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-zen;
+    font-size: 2rem;
+    font-weight: $fw-black;
+    line-height: 1.3;
+    color: $color-main;
+
+    @include sp {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__en {
+    font-size: 0.9375rem;
+    font-weight: $fw-bold;
+    letter-spacing: 0.05em;
+    color: $color-main;
+  }
+
+  &__line {
+    flex: 1;
+    height: 1px;
+    background-color: #d2dffa;
+
+    @include tab {
+      display: none;
+    }
+  }
+
+  &__link {
+    @include btn-underline;
+    flex-shrink: 0;
+
+    @include tab {
+      align-self: flex-end; // 英字の下・右側に配置
+    }
+  }
+
+  // ------------------------------------------------
+  // 下部：4名のカード（PC：横並び / タブレット以下：写真の下にテキスト）
+  // ------------------------------------------------
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tab {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 1.5rem;
+    }
+
+    @include sp {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+  }
+
+  &__card {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.875rem;
+    text-decoration: none;
+    color: inherit;
+
+    @include tab {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.75rem;
+    }
+
+    &:hover {
+      .p-staff-other__img {
+        transform: scale(1.05);
+      }
+
+      .p-staff-other__name {
+        color: $color-accent;
+      }
+    }
+  }
+
+  &__thumb {
+    flex-shrink: 0;
+    width: 62%;
+    aspect-ratio: 3 / 4;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: #eef4ff;
+
+    @include tab {
+      width: 100%;
+      max-width: 14rem;
+      aspect-ratio: 4 / 5;
+    }
+
+    @include sp {
+      max-width: 12rem;
+    }
+  }
+
+  &__img {
+    @include img;
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.35s ease;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 0.25rem;
+
+    @include tab {
+      padding-bottom: 0;
+    }
+  }
+
+  &__name {
+    margin: 0 0 0.35rem;
+    font-size: 1.125rem;
+    font-weight: $fw-bold;
+    line-height: 1.3;
+    color: $color-main;
+    transition: color 0.3s ease;
+  }
+
+  &__meta {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: $fw-regular;
+    line-height: 1.5;
+    color: $color-text-main;
   }
 }

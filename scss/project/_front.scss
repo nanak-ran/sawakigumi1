@@ -208,17 +208,17 @@
 
     &-line1 {
       display: inline-block;
-      font-size: clamp(2rem, 5vw, 5rem);
+      font-size: clamp(2rem, 4.4vw, 4.5rem);
     }
 
     &-line2 {
       display: inline-block;
-      font-size: clamp(2.25rem, 5.625vw, 5.625rem);
+      font-size: clamp(2.25rem, 5vw, 5rem);
     }
 
     &-small {
       display: inline-block;
-      font-size: clamp(1.375rem, 3.125vw, 3.125rem);
+      font-size: clamp(1.375rem, 2.8vw, 2.875rem);
     }
 
     @include sp {
@@ -235,40 +235,59 @@
         -0.08rem -0.08rem 0 #fff;
 
       &-line1 {
-        font-size: clamp(1.3rem, 5vw, 1.8rem);
+        font-size: clamp(1.35rem, 4.8vw, 1.75rem);
       }
 
       &-line2 {
-        font-size: clamp(1.5rem, 5.6vw, 2rem);
+        font-size: clamp(1.5rem, 5.4vw, 1.95rem);
       }
 
       &-small {
-        font-size: clamp(0.95rem, 3.6vw, 1.2rem);
+        font-size: clamp(1rem, 3.6vw, 1.1875rem);
       }
     }
   }
 
   &__lead {
-    font-size: 2rem;
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
     font-weight: $fw-bold;
-    line-height: 1.3;
+    line-height: 1.35;
     color: $color-main;
     margin-bottom: clamp(0.65rem, 1.4vw, 1.5rem);
+    text-shadow:
+      0.09rem 0.09rem 0 #fff,
+      -0.09rem 0.09rem 0 #fff,
+      0.09rem -0.09rem 0 #fff,
+      -0.09rem -0.09rem 0 #fff,
+      0 0.09rem 0 #fff,
+      0.09rem 0 0 #fff,
+      0 -0.09rem 0 #fff,
+      -0.09rem 0 0 #fff;
 
     @include sp {
       position: relative;
       z-index: 3;
-      font-size: 1.2rem;
+      font-size: 1.125rem;
       margin-bottom: 0.75rem;
+      text-shadow: none;
     }
   }
 
   &__text {
-    font-size: clamp(0.875rem, 1.4vw, 1.25rem);
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
     line-height: 1.7;
     color: $color-text-main;
     margin-bottom: clamp(1rem, 2.2vw, 2.5rem);
     font-weight: $fw-medium;
+    text-shadow:
+      0.09rem 0.09rem 0 #fff,
+      -0.09rem 0.09rem 0 #fff,
+      0.09rem -0.09rem 0 #fff,
+      -0.09rem -0.09rem 0 #fff,
+      0 0.09rem 0 #fff,
+      0.09rem 0 0 #fff,
+      0 -0.09rem 0 #fff,
+      -0.09rem 0 0 #fff;
 
     @include tab {
       line-height: 1.55;
@@ -278,9 +297,10 @@
     @include sp {
       position: relative;
       z-index: 3;
-      font-size: 0.9rem;
+      font-size: 1rem;
       line-height: 1.65;
       margin-bottom: 1.25rem;
+      text-shadow: none;
     }
   }
 
@@ -288,6 +308,8 @@
     @include sp {
       position: relative;
       z-index: 3;
+      display: flex;
+      justify-content: center;
     }
 
     .c-btn {
@@ -296,11 +318,13 @@
       z-index: 1;
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: clamp(0.625rem, 1.1vw, 0.9375rem) clamp(1rem, 1.5vw, 1.25rem);
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-width: 19rem;
+      padding: 0.9rem 2.25rem;
       background-color: $color-accent;
       color: $color-text-main;
-      font-size: clamp(0.9375rem, 1.4vw, 1.25rem);
+      font-size: 1.125rem;
       font-weight: bold;
       text-decoration: none;
       border: 1px solid $color-accent;
@@ -312,9 +336,10 @@
         box-shadow 0.5s ease;
 
       @include sp {
-        width: 100%;
-        justify-content: space-between;
-        padding: 0.85rem 1.25rem;
+        min-width: 16rem;
+        max-width: 100%;
+        gap: 1.25rem;
+        padding: 0.85rem 1.5rem;
         font-size: 1rem;
       }
 
@@ -351,8 +376,8 @@
     position: absolute;
     right: clamp(1.25rem, 3.5vw, 3.5rem);
     top: clamp(5rem, 7.5vw, 7rem);
-    width: clamp(8rem, 22vw, 24rem);
-    max-width: 28vw;
+    width: clamp(6.75rem, 17vw, 18.5rem);
+    max-width: 21.5vw;
     z-index: 10;
     pointer-events: none;
 
@@ -1682,7 +1707,7 @@ $skew-x: 3.5rem;
     align-items: flex-end;
     justify-content: space-between;
     gap: 2rem;
-    margin-bottom: clamp(2rem, 3.5vw, 3rem);
+    margin-bottom: 2.5rem;
 
     @include sp {
       flex-direction: column;
@@ -1697,11 +1722,15 @@ $skew-x: 3.5rem;
     align-items: center;
     gap: 0.75rem;
     font-family: $font-sans;
-    font-size: clamp(1.75rem, 2.8vw, 3rem);
+    font-size: 2.75rem;
     font-weight: $fw-bold;
     line-height: 1.3;
     color: $color-main;
     margin-bottom: 0.75rem;
+
+    @include tab {
+      font-size: 2rem;
+    }
 
     @include sp {
       gap: 0.6rem;
@@ -1712,8 +1741,16 @@ $skew-x: 3.5rem;
   &__title-line {
     display: block;
     flex: 0 0 auto;
-    width: clamp(2.5rem, 4.375vw, 4.375rem);
+    width: 4rem;
     height: auto;
+
+    @include tab {
+      width: 3rem;
+    }
+
+    @include sp {
+      width: 2.5rem;
+    }
   }
 
   &__title-text {
@@ -1741,18 +1778,18 @@ $skew-x: 3.5rem;
     @include sp {
       align-self: flex-end;
       gap: 1rem;
-      font-size: 0.875rem;
+      font-size: 0.9rem;
     }
   }
 
   &__list {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(0.25rem, 0.5vw, 0.5rem);
+    gap: 0.25rem;
 
     @include tab {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
+      gap: 0.55rem;
     }
 
     @include sp {
@@ -1763,21 +1800,7 @@ $skew-x: 3.5rem;
 
   &__card {
     position: relative;
-    transition: transform 0.25s ease;
-
-    &:hover {
-      transform: translateY(-0.2rem);
-
-      .p-front-staff__card-media img {
-        transform: scale(1.03);
-      }
-    }
-  }
-
-  &__card-link {
-    display: block;
-    color: #fff;
-    text-decoration: none;
+    min-width: 0;
   }
 
   &__card-media {
@@ -1793,7 +1816,6 @@ $skew-x: 3.5rem;
       height: 100%;
       object-fit: cover;
       object-position: 50% 20%;
-      transition: transform 0.35s ease;
     }
 
     @include tab {
@@ -1825,39 +1847,57 @@ $skew-x: 3.5rem;
 
   &__card-copy {
     position: absolute;
-    left: 11%;
-    bottom: clamp(1rem, 6%, 2rem);
+    left: 8%;
+    bottom: 1.75rem;
     z-index: 2;
+    max-width: 88%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.45rem;
+    gap: 0.5rem;
     pointer-events: none;
+
+    @include tab {
+      left: 7%;
+      bottom: 1.5rem;
+      gap: 0.55rem;
+    }
 
     @include sp {
       left: 1.5rem;
       bottom: 1.25rem;
+      max-width: calc(100% - 3rem);
       gap: 0.55rem;
     }
 
     > span {
       display: inline-block;
-      padding: 0.35rem 0.9rem;
+      padding: 0.7rem 0.3rem;
       background-color: $color-main;
       color: #fff;
-      font-size: clamp(0.75rem, 1vw, 0.875rem);
+      font-size: 1rem;
       font-weight: $fw-bold;
       line-height: 1.45;
+      white-space: nowrap;
       transform: skew(-10deg, -5deg);
       transform-origin: left bottom;
 
       &:nth-child(2) {
-        margin-left: 1.25rem;
+        margin-left: 0.4rem;
+      }
+
+      @include tab {
+        padding: 0.45rem 1rem;
+        font-size: 1rem;
+
+        &:nth-child(2) {
+          margin-left: 1rem;
+        }
       }
 
       @include sp {
         padding: 0.35rem 0.85rem;
-        font-size: clamp(0.875rem, 3.6vw, 1.05rem);
+        font-size: 0.9rem;
         transform: skew(-10deg, -5deg);
 
         &:nth-child(2) {
@@ -1896,7 +1936,7 @@ $skew-x: 3.5rem;
     position: absolute;
     z-index: 1;
     pointer-events: none;
-    width: clamp(6.5rem, 13vw, 12rem);
+    width: 10.5rem;
     height: auto;
 
     &--left {
@@ -1907,6 +1947,10 @@ $skew-x: 3.5rem;
     &--right {
       right: 0;
       bottom: 0;
+    }
+
+    @include tab {
+      width: 8rem;
     }
 
     @include sp {
@@ -1923,7 +1967,7 @@ $skew-x: 3.5rem;
     display: grid;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     align-items: center;
-    gap: clamp(2rem, 4vw, 3.5rem);
+    gap: 3rem;
 
     @include tab {
       grid-template-columns: 1fr;
@@ -1947,11 +1991,15 @@ $skew-x: 3.5rem;
 
   &__en {
     font-family: $font-sans;
-    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-size: 1.5rem;
     font-weight: $fw-bold;
     line-height: 1.3;
     color: $color-main;
     margin-bottom: 0.35rem;
+
+    @include sp {
+      font-size: 1.15rem;
+    }
   }
 
   &__title {
@@ -1960,29 +2008,43 @@ $skew-x: 3.5rem;
     align-items: flex-start;
     gap: 0.65rem;
     font-family: $font-sans;
-    font-size: clamp(1.75rem, 3.2vw, 3rem);
+    font-size: 2.6rem;
     font-weight: $fw-bold;
     line-height: 1.35;
     color: $color-main;
-    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+    margin-bottom: 1.5rem;
+
+    @include tab {
+      font-size: 2rem;
+    }
 
     @include sp {
       font-size: 1.6rem;
+      margin-bottom: 1.25rem;
     }
   }
 
   &__title-line {
     display: block;
-    width: clamp(9rem, 18vw, 15rem);
+    width: 13.5rem;
     height: auto;
+
+    @include sp {
+      width: 9.5rem;
+    }
   }
 
   &__lead {
-    font-size: clamp(0.875rem, 1.05vw, 1rem);
+    font-size: 1rem;
     line-height: 1.85;
     color: $color-text-main;
-    margin-bottom: clamp(1.5rem, 2.4vw, 2.25rem);
+    margin-bottom: 2rem;
     max-width: 34rem;
+
+    @include sp {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
   }
 
   &__btn-wrap {
@@ -1998,7 +2060,7 @@ $skew-x: 3.5rem;
       $bg: $color-accent,
       $color: $color-main,
       $border-color: $color-accent,
-      $min-width: clamp(14rem, 19vw, 18rem),
+      $min-width: 16.5rem,
       $gap: 2rem,
       $hover-bg: transparent
     );
@@ -2046,17 +2108,17 @@ $skew-x: 3.5rem;
   &__bracket {
     position: absolute;
     top: 50%;
-    right: clamp(-1rem, 0.5vw, 0.5rem);
+    right: 0.25rem;
     transform: translateY(-50%);
-    width: clamp(3rem, 5.5vw, 5rem);
+    width: 4.25rem;
     height: auto;
     z-index: 1;
     pointer-events: none;
 
     @include tab {
       top: 50%;
-      right: clamp(3rem, 14vw, 10rem);
-      width: clamp(2.5rem, 6vw, 4rem);
+      right: 6rem;
+      width: 3.25rem;
     }
 
     @include sp {
@@ -2075,7 +2137,7 @@ $skew-x: 3.5rem;
     z-index: 2;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.35rem, 0.7vw, 0.65rem);
+    gap: 0.55rem;
 
     @include sp {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2095,11 +2157,6 @@ $skew-x: 3.5rem;
       height: 100%;
       object-fit: cover;
       object-position: center top;
-      transition: transform 0.35s ease;
-    }
-
-    &:hover img {
-      transform: scale(1.04);
     }
   }
 }
@@ -2259,7 +2316,7 @@ $skew-x: 3.5rem;
 
     @include tab {
       order: 4;
-      justify-content: flex-end;
+      justify-content: flex-start;
     }
 
     @include sp {
@@ -2366,6 +2423,11 @@ $skew-x: 3.5rem;
 // お問い合わせ（contact）
 // ==========================================
 .p-front-contact {
+  // メッセージ画像を右へ動かす量
+  // = (innerの右端〜画面の右端の距離) の半分
+  // 80rem は inner の max-width、1.25rem は inner の padding-inline
+  --contact-shift: calc(((100vw - min(100vw, 80rem)) / 2 + 1.25rem) / 2);
+
   position: relative;
   width: 100%;
   background-color: #f3f5f8;
@@ -2437,15 +2499,19 @@ $skew-x: 3.5rem;
     align-items: center;
     gap: 0.85rem;
     font-family: $font-sans;
-    font-size: clamp(1.85rem, 3vw, 2.85rem);
+    font-size: 2.5rem; // PC: 40px
     font-weight: $fw-bold;
     line-height: 1.3;
     color: $color-main;
     white-space: nowrap;
     margin-bottom: 0.9rem;
 
+    @include tab {
+      font-size: 2rem;
+    }
+
     @include sp {
-      font-size: 1.6rem;
+      font-size: 1.625rem;
     }
   }
 
@@ -2500,7 +2566,7 @@ $skew-x: 3.5rem;
     display: inline-flex;
     align-items: center;
     line-height: 1;
-    font-size: 1.2rem;
+    font-size: 1.7rem;
   }
 
   // 中央：斜め切り抜きの現場写真（セクション全体の高さに自動追従）
@@ -2555,37 +2621,36 @@ $skew-x: 3.5rem;
     align-items: center;
     justify-content: center;
     padding-block: 3.75rem;
-    padding-inline: clamp(1.5rem, 3vw, 3rem);
-    margin-left: -2.5rem;
-    padding-left: calc(clamp(1.5rem, 3vw, 3rem) + 2.5rem);
+    padding-inline: 1.5rem;
 
     @include tab {
       align-self: auto;
       min-height: 13rem;
-      margin-left: 0;
       padding: 2.5rem 2rem;
-      justify-content: flex-end;
+      justify-content: center;
     }
 
     @include sp {
       align-self: auto;
       min-height: 11rem;
-      margin-left: 0;
       padding: 2rem 1.25rem 0;
-      justify-content: flex-end;
+      justify-content: center;
     }
   }
 
+  // 右へ --contact-shift ぶん動かして、水色の領域の左右中央に置く
   &__message-img {
     position: relative;
     z-index: 2;
     display: block;
     width: clamp(14rem, 21vw, 20.5rem);
     height: auto;
-    transform: rotate(-4deg);
+    transform: translateX(var(--contact-shift)) rotate(-4deg);
 
+    // タブレット以下は水色が全幅なので、動かさない
     @include tab {
       width: clamp(14.5rem, 38vw, 19.5rem);
+      transform: rotate(-4deg);
     }
 
     @include sp {

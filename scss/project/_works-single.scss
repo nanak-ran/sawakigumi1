@@ -290,14 +290,33 @@
   }
 
   &__breadcrumb {
+    position: absolute;
+    left: var(--inner-padding, 1.5rem);
+    bottom: 2rem;
     font-size: 1rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     color: $color-text-sub;
+    text-shadow:
+      0.1rem 0.1rem 0 #fff,
+      -0.1rem 0.1rem 0 #fff,
+      0.1rem -0.1rem 0 #fff,
+      -0.1rem -0.1rem 0 #fff,
+      0 0.1rem 0 #fff,
+      0.1rem 0 0 #fff,
+      0 -0.1rem 0 #fff,
+      -0.1rem 0 0 #fff;
+
+    @include tab {
+      bottom: 1.5rem;
+    }
 
     @include sp {
       position: relative;
+      left: auto;
+      bottom: auto;
       z-index: 3;
       font-size: 0.8rem;
+      text-shadow: none;
     }
   }
 
@@ -314,17 +333,17 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     color: $color-text-sub;
 
     &:not(:last-child)::after {
       content: ">";
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
     }
 
     a {
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
       transition: color 0.2s ease;
 
@@ -334,7 +353,7 @@
     }
 
     &[aria-current="page"] {
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
     }
   }

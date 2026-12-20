@@ -8,7 +8,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  min-height: 30rem;
+  min-height: 28rem;
   max-height: 100vh;
   max-height: 100svh;
   margin-bottom: 0;
@@ -22,7 +22,7 @@
   @include tab {
     height: auto;
     aspect-ratio: 4 / 3;
-    min-height: 28rem;
+    min-height: 26rem;
     max-height: 100vh;
     max-height: 100svh;
     background-position: 85% center;
@@ -101,20 +101,21 @@
     position: relative;
     z-index: 3;
     height: 100%;
-    padding-top: 8.5rem;
-    padding-bottom: 2.5rem;
+    padding-top: 5rem;
+    padding-bottom: 4.5rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
 
     @include tab {
-      padding-top: 8rem;
-      padding-bottom: 2rem;
+      padding-top: 4.5rem;
+      padding-bottom: 4rem;
     }
 
     @include sp {
       position: static;
       height: auto;
+      justify-content: flex-start;
       padding-top: 1.75rem;
       padding-bottom: 2rem;
       gap: 1.5rem;
@@ -122,10 +123,10 @@
   }
 
   &__text-box {
-    max-width: 48rem;
+    max-width: 44rem;
 
     @include tab {
-      max-width: 30rem;
+      max-width: 28rem;
     }
 
     @include sp {
@@ -137,47 +138,14 @@
   &__en {
     display: inline-block;
     font-family: $font-barlow;
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: $fw-bold;
     letter-spacing: 0.08em;
     line-height: 1.4;
     color: $color-main;
-    margin-bottom: 0.5rem;
+    margin-left: 1.5rem;
+    margin-bottom: 0.35rem;
     transform: skewX(-4deg);
-    transform-origin: left bottom;
-    text-shadow:
-      0.0625rem 0.0625rem 0 #fff,
-      -0.0625rem 0.0625rem 0 #fff,
-      0.0625rem -0.0625rem 0 #fff,
-      -0.0625rem -0.0625rem 0 #fff,
-      0 0.0625rem 0 #fff,
-      0.0625rem 0 0 #fff,
-      0 -0.0625rem 0 #fff,
-      -0.0625rem 0 0 #fff;
-
-    @include tab {
-      font-size: 1rem;
-      margin-bottom: 0.25rem;
-    }
-
-    @include sp {
-      position: absolute;
-      top: 6.5rem;
-      left: 1.25rem;
-      z-index: 5;
-      font-size: 0.8rem;
-      margin-bottom: 0;
-    }
-  }
-
-  &__title {
-    display: block;
-    font-family: $font-zen;
-    font-weight: $fw-black;
-    line-height: 1.15;
-    color: $color-main;
-    margin-bottom: 1.5625rem;
-    transform: skewX(-10deg);
     transform-origin: left bottom;
     text-shadow:
       0.125rem 0.125rem 0 #fff,
@@ -190,7 +158,43 @@
       -0.125rem 0 0 #fff;
 
     @include tab {
-      margin-bottom: 1rem;
+      font-size: 1rem;
+      margin-left: 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    @include sp {
+      position: absolute;
+      top: 6.5rem;
+      left: 1.25rem;
+      z-index: 5;
+      font-size: 1rem;
+      margin-left: 0.8rem;
+      margin-bottom: 0;
+    }
+  }
+
+  &__title {
+    display: block;
+    font-family: $font-zen;
+    font-weight: $fw-black;
+    line-height: 1.15;
+    color: $color-main;
+    margin-bottom: 1.25rem;
+    transform: skewX(-10deg);
+    transform-origin: left bottom;
+    text-shadow:
+      0.1875rem 0.1875rem 0 #fff,
+      -0.1875rem 0.1875rem 0 #fff,
+      0.1875rem -0.1875rem 0 #fff,
+      -0.1875rem -0.1875rem 0 #fff,
+      0 0.1875rem 0 #fff,
+      0.1875rem 0 0 #fff,
+      0 -0.1875rem 0 #fff,
+      -0.1875rem 0 0 #fff;
+
+    @include tab {
+      margin-bottom: 0.875rem;
     }
 
     @include sp {
@@ -219,40 +223,49 @@
   }
 
   &__title-lg {
-    font-size: 5.3125rem; // 85px
+    font-size: 3.875rem;
 
     @include tab {
-      font-size: 2.75rem;
+      font-size: 2.25rem;
     }
 
     @include sp {
-      font-size: 2rem;
+      font-size: 1.625rem;
     }
   }
 
   &__title-xl {
-    font-size: 6.25rem;
+    font-size: 4.5rem;
 
     @include tab {
-      font-size: 3.25rem;
+      font-size: 2.5rem;
     }
 
     @include sp {
-      font-size: 2.375rem;
+      font-size: 1.875rem;
     }
   }
 
   &__text {
-    font-size: 1.25rem;
+    font-size: 1rem;
     font-weight: $fw-medium;
-    line-height: 1.7;
+    line-height: 1.75;
     color: $color-text-main;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
+    text-shadow:
+      0.1rem 0.1rem 0 #fff,
+      -0.1rem 0.1rem 0 #fff,
+      0.1rem -0.1rem 0 #fff,
+      -0.1rem -0.1rem 0 #fff,
+      0 0.1rem 0 #fff,
+      0.1rem 0 0 #fff,
+      0 -0.1rem 0 #fff,
+      -0.1rem 0 0 #fff;
 
     @include tab {
       font-size: 1rem;
-      line-height: 1.55;
-      margin-bottom: 1rem;
+      line-height: 1.6;
+      margin-bottom: 0.875rem;
     }
 
     @include sp {
@@ -260,19 +273,39 @@
       z-index: 3;
       font-size: 1rem;
       line-height: 1.65;
-      margin-bottom: 1rem;
+      margin-bottom: 0.875rem;
+      text-shadow: none;
     }
   }
 
   &__breadcrumb {
+    position: absolute;
+    left: var(--inner-padding, 1.5rem);
+    bottom: 2rem;
     font-size: 1rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     color: $color-text-sub;
+    text-shadow:
+      0.1rem 0.1rem 0 #fff,
+      -0.1rem 0.1rem 0 #fff,
+      0.1rem -0.1rem 0 #fff,
+      -0.1rem -0.1rem 0 #fff,
+      0 0.1rem 0 #fff,
+      0.1rem 0 0 #fff,
+      0 -0.1rem 0 #fff,
+      -0.1rem 0 0 #fff;
+
+    @include tab {
+      bottom: 1.5rem;
+    }
 
     @include sp {
       position: relative;
+      left: auto;
+      bottom: auto;
       z-index: 3;
       font-size: 0.8rem;
+      text-shadow: none;
     }
   }
 
@@ -289,17 +322,17 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     color: $color-text-sub;
 
     &:not(:last-child)::after {
       content: ">";
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
     }
 
     a {
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
       transition: color 0.2s ease;
 
@@ -309,7 +342,7 @@
     }
 
     &[aria-current="page"] {
-      font-weight: $fw-bold;
+      font-weight: $fw-regular;
       color: $color-text-sub;
     }
   }
@@ -348,6 +381,7 @@
   &__filter {
     display: flex;
     flex-wrap: wrap;
+    align-items: stretch;
     gap: 0.625rem 0.75rem;
     margin-bottom: 2.25rem;
 
@@ -358,6 +392,10 @@
   }
 
   &__filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
     padding: 0.5rem 1.125rem;
     background-color: $color-bg-base;
     color: $color-main;
@@ -365,7 +403,8 @@
     border-radius: 0.25rem;
     font-size: 1rem;
     font-weight: $fw-bold;
-    line-height: 1.4;
+    line-height: 1.35;
+    text-align: center;
     cursor: pointer;
     transition:
       background-color 0.2s ease,
@@ -385,6 +424,7 @@
     }
 
     @include sp {
+      min-height: 2.5rem;
       padding: 0.4375rem 0.875rem;
       font-size: 1rem;
     }
@@ -405,26 +445,33 @@
   }
 
   &__count {
+    display: inline-flex;
+    align-items: baseline;
     font-size: 1rem;
     font-weight: $fw-bold;
+    line-height: 1.4;
     color: $color-main;
 
     span {
       font-size: 1.25rem;
       font-weight: $fw-bold;
+      line-height: 1;
       margin-inline: 0.125rem;
     }
   }
 
   &__sort-select {
     min-width: 8.5rem;
-    padding: 0.45rem 2rem 0.45rem 0.875rem;
+    margin-left: 0.8rem;
+    height: 2.5rem;
+    padding: 0 2rem 0 0.875rem;
     background-color: $color-bg-base;
     color: $color-text-main;
     border: 1px solid $line-light;
     border-radius: 0.25rem;
     font-size: 1rem;
     font-weight: $fw-medium;
+    line-height: 1;
     cursor: pointer;
   }
 
