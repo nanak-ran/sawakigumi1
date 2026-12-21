@@ -6,7 +6,7 @@
 .l-footer {
   position: relative;
   width: 100%;
-  background-color: \$color-main;
+  background-color: $color-main;
   background-image: url("../img/footerbg.jpg");
   background-repeat: no-repeat;
   background-position: center center;
@@ -53,10 +53,14 @@
     text-decoration: none;
     color: #fff;
     width: fit-content;
-    transition: opacity 0.25s ease;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
 
-    &:hover {
-      opacity: 0.85;
+    &:hover,
+    &:focus-visible {
+      opacity: 0.8;
+      transform: translateY(-1px);
     }
 
     img {
@@ -68,9 +72,9 @@
   }
 
   &__logo-text {
-    font-family: \$font-sans;
+    font-family: $font-sans;
     font-size: clamp(1.125rem, 1.4vw, 1.375rem);
-    font-weight: \$fw-bold;
+    font-weight: $fw-bold;
     letter-spacing: 0.06em;
     color: #fff;
     line-height: 1.2;
@@ -103,10 +107,18 @@
     );
     border-radius: 0.2rem;
     width: fit-content;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
+      background-color: $color-accent;
+      border-color: $color-accent;
       color: #fff;
-      border-color: \$color-accent;
+      transform: translateY(-2px);
     }
   }
 
@@ -164,6 +176,7 @@
     position: relative;
     display: inline-block;
     text-decoration: none;
+    transition: color 0.25s ease;
 
     &::after {
       content: "";
@@ -172,25 +185,31 @@
       bottom: -3px;
       width: 100%;
       height: 2px;
-      background-color: \$color-accent;
+      background-color: $color-accent;
       transform: translateX(-50%) scaleX(0);
       transform-origin: center;
       transition: transform 0.3s ease;
     }
 
-    &:hover::after {
+    &:hover::after,
+    &:focus-visible::after {
       transform: translateX(-50%) scaleX(1);
     }
   }
 
   &__nav-heading {
     font-size: 0.875rem;
-    font-weight: \$fw-bold;
+    font-weight: $fw-bold;
     line-height: 1.5;
     margin-bottom: 0.9rem;
 
     a {
       color: #fff;
+
+      &:hover,
+      &:focus-visible {
+        color: $color-accent;
+      }
     }
   }
 
@@ -206,9 +225,9 @@
       font-size: 0.78125rem;
       line-height: 1.6;
       color: rgba(255, 255, 255, 0.85);
-      transition: color 0.25s ease;
 
-      &:hover {
+      &:hover,
+      &:focus-visible {
         color: #fff;
       }
     }
@@ -245,8 +264,13 @@
 
     a {
       font-size: 0.8125rem;
-      font-weight: \$fw-bold;
+      font-weight: $fw-bold;
       color: #fff;
+
+      &:hover,
+      &:focus-visible {
+        color: $color-accent;
+      }
     }
 
     @include sp {
@@ -301,10 +325,11 @@
       pointer-events: auto;
     }
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       transform: translateY(-3px);
       background-color: $color-accent;
-      color: $color-main;
+      color: #fff;
     }
 
     span {
