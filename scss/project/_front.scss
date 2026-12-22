@@ -1847,67 +1847,71 @@ $skew-x: 3.5rem;
 
   &__card-copy {
     position: absolute;
-    left: 8%;
-    bottom: 1.75rem;
+    left: 4%;
+    right: 4%;
+    bottom: 1.5rem;
     z-index: 2;
-    max-width: 88%;
+    max-width: 92%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.45rem;
     pointer-events: none;
 
     @include tab {
-      left: 7%;
+      left: 6%;
+      right: 6%;
       bottom: 1.5rem;
+      max-width: 88%;
       gap: 0.55rem;
     }
 
     @include sp {
-      left: 1.5rem;
+      left: 1.25rem;
+      right: 1.25rem;
       bottom: 1.25rem;
-      max-width: calc(100% - 3rem);
+      max-width: calc(100% - 2.5rem);
       gap: 0.55rem;
     }
 
     > span {
       display: inline-block;
-      padding: 0.7rem 0.3rem;
+      padding: 0.55rem 0.45rem;
       background-color: $color-main;
       color: #fff;
-      font-size: 1rem;
+      font-size: clamp(1rem, 1.75vw, 1.25rem);
       font-weight: $fw-bold;
-      line-height: 1.45;
+      line-height: 1.4;
       white-space: nowrap;
       transform: skew(-10deg, -5deg);
       transform-origin: left bottom;
 
       &:nth-child(2) {
-        margin-left: 0.4rem;
+        margin-left: 0.2rem;
       }
 
       @include tab {
-        padding: 0.45rem 1rem;
+        padding: 0.45rem 0.85rem;
         font-size: 1rem;
 
         &:nth-child(2) {
-          margin-left: 1rem;
+          margin-left: 0.6rem;
         }
       }
 
       @include sp {
-        padding: 0.35rem 0.85rem;
+        padding: 0.35rem 0.75rem;
         font-size: 0.9rem;
         transform: skew(-10deg, -5deg);
 
         &:nth-child(2) {
-          margin-left: 1rem;
+          margin-left: 0.6rem;
         }
       }
 
       > span {
         display: inline-block;
-        padding-inline: 0.1rem;
+        padding-inline: 0.05rem;
       }
     }
   }

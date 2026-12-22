@@ -186,6 +186,8 @@
     max-width: 20rem;
     height: auto;
     margin-bottom: 1rem;
+    transform: skewX(-6deg) skewY(-4deg);
+    transform-origin: left top;
 
     @include tab {
       max-width: 12rem;
@@ -199,6 +201,7 @@
       z-index: 3;
       max-width: 11rem;
       margin-bottom: 1rem;
+      transform: none;
     }
   }
 
@@ -413,18 +416,6 @@
   }
 }
 
-// h2 下の黄色い下線（front-aboutline.png）
-// ※幅・余白はセクションごとに違うので各セクション側で指定
-.p-staff-single__line,
-.p-staff-flow__line,
-.p-staff-message__line {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin-left: 0;
-  margin-right: auto;
-}
-
 // h3
 .p-staff-single__heading,
 .p-staff-flow__lead,
@@ -452,6 +443,31 @@
   font-weight: $fw-regular;
   line-height: 1.9;
   color: $color-text-main;
+}
+
+// 黄色い下線（インタビュー／一日の流れ／応募者へのメッセージで共通）
+.c-staff-line {
+  display: block;
+  width: 22rem; // ここで長さを統一
+  max-width: 100%;
+  height: auto;
+  margin-left: 0;
+  margin-right: auto;
+  margin-bottom: 1.5rem;
+  transform: scaleY(0.65); // ここで太さ感を統一
+  transform-origin: left center;
+
+  @include tab {
+    width: 18rem;
+    margin-bottom: 1.25rem;
+    transform: scaleY(0.7);
+  }
+
+  @include sp {
+    width: 14rem;
+    margin-bottom: 1.125rem;
+    transform: scaleY(0.75);
+  }
 }
 
 // ==========================================
@@ -527,8 +543,6 @@
   // 奇数番目:左テキスト／右写真、偶数番目:左写真／右テキスト
   // ------------------------------------------------
   &__item {
-    --staff-line-w: 31rem; // 黄色い線の長さ
-
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     height: var(--staff-row-h);
@@ -544,8 +558,6 @@
 
     // 偶数番目:写真を左、テキストを右に入れ替える
     &:nth-child(even) {
-      --staff-line-w: 20rem;
-
       .p-staff-single__photo {
         order: -1;
 
@@ -601,16 +613,6 @@
         left: -4.5rem;
         transform: translateY(-50%);
       }
-    }
-  }
-
-  // 黄色い下線
-  &__line {
-    width: var(--staff-line-w);
-    margin-bottom: 1.5rem;
-
-    @include sp {
-      margin-bottom: 1.125rem;
     }
   }
 
@@ -847,16 +849,6 @@
     }
   }
 
-  // .p-staff-flow 内
-  &__line {
-    width: 18.75rem;
-    margin: 0 auto 1.25rem 0;
-
-    @include sp {
-      margin-bottom: 1rem;
-    }
-  }
-
   // h3：行間だけ共通から変更
   &__lead {
     line-height: 1.6;
@@ -1070,16 +1062,6 @@
   // 共通：flex / align-items / gap(1.25rem)
   &__head {
     margin-bottom: 0.5rem;
-  }
-
-  // .p-staff-message 内
-  &__line {
-    width: 22rem;
-    margin: 0 auto 1.5rem 0;
-
-    @include sp {
-      margin-bottom: 1.125rem;
-    }
   }
 
   // h3

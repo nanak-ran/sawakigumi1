@@ -232,16 +232,16 @@
 
   &__message {
     position: absolute;
-    left: 3.5rem;
+    left: 5rem;
     bottom: 5.5rem;
     z-index: 3;
-    width: 22rem;
+    width: 16rem;
     pointer-events: none;
 
     @include tab {
       left: 2rem;
       bottom: 6rem;
-      width: 15rem;
+      width: 14rem;
     }
 
     @include sp {
@@ -250,7 +250,7 @@
       left: auto;
       bottom: auto;
       z-index: 3;
-      width: 16.5rem;
+      width: 13rem;
       margin: 0 auto 0.25rem;
     }
 

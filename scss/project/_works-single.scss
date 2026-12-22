@@ -101,31 +101,32 @@
     position: relative;
     z-index: 3;
     height: 100%;
-    padding-top: 8.5rem;
-    padding-bottom: 2.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 4.5rem; // 下部のパンくずと干渉しないよう余白を確保
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
 
     @include tab {
-      padding-top: 8rem;
-      padding-bottom: 2rem;
+      padding-top: 2.5rem;
+      padding-bottom: 4rem;
     }
 
     @include sp {
       position: static;
       height: auto;
-      padding-top: 1.75rem;
-      padding-bottom: 2rem;
-      gap: 1.5rem;
+      padding-top: 1.5rem;
+      padding-bottom: 1.75rem;
+      justify-content: flex-start;
+      gap: 1.25rem;
     }
   }
 
   &__text-box {
-    max-width: 48rem;
+    max-width: 44rem;
 
     @include tab {
-      max-width: 30rem;
+      max-width: 28rem;
     }
 
     @include sp {
@@ -137,14 +138,14 @@
   &__eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
-    transform: skewX(-4deg);
-    transform-origin: left bottom;
+    gap: 0.65rem;
+    margin-left: 1.2rem;
+    margin-bottom: 0.65rem;
 
     @include tab {
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-left: 0.45rem;
+      margin-bottom: 0.45rem;
     }
 
     @include sp {
@@ -152,14 +153,15 @@
       top: 6.25rem;
       left: 1.25rem;
       z-index: 5;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      margin-left: 0;
       margin-bottom: 0;
     }
   }
 
   &__eyebrow-text {
     font-family: $font-zen;
-    font-size: 1.5rem; // 24px
+    font-size: 1.25rem; // 20px
     font-weight: $fw-bold;
     line-height: 1.3;
     color: $color-main;
@@ -174,7 +176,7 @@
       -0.0625rem 0 0 #fff;
 
     @include tab {
-      font-size: 1.125rem;
+      font-size: 1rem;
     }
 
     @include sp {
@@ -186,24 +188,25 @@
     display: block;
     width: auto;
     height: auto;
+    max-width: 3.5rem;
 
     @include tab {
-      max-width: 2.5rem;
+      max-width: 2.25rem;
     }
 
     @include sp {
-      max-width: 2rem;
+      max-width: 1.75rem;
     }
   }
 
   &__title {
     display: block;
     font-family: $font-zen;
-    font-size: 5.3125rem; // 85px
+    font-size: 4.5rem; // 72px（他ページの h1 と揃える）
     font-weight: $fw-black;
     line-height: 1.18;
     color: $color-text-main;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
     transform: skewX(-10deg);
     transform-origin: left bottom;
     text-shadow:
@@ -217,8 +220,8 @@
       -0.125rem 0 0 #fff;
 
     @include tab {
-      font-size: 2.75rem;
-      margin-bottom: 1rem;
+      font-size: 2.5rem;
+      margin-bottom: 0.85rem;
     }
 
     @include sp {
@@ -227,7 +230,7 @@
       left: 1.25rem;
       z-index: 5;
       max-width: calc(100% - 2.5rem);
-      font-size: 1.875rem;
+      font-size: 1.75rem;
       line-height: 1.25;
       margin-bottom: 0;
       text-shadow:
@@ -243,57 +246,67 @@
     align-items: center;
     justify-content: center;
     font-family: $font-zen;
-    font-size: 1.5rem; // 24px
+    font-size: 1.25rem; // 20px
     font-weight: $fw-bold;
     line-height: 1.3;
     color: #fff;
     background-color: $color-sub;
-    padding: 0.4rem 1.75rem;
+    padding: 0.35rem 1.4rem;
     border-radius: 9999px;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
 
     @include tab {
-      font-size: 1.125rem;
-      padding: 0.35rem 1.25rem;
-      margin-bottom: 1rem;
+      font-size: 1rem;
+      padding: 0.3rem 1.1rem;
+      margin-bottom: 0.85rem;
     }
 
     @include sp {
       position: relative;
       z-index: 3;
-      font-size: 1rem;
-      padding: 0.3rem 1.1rem;
-      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      padding: 0.25rem 1rem;
+      margin-bottom: 0.65rem;
     }
   }
 
   &__text {
-    font-size: 1.25rem;
+    font-size: 1.125rem; // 18px
     font-weight: $fw-medium;
-    line-height: 1.7;
+    line-height: 1.65;
     color: $color-text-main;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
+    text-shadow:
+      0.1rem 0.1rem 0 #fff,
+      -0.1rem 0.1rem 0 #fff,
+      0.1rem -0.1rem 0 #fff,
+      -0.1rem -0.1rem 0 #fff,
+      0 0.1rem 0 #fff,
+      0.1rem 0 0 #fff,
+      0 -0.1rem 0 #fff,
+      -0.1rem 0 0 #fff;
 
     @include tab {
-      font-size: 1rem;
+      font-size: 0.95rem;
       line-height: 1.55;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     @include sp {
       position: relative;
       z-index: 3;
-      font-size: 1rem;
-      line-height: 1.65;
-      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 0.85rem;
+      text-shadow: none;
     }
   }
 
   &__breadcrumb {
     position: absolute;
     left: var(--inner-padding, 1.5rem);
-    bottom: 2rem;
-    font-size: 1rem;
+    bottom: 1.75rem;
+    font-size: 0.9375rem;
     font-weight: $fw-regular;
     color: $color-text-sub;
     text-shadow:

@@ -547,7 +547,7 @@
   &__lead {
     margin: 0;
     font-size: 1rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-medium;
     line-height: 1.6;
     color: $color-text-main;
   }
@@ -884,7 +884,7 @@
   &__text {
     margin: 0 0 2rem;
     font-size: 1rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     line-height: 1.8;
     color: $color-text-main;
 
@@ -1016,7 +1016,7 @@
   &__card-text {
     margin: 0;
     font-size: 1rem;
-    font-weight: $fw-bold;
+    font-weight: $fw-regular;
     line-height: 1.7;
     color: $color-text-main;
   }
@@ -1032,6 +1032,7 @@
   --ict-list-h: 13rem;
   --ict-label-h: 4rem;
   --ict-slant: 3.1rem;
+  --ict-gap: 0.75rem; // 写真・カード同士の隙間(上下も左右も同じ値)
 
   --ict-bleed: calc((100vw - 100cqw) / 2);
 
@@ -1079,7 +1080,7 @@
     container-type: inline-size;
     display: grid;
     grid-template-columns: 29.5rem minmax(0, 1fr);
-    column-gap: 0.3rem;
+    column-gap: var(--ict-gap);
     align-items: stretch;
 
     @include tab {
@@ -1213,13 +1214,14 @@
 
   // ------------------------------------------------
   // 右:大きい写真 + 小さい3枚
+  // 上下の隙間は --ict-gap
   // ------------------------------------------------
   &__visual {
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--ict-gap);
     min-width: 0;
   }
 
@@ -1256,9 +1258,9 @@
   &__catch {
     position: absolute;
     top: 10rem;
-    left: calc((100% - var(--ict-bleed)) * 0.58);
+    left: calc((100% - var(--ict-bleed)) * 0.65);
     z-index: 2;
-    width: 16rem;
+    width: 13rem;
     height: auto;
     pointer-events: none;
     filter: drop-shadow(0 0 0.5rem rgba(0, 0, 0, 0.3));
@@ -1269,7 +1271,7 @@
       top: calc(var(--ict-main-h) - 8rem);
       left: auto;
       right: 1.5rem;
-      width: 14rem;
+      width: 10rem;
       transform: rotate(-6deg);
       transform-origin: right bottom;
     }
@@ -1277,11 +1279,14 @@
     @include sp {
       top: calc(var(--ict-main-h) - 6rem);
       right: 1rem;
-      width: 11rem;
+      width: 8rem;
       transform: rotate(-6deg);
     }
   }
 
+  // 小さい3枚
+  // カード同士は斜めの辺に沿って並べ、見た目の隙間が --ict-gap になる
+  // (カード2枚ぶん、隙間が2か所できるので、その分は幅から引いている)
   &__list {
     display: flex;
     width: calc(
@@ -1295,13 +1300,13 @@
     @include tab {
       width: 100%;
       margin: 0;
-      gap: 0.75rem;
+      gap: var(--ict-gap);
     }
 
     @include sp {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
+      gap: var(--ict-gap);
       height: auto;
     }
   }
@@ -1312,9 +1317,10 @@
     filter: drop-shadow(0 0 0.5px #b9cdf5)
       drop-shadow(0 0.25rem 0.5rem rgba(1, 34, 120, 0.08));
 
-    // 2枚目以降は、隣のカードの斜めの辺にぴったり沿うよう左へ寄せる
+    // 2枚目以降は、隣のカードの斜めの辺に沿うよう左へ寄せる
+    // 寄せる量 = 斜め分 - 隙間。これで見た目の隙間が --ict-gap になる
     & + & {
-      margin-left: calc(var(--ict-slant) * -1 + 0.25rem);
+      margin-left: calc(var(--ict-slant) * -1 + var(--ict-gap));
 
       @include tab {
         margin-left: 0;
